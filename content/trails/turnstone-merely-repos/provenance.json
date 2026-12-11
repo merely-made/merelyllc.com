@@ -1,0 +1,12 @@
+{
+  "recorded_on": "2026-12-11",
+  "browser": "Chrome for Testing 158.0.8127.88, headless, fresh profile",
+  "start": "github.com/merely-made",
+  "recorder": "recorder/browse.mjs, which clicks the README links to repositories the site's authority lists (TRAIL_REPOS) from the organization profile, up to 6 per page and 16 pages, going back after each",
+  "delivery": "recorder/history-to-visits.mjs, which runs the Turnstone Companion's own visitObservation (background.js) and capture model (capture-model.js) over the profile's History database",
+  "turnstone_commit": "7519cca44093f9b7b25837350dfba67265355733",
+  "graphshell_commit": "4322447602e1518c94b33277f8c7bb331c1975ac",
+  "exporter": "cargo run -p graphshell --no-default-features --features browsing-dataset --bin browsing-host-dataset -- delivery.json merely-repos-trail \"Turnstone browsing-host-dataset\"",
+  "dataset": "host-dataset.json",
+  "dataset_sha256": "4c16631704ee1e083f617e30a82d0682cbb030fe4f04e4a37378d9d14ce9879b"
+}

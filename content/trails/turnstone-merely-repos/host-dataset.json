@@ -1,0 +1,601 @@
+{
+  "schema": "scenomise.host-dataset/v1",
+  "dataset": {
+    "source": {
+      "authority": "turnstone",
+      "domain": "browser-history",
+      "resource": "merely-repos-trail"
+    },
+    "revision": "turnstone-capture:9-pages:11-relationships:1796957638212",
+    "fields": {
+      "first_seen_ms": "number",
+      "label": "text",
+      "occurrence_id": "text",
+      "page_url": "text",
+      "summary": "text",
+      "visits": "number"
+    },
+    "occurrences": [
+      {
+        "occurrence_id": "github.com/merely-made",
+        "source": {
+          "adapter": "turnstone.browser-page/v1",
+          "id": "https://github.com/merely-made"
+        },
+        "values": {
+          "first_seen_ms": {
+            "kind": "number",
+            "value": 1796957530936.0
+          },
+          "label": {
+            "kind": "text",
+            "value": "merely · GitHub"
+          },
+          "occurrence_id": {
+            "kind": "text",
+            "value": "github.com/merely-made"
+          },
+          "page_url": {
+            "kind": "text",
+            "value": "https://github.com/merely-made"
+          },
+          "summary": {
+            "kind": "text",
+            "value": "Visited 7 times in this capture."
+          },
+          "visits": {
+            "kind": "number",
+            "value": 7.0
+          }
+        }
+      },
+      {
+        "occurrence_id": "github.com/merely-made/cleromancy",
+        "source": {
+          "adapter": "turnstone.browser-page/v1",
+          "id": "https://github.com/merely-made/cleromancy"
+        },
+        "values": {
+          "first_seen_ms": {
+            "kind": "number",
+            "value": 1796957552390.0
+          },
+          "label": {
+            "kind": "text",
+            "value": "GitHub - merely-made/cleromancy: A local-first divination journal for replayable Tarot, dice, and astrology readings. · GitHub"
+          },
+          "occurrence_id": {
+            "kind": "text",
+            "value": "github.com/merely-made/cleromancy"
+          },
+          "page_url": {
+            "kind": "text",
+            "value": "https://github.com/merely-made/cleromancy"
+          },
+          "summary": {
+            "kind": "text",
+            "value": "Visited 2 times in this capture."
+          },
+          "visits": {
+            "kind": "number",
+            "value": 2.0
+          }
+        }
+      },
+      {
+        "occurrence_id": "github.com/merely-made/genet",
+        "source": {
+          "adapter": "turnstone.browser-page/v1",
+          "id": "https://github.com/merely-made/genet"
+        },
+        "values": {
+          "first_seen_ms": {
+            "kind": "number",
+            "value": 1796957565650.0
+          },
+          "label": {
+            "kind": "text",
+            "value": "GitHub - merely-made/genet: An embeddable Rust web engine with modular static, interactive, scripted, and full-web profiles. · GitHub"
+          },
+          "occurrence_id": {
+            "kind": "text",
+            "value": "github.com/merely-made/genet"
+          },
+          "page_url": {
+            "kind": "text",
+            "value": "https://github.com/merely-made/genet"
+          },
+          "summary": {
+            "kind": "text",
+            "value": "Visited 5 times in this capture."
+          },
+          "visits": {
+            "kind": "number",
+            "value": 5.0
+          }
+        }
+      },
+      {
+        "occurrence_id": "github.com/merely-made/isocosm",
+        "source": {
+          "adapter": "turnstone.browser-page/v1",
+          "id": "https://github.com/merely-made/isocosm"
+        },
+        "values": {
+          "first_seen_ms": {
+            "kind": "number",
+            "value": 1796957558997.0
+          },
+          "label": {
+            "kind": "text",
+            "value": "GitHub - merely-made/isocosm: Isocosm: one simulated world used for a VTT, a roguelike, an RPG, and hopefully more! Experimental. · GitHub"
+          },
+          "occurrence_id": {
+            "kind": "text",
+            "value": "github.com/merely-made/isocosm"
+          },
+          "page_url": {
+            "kind": "text",
+            "value": "https://github.com/merely-made/isocosm"
+          },
+          "summary": {
+            "kind": "text",
+            "value": "Visited 2 times in this capture."
+          },
+          "visits": {
+            "kind": "number",
+            "value": 2.0
+          }
+        }
+      },
+      {
+        "occurrence_id": "github.com/merely-made/knot-editor",
+        "source": {
+          "adapter": "turnstone.browser-page/v1",
+          "id": "https://github.com/merely-made/knot-editor"
+        },
+        "values": {
+          "first_seen_ms": {
+            "kind": "number",
+            "value": 1796957545909.0
+          },
+          "label": {
+            "kind": "text",
+            "value": "GitHub - merely-made/knot-editor: Files-in-place local-first Djot editor and embeddable Mere port · GitHub"
+          },
+          "occurrence_id": {
+            "kind": "text",
+            "value": "github.com/merely-made/knot-editor"
+          },
+          "page_url": {
+            "kind": "text",
+            "value": "https://github.com/merely-made/knot-editor"
+          },
+          "summary": {
+            "kind": "text",
+            "value": "Visited 4 times in this capture."
+          },
+          "visits": {
+            "kind": "number",
+            "value": 4.0
+          }
+        }
+      },
+      {
+        "occurrence_id": "github.com/merely-made/mere",
+        "source": {
+          "adapter": "turnstone.browser-page/v1",
+          "id": "https://github.com/merely-made/mere"
+        },
+        "values": {
+          "first_seen_ms": {
+            "kind": "number",
+            "value": 1796957576141.0
+          },
+          "label": {
+            "kind": "text",
+            "value": "GitHub - merely-made/mere: A graph-first knowledge workbench library: addressable content lives as nodes in a spatial graph. · GitHub"
+          },
+          "occurrence_id": {
+            "kind": "text",
+            "value": "github.com/merely-made/mere"
+          },
+          "page_url": {
+            "kind": "text",
+            "value": "https://github.com/merely-made/mere"
+          },
+          "summary": {
+            "kind": "text",
+            "value": "Visited 3 times in this capture."
+          },
+          "visits": {
+            "kind": "number",
+            "value": 3.0
+          }
+        }
+      },
+      {
+        "occurrence_id": "github.com/merely-made/netrender",
+        "source": {
+          "adapter": "turnstone.browser-page/v1",
+          "id": "https://github.com/merely-made/netrender"
+        },
+        "values": {
+          "first_seen_ms": {
+            "kind": "number",
+            "value": 1796957626043.0
+          },
+          "label": {
+            "kind": "text",
+            "value": "GitHub - merely-made/netrender: A fork of a GPU-based renderer for the web, rebuilt on Vello for wgpu. · GitHub"
+          },
+          "occurrence_id": {
+            "kind": "text",
+            "value": "github.com/merely-made/netrender"
+          },
+          "page_url": {
+            "kind": "text",
+            "value": "https://github.com/merely-made/netrender"
+          },
+          "summary": {
+            "kind": "text",
+            "value": "Visited 2 times in this capture."
+          },
+          "visits": {
+            "kind": "number",
+            "value": 2.0
+          }
+        }
+      },
+      {
+        "occurrence_id": "github.com/merely-made/turnstone",
+        "source": {
+          "adapter": "turnstone.browser-page/v1",
+          "id": "https://github.com/merely-made/turnstone"
+        },
+        "values": {
+          "first_seen_ms": {
+            "kind": "number",
+            "value": 1796957533125.0
+          },
+          "label": {
+            "kind": "text",
+            "value": "GitHub - merely-made/turnstone: Relate, curate, and cooperatively browse the web with a graph GUI. · GitHub"
+          },
+          "occurrence_id": {
+            "kind": "text",
+            "value": "github.com/merely-made/turnstone"
+          },
+          "page_url": {
+            "kind": "text",
+            "value": "https://github.com/merely-made/turnstone"
+          },
+          "summary": {
+            "kind": "text",
+            "value": "Visited 4 times in this capture."
+          },
+          "visits": {
+            "kind": "number",
+            "value": 4.0
+          }
+        }
+      },
+      {
+        "occurrence_id": "github.com/merely-made/woodshed",
+        "source": {
+          "adapter": "turnstone.browser-page/v1",
+          "id": "https://github.com/merely-made/woodshed"
+        },
+        "values": {
+          "first_seen_ms": {
+            "kind": "number",
+            "value": 1796957539432.0
+          },
+          "label": {
+            "kind": "text",
+            "value": "GitHub - merely-made/woodshed: open source practice toolkit for musicians including scales, chords, tuner, metronome, practice sequencer, and more · GitHub"
+          },
+          "occurrence_id": {
+            "kind": "text",
+            "value": "github.com/merely-made/woodshed"
+          },
+          "page_url": {
+            "kind": "text",
+            "value": "https://github.com/merely-made/woodshed"
+          },
+          "summary": {
+            "kind": "text",
+            "value": "Visited 2 times in this capture."
+          },
+          "visits": {
+            "kind": "number",
+            "value": 2.0
+          }
+        }
+      }
+    ]
+  },
+  "relationships": [
+    {
+      "id": "followed_link:github.com/merely-made:github.com/merely-made/cleromancy",
+      "from_occurrence": "github.com/merely-made",
+      "to_occurrence": "github.com/merely-made/cleromancy",
+      "kind": "followed_link",
+      "label": "Followed link",
+      "explanation": "Turnstone's browser capture recorded 1 encounter.",
+      "provenance": {
+        "source": {
+          "authority": "turnstone",
+          "domain": "browser-history",
+          "resource": "merely-repos-trail"
+        },
+        "source_revision": "turnstone-capture:9-pages:11-relationships:1796957638212",
+        "method": "turnstone.browser-capture",
+        "method_version": 1,
+        "provider": "Turnstone browsing-host-dataset",
+        "evidence": [
+          {
+            "adapter": "turnstone.browser-relation/v1",
+            "id": "followed_link:github.com/merely-made:github.com/merely-made/cleromancy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "followed_link:github.com/merely-made:github.com/merely-made/genet",
+      "from_occurrence": "github.com/merely-made",
+      "to_occurrence": "github.com/merely-made/genet",
+      "kind": "followed_link",
+      "label": "Followed link",
+      "explanation": "Turnstone's browser capture recorded 1 encounter.",
+      "provenance": {
+        "source": {
+          "authority": "turnstone",
+          "domain": "browser-history",
+          "resource": "merely-repos-trail"
+        },
+        "source_revision": "turnstone-capture:9-pages:11-relationships:1796957638212",
+        "method": "turnstone.browser-capture",
+        "method_version": 1,
+        "provider": "Turnstone browsing-host-dataset",
+        "evidence": [
+          {
+            "adapter": "turnstone.browser-relation/v1",
+            "id": "followed_link:github.com/merely-made:github.com/merely-made/genet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "followed_link:github.com/merely-made:github.com/merely-made/isocosm",
+      "from_occurrence": "github.com/merely-made",
+      "to_occurrence": "github.com/merely-made/isocosm",
+      "kind": "followed_link",
+      "label": "Followed link",
+      "explanation": "Turnstone's browser capture recorded 1 encounter.",
+      "provenance": {
+        "source": {
+          "authority": "turnstone",
+          "domain": "browser-history",
+          "resource": "merely-repos-trail"
+        },
+        "source_revision": "turnstone-capture:9-pages:11-relationships:1796957638212",
+        "method": "turnstone.browser-capture",
+        "method_version": 1,
+        "provider": "Turnstone browsing-host-dataset",
+        "evidence": [
+          {
+            "adapter": "turnstone.browser-relation/v1",
+            "id": "followed_link:github.com/merely-made:github.com/merely-made/isocosm"
+          }
+        ]
+      }
+    },
+    {
+      "id": "followed_link:github.com/merely-made:github.com/merely-made/knot-editor",
+      "from_occurrence": "github.com/merely-made",
+      "to_occurrence": "github.com/merely-made/knot-editor",
+      "kind": "followed_link",
+      "label": "Followed link",
+      "explanation": "Turnstone's browser capture recorded 1 encounter.",
+      "provenance": {
+        "source": {
+          "authority": "turnstone",
+          "domain": "browser-history",
+          "resource": "merely-repos-trail"
+        },
+        "source_revision": "turnstone-capture:9-pages:11-relationships:1796957638212",
+        "method": "turnstone.browser-capture",
+        "method_version": 1,
+        "provider": "Turnstone browsing-host-dataset",
+        "evidence": [
+          {
+            "adapter": "turnstone.browser-relation/v1",
+            "id": "followed_link:github.com/merely-made:github.com/merely-made/knot-editor"
+          }
+        ]
+      }
+    },
+    {
+      "id": "followed_link:github.com/merely-made:github.com/merely-made/turnstone",
+      "from_occurrence": "github.com/merely-made",
+      "to_occurrence": "github.com/merely-made/turnstone",
+      "kind": "followed_link",
+      "label": "Followed link",
+      "explanation": "Turnstone's browser capture recorded 1 encounter.",
+      "provenance": {
+        "source": {
+          "authority": "turnstone",
+          "domain": "browser-history",
+          "resource": "merely-repos-trail"
+        },
+        "source_revision": "turnstone-capture:9-pages:11-relationships:1796957638212",
+        "method": "turnstone.browser-capture",
+        "method_version": 1,
+        "provider": "Turnstone browsing-host-dataset",
+        "evidence": [
+          {
+            "adapter": "turnstone.browser-relation/v1",
+            "id": "followed_link:github.com/merely-made:github.com/merely-made/turnstone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "followed_link:github.com/merely-made:github.com/merely-made/woodshed",
+      "from_occurrence": "github.com/merely-made",
+      "to_occurrence": "github.com/merely-made/woodshed",
+      "kind": "followed_link",
+      "label": "Followed link",
+      "explanation": "Turnstone's browser capture recorded 1 encounter.",
+      "provenance": {
+        "source": {
+          "authority": "turnstone",
+          "domain": "browser-history",
+          "resource": "merely-repos-trail"
+        },
+        "source_revision": "turnstone-capture:9-pages:11-relationships:1796957638212",
+        "method": "turnstone.browser-capture",
+        "method_version": 1,
+        "provider": "Turnstone browsing-host-dataset",
+        "evidence": [
+          {
+            "adapter": "turnstone.browser-relation/v1",
+            "id": "followed_link:github.com/merely-made:github.com/merely-made/woodshed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "followed_link:github.com/merely-made/genet:github.com/merely-made/netrender",
+      "from_occurrence": "github.com/merely-made/genet",
+      "to_occurrence": "github.com/merely-made/netrender",
+      "kind": "followed_link",
+      "label": "Followed link",
+      "explanation": "Turnstone's browser capture recorded 1 encounter.",
+      "provenance": {
+        "source": {
+          "authority": "turnstone",
+          "domain": "browser-history",
+          "resource": "merely-repos-trail"
+        },
+        "source_revision": "turnstone-capture:9-pages:11-relationships:1796957638212",
+        "method": "turnstone.browser-capture",
+        "method_version": 1,
+        "provider": "Turnstone browsing-host-dataset",
+        "evidence": [
+          {
+            "adapter": "turnstone.browser-relation/v1",
+            "id": "followed_link:github.com/merely-made/genet:github.com/merely-made/netrender"
+          }
+        ]
+      }
+    },
+    {
+      "id": "followed_link:github.com/merely-made/knot-editor:github.com/merely-made/genet",
+      "from_occurrence": "github.com/merely-made/knot-editor",
+      "to_occurrence": "github.com/merely-made/genet",
+      "kind": "followed_link",
+      "label": "Followed link",
+      "explanation": "Turnstone's browser capture recorded 1 encounter.",
+      "provenance": {
+        "source": {
+          "authority": "turnstone",
+          "domain": "browser-history",
+          "resource": "merely-repos-trail"
+        },
+        "source_revision": "turnstone-capture:9-pages:11-relationships:1796957638212",
+        "method": "turnstone.browser-capture",
+        "method_version": 1,
+        "provider": "Turnstone browsing-host-dataset",
+        "evidence": [
+          {
+            "adapter": "turnstone.browser-relation/v1",
+            "id": "followed_link:github.com/merely-made/knot-editor:github.com/merely-made/genet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "followed_link:github.com/merely-made/knot-editor:github.com/merely-made/mere",
+      "from_occurrence": "github.com/merely-made/knot-editor",
+      "to_occurrence": "github.com/merely-made/mere",
+      "kind": "followed_link",
+      "label": "Followed link",
+      "explanation": "Turnstone's browser capture recorded 1 encounter.",
+      "provenance": {
+        "source": {
+          "authority": "turnstone",
+          "domain": "browser-history",
+          "resource": "merely-repos-trail"
+        },
+        "source_revision": "turnstone-capture:9-pages:11-relationships:1796957638212",
+        "method": "turnstone.browser-capture",
+        "method_version": 1,
+        "provider": "Turnstone browsing-host-dataset",
+        "evidence": [
+          {
+            "adapter": "turnstone.browser-relation/v1",
+            "id": "followed_link:github.com/merely-made/knot-editor:github.com/merely-made/mere"
+          }
+        ]
+      }
+    },
+    {
+      "id": "followed_link:github.com/merely-made/turnstone:github.com/merely-made/genet",
+      "from_occurrence": "github.com/merely-made/turnstone",
+      "to_occurrence": "github.com/merely-made/genet",
+      "kind": "followed_link",
+      "label": "Followed link",
+      "explanation": "Turnstone's browser capture recorded 1 encounter.",
+      "provenance": {
+        "source": {
+          "authority": "turnstone",
+          "domain": "browser-history",
+          "resource": "merely-repos-trail"
+        },
+        "source_revision": "turnstone-capture:9-pages:11-relationships:1796957638212",
+        "method": "turnstone.browser-capture",
+        "method_version": 1,
+        "provider": "Turnstone browsing-host-dataset",
+        "evidence": [
+          {
+            "adapter": "turnstone.browser-relation/v1",
+            "id": "followed_link:github.com/merely-made/turnstone:github.com/merely-made/genet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "followed_link:github.com/merely-made/turnstone:github.com/merely-made/mere",
+      "from_occurrence": "github.com/merely-made/turnstone",
+      "to_occurrence": "github.com/merely-made/mere",
+      "kind": "followed_link",
+      "label": "Followed link",
+      "explanation": "Turnstone's browser capture recorded 1 encounter.",
+      "provenance": {
+        "source": {
+          "authority": "turnstone",
+          "domain": "browser-history",
+          "resource": "merely-repos-trail"
+        },
+        "source_revision": "turnstone-capture:9-pages:11-relationships:1796957638212",
+        "method": "turnstone.browser-capture",
+        "method_version": 1,
+        "provider": "Turnstone browsing-host-dataset",
+        "evidence": [
+          {
+            "adapter": "turnstone.browser-relation/v1",
+            "id": "followed_link:github.com/merely-made/turnstone:github.com/merely-made/mere"
+          }
+        ]
+      }
+    }
+  ],
+  "revisions": [
+    {
+      "sequence": 1,
+      "revision": "turnstone-capture:9-pages:11-relationships:1796957638212"
+    }
+  ]
+}

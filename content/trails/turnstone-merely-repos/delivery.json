@@ -1,0 +1,680 @@
+{
+  "policy": {
+    "enabled": true,
+    "accepted_schemes": [
+      "http",
+      "https"
+    ],
+    "excluded_origins": [],
+    "strip_query": false,
+    "strip_fragment": true,
+    "dedupe_window_ms": 1000,
+    "segment_size": 64,
+    "retention_traces": 2048,
+    "encounter_limit": 100000
+  },
+  "visits": [
+    {
+      "source": "chromium",
+      "visit_id": "1",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "unknown"
+      },
+      "original_unix_micros": 1796957530936000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made",
+      "title": "merely · GitHub",
+      "favicon_url": null,
+      "referrer_url": null,
+      "transition": "typed",
+      "at_ms": 1796957530936,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "2",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "visit",
+        "visit_id": "1"
+      },
+      "original_unix_micros": 1796957533125000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made/turnstone",
+      "title": "GitHub - merely-made/turnstone: Relate, curate, and cooperatively browse the web with a graph GUI. · GitHub",
+      "favicon_url": null,
+      "referrer_url": "https://github.com/merely-made",
+      "transition": "link",
+      "at_ms": 1796957533125,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "3",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "unknown"
+      },
+      "original_unix_micros": 1796957537036000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made",
+      "title": "merely · GitHub",
+      "favicon_url": null,
+      "referrer_url": null,
+      "transition": "typed",
+      "at_ms": 1796957537036,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "4",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "visit",
+        "visit_id": "3"
+      },
+      "original_unix_micros": 1796957539432000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made/woodshed",
+      "title": "GitHub - merely-made/woodshed: open source practice toolkit for musicians including scales, chords, tuner, metronome, practice sequencer, and more · GitHub",
+      "favicon_url": null,
+      "referrer_url": "https://github.com/merely-made",
+      "transition": "link",
+      "at_ms": 1796957539432,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "5",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "unknown"
+      },
+      "original_unix_micros": 1796957543622000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made",
+      "title": "merely · GitHub",
+      "favicon_url": null,
+      "referrer_url": null,
+      "transition": "typed",
+      "at_ms": 1796957543622,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "6",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "visit",
+        "visit_id": "5"
+      },
+      "original_unix_micros": 1796957545909000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made/knot-editor",
+      "title": "GitHub - merely-made/knot-editor: Files-in-place local-first Djot editor and embeddable Mere port · GitHub",
+      "favicon_url": null,
+      "referrer_url": "https://github.com/merely-made",
+      "transition": "link",
+      "at_ms": 1796957545909,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "7",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "unknown"
+      },
+      "original_unix_micros": 1796957550115000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made",
+      "title": "merely · GitHub",
+      "favicon_url": null,
+      "referrer_url": null,
+      "transition": "typed",
+      "at_ms": 1796957550115,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "8",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "visit",
+        "visit_id": "7"
+      },
+      "original_unix_micros": 1796957552390000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made/cleromancy",
+      "title": "GitHub - merely-made/cleromancy: A local-first divination journal for replayable Tarot, dice, and astrology readings. · GitHub",
+      "favicon_url": null,
+      "referrer_url": "https://github.com/merely-made",
+      "transition": "link",
+      "at_ms": 1796957552390,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "9",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "unknown"
+      },
+      "original_unix_micros": 1796957556588000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made",
+      "title": "merely · GitHub",
+      "favicon_url": null,
+      "referrer_url": null,
+      "transition": "typed",
+      "at_ms": 1796957556588,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "10",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "visit",
+        "visit_id": "9"
+      },
+      "original_unix_micros": 1796957558997000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made/isocosm",
+      "title": "GitHub - merely-made/isocosm: Isocosm: one simulated world used for a VTT, a roguelike, an RPG, and hopefully more! Experimental. · GitHub",
+      "favicon_url": null,
+      "referrer_url": "https://github.com/merely-made",
+      "transition": "link",
+      "at_ms": 1796957558997,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "11",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "unknown"
+      },
+      "original_unix_micros": 1796957563269000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made",
+      "title": "merely · GitHub",
+      "favicon_url": null,
+      "referrer_url": null,
+      "transition": "typed",
+      "at_ms": 1796957563269,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "12",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "visit",
+        "visit_id": "11"
+      },
+      "original_unix_micros": 1796957565650000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made/genet",
+      "title": "GitHub - merely-made/genet: An embeddable Rust web engine with modular static, interactive, scripted, and full-web profiles. · GitHub",
+      "favicon_url": null,
+      "referrer_url": "https://github.com/merely-made",
+      "transition": "link",
+      "at_ms": 1796957565650,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "13",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "unknown"
+      },
+      "original_unix_micros": 1796957569857000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made",
+      "title": "merely · GitHub",
+      "favicon_url": null,
+      "referrer_url": null,
+      "transition": "typed",
+      "at_ms": 1796957569857,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "14",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "unknown"
+      },
+      "original_unix_micros": 1796957572164000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made/turnstone",
+      "title": "GitHub - merely-made/turnstone: Relate, curate, and cooperatively browse the web with a graph GUI. · GitHub",
+      "favicon_url": null,
+      "referrer_url": null,
+      "transition": "typed",
+      "at_ms": 1796957572164,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "15",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "visit",
+        "visit_id": "14"
+      },
+      "original_unix_micros": 1796957576141000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made/mere",
+      "title": "GitHub - merely-made/mere: A graph-first knowledge workbench library: addressable content lives as nodes in a spatial graph. · GitHub",
+      "favicon_url": null,
+      "referrer_url": "https://github.com/merely-made/turnstone",
+      "transition": "link",
+      "at_ms": 1796957576141,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "16",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "unknown"
+      },
+      "original_unix_micros": 1796957580365000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made/turnstone",
+      "title": "GitHub - merely-made/turnstone: Relate, curate, and cooperatively browse the web with a graph GUI. · GitHub",
+      "favicon_url": null,
+      "referrer_url": null,
+      "transition": "typed",
+      "at_ms": 1796957580365,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "17",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "visit",
+        "visit_id": "16"
+      },
+      "original_unix_micros": 1796957583893000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made/genet",
+      "title": "GitHub - merely-made/genet: An embeddable Rust web engine with modular static, interactive, scripted, and full-web profiles. · GitHub",
+      "favicon_url": null,
+      "referrer_url": "https://github.com/merely-made/turnstone",
+      "transition": "link",
+      "at_ms": 1796957583893,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "18",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "unknown"
+      },
+      "original_unix_micros": 1796957588022000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made/turnstone",
+      "title": "GitHub - merely-made/turnstone: Relate, curate, and cooperatively browse the web with a graph GUI. · GitHub",
+      "favicon_url": null,
+      "referrer_url": null,
+      "transition": "typed",
+      "at_ms": 1796957588022,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "19",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "unknown"
+      },
+      "original_unix_micros": 1796957591546000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made/woodshed",
+      "title": "GitHub - merely-made/woodshed: open source practice toolkit for musicians including scales, chords, tuner, metronome, practice sequencer, and more · GitHub",
+      "favicon_url": null,
+      "referrer_url": null,
+      "transition": "typed",
+      "at_ms": 1796957591546,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "20",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "unknown"
+      },
+      "original_unix_micros": 1796957595294000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made/knot-editor",
+      "title": "GitHub - merely-made/knot-editor: Files-in-place local-first Djot editor and embeddable Mere port · GitHub",
+      "favicon_url": null,
+      "referrer_url": null,
+      "transition": "typed",
+      "at_ms": 1796957595294,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "21",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "visit",
+        "visit_id": "20"
+      },
+      "original_unix_micros": 1796957599053000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made/mere",
+      "title": "GitHub - merely-made/mere: A graph-first knowledge workbench library: addressable content lives as nodes in a spatial graph. · GitHub",
+      "favicon_url": null,
+      "referrer_url": "https://github.com/merely-made/knot-editor",
+      "transition": "link",
+      "at_ms": 1796957599053,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "22",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "unknown"
+      },
+      "original_unix_micros": 1796957603242000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made/knot-editor",
+      "title": "GitHub - merely-made/knot-editor: Files-in-place local-first Djot editor and embeddable Mere port · GitHub",
+      "favicon_url": null,
+      "referrer_url": null,
+      "transition": "typed",
+      "at_ms": 1796957603242,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "23",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "visit",
+        "visit_id": "22"
+      },
+      "original_unix_micros": 1796957606671000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made/genet",
+      "title": "GitHub - merely-made/genet: An embeddable Rust web engine with modular static, interactive, scripted, and full-web profiles. · GitHub",
+      "favicon_url": null,
+      "referrer_url": "https://github.com/merely-made/knot-editor",
+      "transition": "link",
+      "at_ms": 1796957606671,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "24",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "unknown"
+      },
+      "original_unix_micros": 1796957610822000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made/knot-editor",
+      "title": "GitHub - merely-made/knot-editor: Files-in-place local-first Djot editor and embeddable Mere port · GitHub",
+      "favicon_url": null,
+      "referrer_url": null,
+      "transition": "typed",
+      "at_ms": 1796957610822,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "25",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "unknown"
+      },
+      "original_unix_micros": 1796957614344000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made/cleromancy",
+      "title": "GitHub - merely-made/cleromancy: A local-first divination journal for replayable Tarot, dice, and astrology readings. · GitHub",
+      "favicon_url": null,
+      "referrer_url": null,
+      "transition": "typed",
+      "at_ms": 1796957614344,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "26",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "unknown"
+      },
+      "original_unix_micros": 1796957618112000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made/isocosm",
+      "title": "GitHub - merely-made/isocosm: Isocosm: one simulated world used for a VTT, a roguelike, an RPG, and hopefully more! Experimental. · GitHub",
+      "favicon_url": null,
+      "referrer_url": null,
+      "transition": "typed",
+      "at_ms": 1796957618112,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "27",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "unknown"
+      },
+      "original_unix_micros": 1796957621980000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made/genet",
+      "title": "GitHub - merely-made/genet: An embeddable Rust web engine with modular static, interactive, scripted, and full-web profiles. · GitHub",
+      "favicon_url": null,
+      "referrer_url": null,
+      "transition": "typed",
+      "at_ms": 1796957621980,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "28",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "visit",
+        "visit_id": "27"
+      },
+      "original_unix_micros": 1796957626043000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made/netrender",
+      "title": "GitHub - merely-made/netrender: A fork of a GPU-based renderer for the web, rebuilt on Vello for wgpu. · GitHub",
+      "favicon_url": null,
+      "referrer_url": "https://github.com/merely-made/genet",
+      "transition": "link",
+      "at_ms": 1796957626043,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "29",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "unknown"
+      },
+      "original_unix_micros": 1796957630519000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made/genet",
+      "title": "GitHub - merely-made/genet: An embeddable Rust web engine with modular static, interactive, scripted, and full-web profiles. · GitHub",
+      "favicon_url": null,
+      "referrer_url": null,
+      "transition": "typed",
+      "at_ms": 1796957630519,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "30",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "unknown"
+      },
+      "original_unix_micros": 1796957634182000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made/mere",
+      "title": "GitHub - merely-made/mere: A graph-first knowledge workbench library: addressable content lives as nodes in a spatial graph. · GitHub",
+      "favicon_url": null,
+      "referrer_url": null,
+      "transition": "typed",
+      "at_ms": 1796957634182,
+      "private": false
+    },
+    {
+      "source": "chromium",
+      "visit_id": "31",
+      "source_scope": {
+        "product": "chromium",
+        "profile": "merelyllc-trail",
+        "generation": "merelyllc-trail"
+      },
+      "parent": {
+        "kind": "unknown"
+      },
+      "original_unix_micros": 1796957638212000,
+      "source_is_local": true,
+      "url": "https://github.com/merely-made/netrender",
+      "title": "GitHub - merely-made/netrender: A fork of a GPU-based renderer for the web, rebuilt on Vello for wgpu. · GitHub",
+      "favicon_url": null,
+      "referrer_url": null,
+      "transition": "typed",
+      "at_ms": 1796957638212,
+      "private": false
+    }
+  ]
+}

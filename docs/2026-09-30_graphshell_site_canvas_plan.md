@@ -3720,3 +3720,36 @@ Rulings 19-25 settled the fold's look, the old links, the phase order (Ruling
     "Graph commands", "Graph tools" and "Fit graph" beside "View controls";
     the old assertion that browse mode omits them matched by name only and no
     longer binds, which is Turnstone's to settle.
+- 2026-12-11: **A Turnstone browsing trail at `/projects/turnstone/trail/`.**
+  The pinned viewer, unchanged, draws a graph Turnstone's own capture made.
+  - **Trail.** Chrome for Testing 158 clicked the repository links in each
+    README from the organization profile (9 pages, 11 links followed, 31
+    visits), entering only repositories `repositories.toml` lists. The profile's
+    History database became the Companion's delivery through the extension's
+    own `visitObservation` and capture model (`content/trails/turnstone-merely-repos/recorder/`).
+  - **Export.** Turnstone `7519cca4` (branch `claude/project-thread-u9y2t0`)
+    adds `capture_dataset` and the `browsing-host-dataset` bin: the delivery
+    goes through `BrowserHistoryCapture::ingest_batch` into an empty in-memory
+    `MereHost`, and the pages carrying the browser-history facet and the
+    relations it holds come out as a `scenomise.host-dataset/v1`. Its test
+    round-trips the extension fixture through `parse_host_dataset` and
+    `host_dataset_view`.
+  - **Site.** The page publishes the committed export byte for byte, checks its
+    hash against `provenance.json` and parses it with the viewer's reader;
+    `validate-artifact` rebuilds and compares page and dataset. The mount
+    (`trail-mount.js`) follows the roadmap's: WebGPU gate, `browse` presenter,
+    `data-project-link-field="page_url"`. Headless Chromium on SwiftShader
+    mounted it with no page errors; selecting a page shows its link and six
+    directed relationships.
+  - **Gaps found.** (1) The Companion extension did not load in headless
+    Chrome for Testing 158 under Playwright, so the trail went through the
+    browser's History database and the extension's code in Node rather than
+    the installed extension. (2) The presenter's labels are repository words:
+    "Project inspector", "Choose projects", "Project page"; the link labels are
+    fixed in `web_tree/presenter.rs` and only the field is configurable.
+    (3) Faces show no titles until selected; long page titles (GitHub's) read
+    poorly in the inspector. (4) Graphshell and Eidetic are not in
+    `repositories.toml`, so the public-bytes scan refuses links to them; the
+    first trail, which entered both, was re-recorded without them.
+    (5) `repository_history::tests::sampled_projection_marks_unavailable_authority_without_erasing_it`
+    fails in a shallow clone, before and after this change.
