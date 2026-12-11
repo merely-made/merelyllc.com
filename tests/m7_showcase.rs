@@ -18,7 +18,7 @@ fn showcase_authority_is_bounded_and_ordered() {
     let data = PublicSiteData::load(&root).expect("load validated public site data");
     let showcases = data.showcases.ordered();
 
-    assert_eq!(showcases.len(), 6);
+    assert_eq!(showcases.len(), 7);
     assert_eq!(
         showcases
             .iter()
@@ -28,6 +28,7 @@ fn showcase_authority_is_bounded_and_ordered() {
             "turnstone",
             "woodshed",
             "knot-editor",
+            "cleromancy",
             "isocosm",
             "genet",
             "mere"

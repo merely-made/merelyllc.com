@@ -42,23 +42,34 @@ copy = "Knot Editor opens Djot, Gemtext and Scrolltext files in place, with a li
 image = "showcase/knot-editor.png"
 alt = "Knot Editor with field_notes.djot open: Djot source with highlighted headings on the left and its rendered live preview on the right."
 caption = "A Djot document and its live preview, side by side."
-source_url = "https://github.com/merely-made/knot-editor/blob/main/assets/screenshots/source-beside-preview.png"
+source_url = "https://github.com/merely-made/knot-editor/blob/fb233fe/assets/screenshots/source-beside-preview.png"
 source_license = "MPL-2.0"
 
 [[showcase]]
-repository = "isocosm"
+repository = "cleromancy"
 order = 4
+headline = "A divination journal that shows its work."
+copy = "Cleromancy keeps a journal of tarot, dice and astrology readings on your own device. Each reading says how it was made, which deck and layout, and how the cards were drawn, so you can replay it later and see the same thing. Sync with your other devices happens only when you say so."
+image = "showcase/cleromancy.png"
+alt = "Cleromancy showing a three-card reading for the question What am I ready to set down: Queen of Cups reversed, King of Wands upright and The Magician reversed, with the first card's prompt and a note on how the reading was made."
+caption = "A three-card reading, with the record of how it was drawn."
+source_url = "https://github.com/merely-made/cleromancy/blob/60005a4/assets/screenshots/reading.png"
+source_license = "MIT OR Apache-2.0"
+
+[[showcase]]
+repository = "isocosm"
+order = 5
 headline = "One simulated world, played three ways."
 copy = "Isocosm generates a world, its history and its people, and keeps it running whether or not anyone is playing. Three games sit on top of it: Isocosm: VTT, a pixel-art battlemap with campaign records, turn order and peer-to-peer play; Isocosm: Mesocosm, an ecological roguelike of lineages; and Isocosm: Eponym, a second-person action RPG."
 image = "showcase/isocosm.png"
-alt = "Isocosm: VTT displaying a painted isometric battlemap with terrain, four tokens, editing tools, and turn order."
+alt = "Isocosm: VTT showing an isometric battlemap with a river, a road and a terraced hill, four tokens, editing tools, and turn order."
 caption = "The VTT's battlemap, one view of the shared world."
-source_url = "https://github.com/merely-made/isocosm/blob/main/assets/screenshots/battlemap-demo.png"
+source_url = "https://github.com/merely-made/isocosm/blob/549399a8/assets/screenshots/battlemap-demo.png"
 source_license = "MIT OR Apache-2.0"
 
 [[showcase]]
 repository = "genet"
-order = 5
+order = 6
 headline = "A web engine that apps can be built from."
 copy = "Genet is a pure-Rust web engine forked from Servo and rebuilt on wgpu. An app can take only the parts it needs: static documents, interactive pages, scripted pages, or the full web. Every Merely app draws its interface with it, and it renders Gemini and Gopher as natively as HTML."
 image = "showcase/genet.png"
@@ -83,7 +94,7 @@ source_license = "MPL-2.0"
 
 [[showcase]]
 repository = "mere"
-order = 6
+order = 7
 headline = "One graph model, carried between applications."
 copy = "Mere is the library under all of it. It gives every app the same way to address content, lay it out in space, remember it locally and share it with people you trust, so a note made in one app can show up in another. Graphshell is its small reference app."
 image = "showcase/mere.png"
