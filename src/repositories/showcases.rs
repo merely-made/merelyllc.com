@@ -131,6 +131,15 @@ impl ShowcaseManifest {
                 &mut errors,
             );
 
+            if let Some(live_url) = &showcase.live_url
+                && !live_url.starts_with("https://")
+            {
+                errors.push(format!(
+                    "showcase {} live URL is not https",
+                    showcase.repository
+                ));
+            }
+
             for (index, extra) in showcase.images.iter().enumerate() {
                 let position = index + 2;
                 check_nonempty(

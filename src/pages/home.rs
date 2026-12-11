@@ -8,8 +8,8 @@ use crate::site::{
 };
 
 pub const METADATA: PageMetadata = PageMetadata {
-    title: "Merely | Local-first software and community radio",
-    description: "Merely builds local-first software, graph-shaped web tools, and community-owned radio infrastructure in Ashland, Kentucky.",
+    title: "Merely | Software that does what it says",
+    description: "Merely makes a graph-shaped web browser and the apps around it: a practice toolkit for musicians, a plain-text editor, a simulated world, and community radio. Open source, local-first, from Ashland, Kentucky.",
     canonical_url: "https://merelyllc.com/",
 };
 
@@ -30,8 +30,8 @@ pub fn view(data: &PublicSiteData) -> SiteView {
             &[("id", "main")],
             vec![
                 hero(data),
-                radio_feature(),
                 project_showcases(data),
+                radio_feature(),
                 principle(),
             ],
         ),
@@ -61,27 +61,23 @@ fn hero(data: &PublicSiteData) -> SiteView {
             element(
                 "h1",
                 &[("id", "home-title")],
-                vec![txt("Tools for people who are their own infrastructure.")],
+                vec![txt("Software that does what it says.")],
             ),
             element(
                 "p",
                 &[("class", "hero-copy")],
                 vec![txt(
-                    "We build local-first software, graph-shaped web tools, and community-owned radio systems. The work is open, inspectable, and made to keep working on your own terms.",
+                    "I spent a decade wanting a different kind of web browser, so I'm building one, along with the apps that grew up around it. They keep your data on your own devices, they're open source, and they won't upsell you.",
                 )],
             ),
             element(
                 "div",
                 &[("class", "hero-actions")],
                 vec![
-                    link(
-                        "/radio.html",
-                        "Read about community radio",
-                        "button button-primary",
-                    ),
+                    link("#apps", "See the apps", "button button-primary"),
                     link(
                         "/repos/",
-                        "Explore the repository map",
+                        "See how the pieces connect",
                         "button button-quiet",
                     ),
                 ],
@@ -92,7 +88,10 @@ fn hero(data: &PublicSiteData) -> SiteView {
                     "relationships",
                     authority.relations.relation.len().to_string(),
                 ),
-                ("radio specimens", data.devices.device.len().to_string()),
+                (
+                    "apps shown here",
+                    data.showcases.ordered().len().to_string(),
+                ),
             ]),
             element(
                 "div",
@@ -108,7 +107,7 @@ fn radio_feature() -> SiteView {
         "section",
         &[("class", "content-section")],
         vec![
-            section_heading("01", "community radio"),
+            section_heading("02", "community radio"),
             element(
                 "article",
                 &[("class", "feature-card")],
@@ -194,14 +193,17 @@ fn project_showcases(data: &PublicSiteData) -> SiteView {
 
     element(
         "section",
-        &[("class", "content-section home-showcase-section")],
+        &[
+            ("class", "content-section home-showcase-section"),
+            ("id", "apps"),
+        ],
         vec![
-            section_heading("02", "software in view"),
+            section_heading("01", "the apps"),
             element(
                 "p",
                 &[("class", "section-intro")],
                 vec![txt(
-                    "A few current surfaces from the same public repository family. Each profile names the working boundary, its state, and the projects around it.",
+                    "Every picture is a capture of the app itself, taken from its own repository. They show where the work is today, rough edges included.",
                 )],
             ),
             element("div", &[("class", "home-showcase-list")], showcases),
@@ -255,11 +257,21 @@ fn project_showcase(showcase: &ShowcaseRecord, repository: &RepositoryRecord) ->
                     ),
                     element("h3", &[], vec![txt(&showcase.headline)]),
                     element("p", &[], vec![txt(&showcase.copy)]),
-                    link(&profile_href, "Read the project profile", "text-link"),
+                    showcase_links(showcase, &profile_href),
                 ],
             ),
         ],
     )
+}
+
+/// The profile link, and a link to the live app once one is published.
+fn showcase_links(showcase: &ShowcaseRecord, profile_href: &str) -> SiteView {
+    let mut links = Vec::new();
+    if let Some(live_url) = &showcase.live_url {
+        links.push(link(live_url, "Try it in your browser", "text-link"));
+    }
+    links.push(link(profile_href, "Read more", "text-link"));
+    element("div", &[("class", "feature-links")], links)
 }
 
 fn principle() -> SiteView {
@@ -275,7 +287,7 @@ fn principle() -> SiteView {
                 "p",
                 &[("class", "closing-copy")],
                 vec![txt(
-                    "Your tools should explain themselves, preserve your data, and remain useful when somebody else's service is unavailable.",
+                    "Your tools should explain themselves, keep your data, and still work when somebody else's service is down.",
                 )],
             ),
         ],

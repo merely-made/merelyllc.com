@@ -173,7 +173,7 @@ try {
   await showcaseDesktop.goto(`${baseUrl}/`, { waitUntil: "networkidle" });
   assert.equal(
     await showcaseDesktop.locator(".home-showcase-card").count(),
-    5,
+    6,
   );
   const showcaseImages = showcaseDesktop.locator(".home-showcase-figure img");
   for (const image of await showcaseImages.all()) {

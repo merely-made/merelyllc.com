@@ -18,13 +18,20 @@ fn showcase_authority_is_bounded_and_ordered() {
     let data = PublicSiteData::load(&root).expect("load validated public site data");
     let showcases = data.showcases.ordered();
 
-    assert_eq!(showcases.len(), 5);
+    assert_eq!(showcases.len(), 6);
     assert_eq!(
         showcases
             .iter()
             .map(|showcase| showcase.repository.as_str())
             .collect::<Vec<_>>(),
-        ["mere", "genet", "turnstone", "woodshed", "isocosm"]
+        [
+            "turnstone",
+            "woodshed",
+            "knot-editor",
+            "isocosm",
+            "genet",
+            "mere"
+        ]
     );
     for showcase in showcases {
         assert_eq!(

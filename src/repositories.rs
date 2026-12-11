@@ -55,6 +55,10 @@ pub struct ShowcaseRecord {
     /// profile's showcase rotation, in order.
     #[serde(default)]
     pub images: Vec<ShowcaseImageRecord>,
+    /// Where the app runs in a browser, once it does. The home card links
+    /// it beside the profile.
+    #[serde(default)]
+    pub live_url: Option<String>,
     /// The primary image's pixel size, read from the file at load so a page
     /// can reserve its space before the image arrives.
     #[serde(skip)]
