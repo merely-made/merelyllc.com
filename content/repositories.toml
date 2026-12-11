@@ -184,3 +184,14 @@ status = "active"
 license = "MPL-2.0"
 homepage = "https://github.com/merely-made/emblem"
 public = true
+
+[[repository]]
+id = "murm"
+github_slug = "merely-made/murm"
+name = "Murm"
+summary = "The peer layer of the Merely stack: carriers, sessions, admission, sync and conversations over iroh, WebRTC, I2P and Reticulum."
+class = "platform"
+status = "active"
+license = "MPL-2.0"
+homepage = "https://github.com/merely-made/murm"
+public = true

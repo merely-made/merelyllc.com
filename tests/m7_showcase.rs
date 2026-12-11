@@ -99,7 +99,7 @@ fn every_public_repository_has_one_semantic_project_profile() {
         assert_eq!(document.matches("<h1").count(), 1);
         assert!(document.contains(&format!("data-project-id=\"{repository_id}\"")));
         assert!(document.contains(&format!("https://merelyllc.com/projects/{repository_id}/")));
-        assert!(document.contains("href=\"mailto:markik@mer3ly.net\""));
+        assert!(document.contains("href=\"mailto:mark@merelyllc.com\""));
         for relation in &data.authority.relations.relation {
             *relation_counts
                 .entry(relation.id.as_str())

@@ -28,7 +28,7 @@ use crate::spec_roadmap::ROADMAP_DATASET_FILE;
 
 const RECEIPT_SCHEMA: &str = "mer3ly.public-artifact-receipt/v1";
 const GRAPH_SCHEMA: &str = "mer3ly.repo-graph/v1";
-const APPROVED_CONTACT_EMAIL: &str = "markik@mer3ly.net";
+const APPROVED_CONTACT_EMAIL: &str = "mark@merelyllc.com";
 const BASE_FILES: &[&str] = &[
     "CNAME",
     "devices.css",

@@ -838,3 +838,23 @@ publication_gate_status = "not-applicable"
 pages_status = "none"
 packages_status = "not-inventoried"
 actions_workflows = 3
+
+# Existing public repository inventoried 2026-12-11 for editorial coverage.
+# This does not claim the historical migration review covered this project.
+[[migration]]
+id = "murm"
+current_slug = "merely-made/murm"
+target_slug = "merely-made/murm"
+classification = "platform"
+batch = "platform"
+disposition = "already-in-org"
+visibility = "public"
+default_branch = "main"
+head = "db80e329a3e9fdf14536cf565a2f478fa33aed92"
+license_status = "MPL-2.0"
+provenance_status = "not-assessed-in-historical-migration"
+sensitive_information_status = "not-assessed-in-historical-migration"
+publication_gate_status = "not-applicable"
+pages_status = "none"
+packages_status = "not-inventoried"
+actions_workflows = 0

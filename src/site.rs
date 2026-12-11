@@ -53,7 +53,7 @@ pub fn base_schema_graph() -> Vec<Value> {
             "@id": ORGANIZATION_ID,
             "name": "Merely LLC",
             "url": "https://merelyllc.com/",
-            "email": "markik@mer3ly.net",
+            "email": "mark@merelyllc.com",
             "sameAs": ["https://github.com/merely-made"],
             "address": {
                 "@type": "PostalAddress",
@@ -269,8 +269,8 @@ pub fn shell(active: ActivePage, main: SiteView) -> SiteView {
                 &[],
                 vec![
                     link(
-                        "mailto:markik@mer3ly.net",
-                        "markik@mer3ly.net",
+                        "mailto:mark@merelyllc.com",
+                        "mark@merelyllc.com",
                         "footer-link",
                     ),
                     txt(" · "),

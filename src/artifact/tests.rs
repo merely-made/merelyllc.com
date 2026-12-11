@@ -88,7 +88,7 @@ fn public_text_scan_accepts_approved_github_links() {
     let mut errors = Vec::new();
     scan_public_text(
         "index.html",
-        "mailto:markik@mer3ly.net https://github.com/merely-made https://github.com/merely-made/mere",
+        "mailto:mark@merelyllc.com https://github.com/merely-made https://github.com/merely-made/mere",
         &allowed,
         &mut errors,
     );

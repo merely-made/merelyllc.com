@@ -48,7 +48,7 @@ fn pages_are_static_genet_documents() {
             "{name} exposes the skip-link target"
         );
         assert!(
-            document.contains("href=\"mailto:markik@mer3ly.net\""),
+            document.contains("href=\"mailto:mark@merelyllc.com\""),
             "{name} exposes the approved public contact"
         );
         assert!(
