@@ -6,7 +6,7 @@ use mer3ly_site::discovery::{ROBOTS_TXT, sitemap};
 use mer3ly_site::host_dataset::{HOST_DATASET_FILE, repository_host_dataset_json};
 use mer3ly_site::host_history::HOST_HISTORY_FILE;
 use mer3ly_site::message_path;
-use mer3ly_site::pages::{devices, home, projects, radio, repositories, roadmap};
+use mer3ly_site::pages::{devices, home, projects, radio, repositories, roadmap, trail};
 use mer3ly_site::projection_proof::ProjectionProof;
 use mer3ly_site::repositories::PublicSiteData;
 use mer3ly_site::retinue_traces::TraceSet;
@@ -80,6 +80,13 @@ fn build_site(output: &Path) -> std::io::Result<()> {
         &roadmap_page.dataset_json,
     )?;
     fs::write(output.join(roadmap::MOUNT_FILE), roadmap::MOUNT_SCRIPT)?;
+    // Turnstone's exported browsing trail, published as committed.
+    let trail_page = trail::page(root).map_err(std::io::Error::other)?;
+    let trail_path = output.join(trail::PAGE_PATH);
+    fs::create_dir_all(trail_path.parent().expect("trail page has a directory"))?;
+    fs::write(trail_path, &trail_page.html)?;
+    fs::write(output.join(trail::DATASET_FILE), &trail_page.dataset_json)?;
+    fs::write(output.join(trail::MOUNT_FILE), trail::MOUNT_SCRIPT)?;
     fs::create_dir_all(output.join("projects"))?;
     fs::create_dir_all(output.join("devices"))?;
     fs::write(output.join("index.html"), home::document_for(&data))?;

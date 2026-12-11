@@ -176,6 +176,33 @@ pub fn validate_public_artifact(
         DEFAULT_SOCIAL_IMAGE_ALT,
         &mut errors,
     );
+    // The trail is the committed Turnstone export; the page and the published
+    // dataset must match what the committed files build.
+    let trail = read_text(artifact_root, crate::pages::trail::PAGE_PATH, &mut errors);
+    let trail_dataset = read_text(
+        artifact_root,
+        crate::pages::trail::DATASET_FILE,
+        &mut errors,
+    );
+    match crate::pages::trail::page(source_root) {
+        Ok(expected) => {
+            if trail != expected.html {
+                errors.push("trail page differs from the committed trail".to_owned());
+            }
+            if trail_dataset != expected.dataset_json {
+                errors.push("trail dataset differs from the committed export".to_owned());
+            }
+        }
+        Err(error) => errors.push(format!("trail could not be rebuilt: {error}")),
+    }
+    validate_fixed_metadata(
+        &trail,
+        crate::pages::trail::METADATA.canonical_url,
+        DEFAULT_SOCIAL_IMAGE_URL,
+        "image/jpeg",
+        DEFAULT_SOCIAL_IMAGE_ALT,
+        &mut errors,
+    );
     let device_index = read_text(artifact_root, "devices/index.html", &mut errors);
     let robots = read_text(artifact_root, "robots.txt", &mut errors);
     let sitemap = read_text(artifact_root, "sitemap.xml", &mut errors);
