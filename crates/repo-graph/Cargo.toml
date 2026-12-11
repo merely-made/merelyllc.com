@@ -88,10 +88,12 @@ hodograph = { git = "https://github.com/merely-made/eidetic.git", branch = "main
 periplus = { git = "https://github.com/merely-made/eidetic.git", branch = "main" }
 quadstore = { git = "https://github.com/merely-made/eidetic.git", branch = "main" }
 eidetic = { git = "https://github.com/merely-made/eidetic.git", branch = "main" }
-luggage = { git = "https://github.com/merely-made/eidetic.git", branch = "main" }
 stickleback = { git = "https://github.com/merely-made/eidetic.git", branch = "main" }
 muniment = { git = "https://github.com/merely-made/eidetic.git", branch = "main" }
 mere-proofs = { git = "https://github.com/merely-made/eidetic.git", branch = "main" }
+# wgpu-cue's webcue takes this from crates.io while inker takes it from
+# Genet; one source keeps their types identical.
+document-session-api = { git = "https://github.com/merely-made/genet.git", branch = "main" }
 # house patches --from https://github.com/merely-made/mere.git
 # Written by `house patches` (eidetic, crates/house) from the upstream's [patch.crates-io]; `house patches --check` fails when they drift.
 oxjsonld = { git = "https://github.com/mark-ik/oxigraph", branch = "mark-ik/0.5" }
