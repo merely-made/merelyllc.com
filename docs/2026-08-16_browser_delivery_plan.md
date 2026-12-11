@@ -132,8 +132,7 @@ Open: the ARIA projection above and WebAudio behind `woodshed-audio`'s seam.
 
 ### Woodshed in a browser (2026-12-11)
 
-Woodshed runs at `mer3ly.net/woodshed/` (until the domain is pointed, at
-`merely-made.github.io/mer3ly.net/woodshed/`). `woodshed-web` mounts the
+Woodshed runs at `mer3ly.net/woodshed/`. `woodshed-web` mounts the
 product root `stage_root` over a fresh `UiState`, the same view and state the
 desktop draws, through `cambium-genet-web-host`. Woodshed commit f726710c moved
 what both hosts need out of the desktop crate into `woodshed-views`: the
