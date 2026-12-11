@@ -1,6 +1,8 @@
 # Browser delivery
 
-**Status (2026-10-09):** shared Rust behavior now drives the deployed devices,
+**Status (2026-12-11):** Woodshed runs in a browser at mer3ly.net from its own
+codebase; see "Woodshed in a browser" below. As of 2026-10-09, shared Rust
+behavior drives the deployed devices,
 message-path lab and projection proof. Their site presentation remains
 lightweight. The repository page now opens through the shared frozen scene,
 matrix and history readers, loading the existing sandbox on first interaction.
@@ -126,8 +128,41 @@ honestly: input, accessibility, surface, and window. Nothing in the
 application-facing API names a windowing system, which is why woodshed's own
 code stopped importing `winit::keyboard` along the way.
 
-Open: the ARIA projection above, WebAudio behind `woodshed-audio`'s seam, and
-woodshed's own web entry point.
+Open: the ARIA projection above and WebAudio behind `woodshed-audio`'s seam.
+
+### Woodshed in a browser (2026-12-11)
+
+Woodshed runs at `mer3ly.net/woodshed/` (until the domain is pointed, at
+`merely-made.github.io/mer3ly.net/woodshed/`). `woodshed-web` mounts the
+product root `stage_root` over a fresh `UiState`, the same view and state the
+desktop draws, through `cambium-genet-web-host`. Woodshed commit f726710c moved
+what both hosts need out of the desktop crate into `woodshed-views`: the
+custom-paint leaf sync, the bundled faces, the focused-text seam and the key
+policy. Verified in Chrome: the stage, fretboard, Related panel and Set graph
+render; picking a scale, staging it into the Set and typing in catalog search
+all work.
+
+The browser binds the CSS generics (`sans-serif`, `system-ui`, `monospace`,
+`serif`) to bundled faces, because a tab has no system fonts and the host
+installs no fallback. IBM Plex Sans was added for that. Symbol glyphs the
+desktop takes from system fonts (the play triangles on Hear catalog and Run)
+still draw as missing-glyph boxes.
+
+Payload: 18.4 MB raw, 7.3 MB gzipped, `web-release` profile with wasm-opt.
+That is nearly twice the 3.8 MB measured on `graphshell-web` and strengthens
+the case for Livery below.
+
+Delivery is `merely-made/mer3ly.net`: each app is built in its own repository
+(`scripts/build-web.sh` in woodshed), attached to a release of mer3ly.net as
+one archive tagged with the source commit, and named in `apps.toml`. The Pages
+workflow compiles nothing; it downloads the named releases. Wasm stays out of
+git history, as the Operating costs below require. merelyllc.com stays the
+editorial site; mer3ly.net is where the apps run.
+
+Not in the browser yet, each behind an existing seam: sound (WebAudio behind
+`woodshed-audio`), MIDI (Web MIDI behind the MIDI seam) and saving (muniment's
+IndexedDB backend behind the session store, with the persona vault). Until
+then every visit starts fresh and the views' audio requests are dropped.
 
 ## Payload, and the lever that moves it
 
