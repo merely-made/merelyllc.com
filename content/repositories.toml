@@ -195,3 +195,36 @@ status = "active"
 license = "MPL-2.0"
 homepage = "https://github.com/merely-made/murm"
 public = true
+
+[[repository]]
+id = "graphshell"
+github_slug = "merely-made/graphshell"
+name = "Graphshell"
+summary = "The host layer as a library: the contract between apps that show other apps and apps that can be shown, plus Cambium, the shared interface toolkit."
+class = "platform"
+status = "active"
+license = "MPL-2.0"
+homepage = "https://github.com/merely-made/graphshell"
+public = true
+
+[[repository]]
+id = "eidetic"
+github_slug = "merely-made/eidetic"
+name = "Eidetic"
+summary = "Durable storage, graph history, replication, artifact distribution and participant gates that apps compose without adopting Mere's shell."
+class = "platform"
+status = "active"
+license = "MPL-2.0"
+homepage = "https://github.com/merely-made/eidetic"
+public = true
+
+[[repository]]
+id = "gemot"
+github_slug = "merely-made/gemot"
+name = "Gemot"
+summary = "Community membership, governance, standing and federation over shared identity and replication."
+class = "platform"
+status = "active"
+license = "MPL-2.0"
+homepage = "https://github.com/merely-made/gemot"
+public = true

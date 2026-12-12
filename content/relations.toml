@@ -249,3 +249,66 @@ kind = "depends_on"
 provenance = "derived"
 evidence = "Murm's Reticulum and I2P carriers take the retinue and truchman crates from merely-made/retinue."
 verified_on = "2026-12-11"
+
+[[relation]]
+id = "turnstone-depends-on-graphshell"
+source = "turnstone"
+target = "graphshell"
+kind = "depends_on"
+provenance = "derived"
+evidence = "Turnstone's Cargo manifests take its host crates from merely-made/graphshell."
+verified_on = "2026-12-12"
+
+[[relation]]
+id = "knot-editor-depends-on-graphshell"
+source = "knot-editor"
+target = "graphshell"
+kind = "depends_on"
+provenance = "derived"
+evidence = "Knot Editor's Cargo manifests take Cambium and its desktop host from merely-made/graphshell."
+verified_on = "2026-12-12"
+
+[[relation]]
+id = "cleromancy-depends-on-graphshell"
+source = "cleromancy"
+target = "graphshell"
+kind = "depends_on"
+provenance = "derived"
+evidence = "Cleromancy is a Graphshell product; its Cargo manifests take merely-made/graphshell."
+verified_on = "2026-12-12"
+
+[[relation]]
+id = "mere-depends-on-eidetic"
+source = "mere"
+target = "eidetic"
+kind = "depends_on"
+provenance = "derived"
+evidence = "Mere's Cargo manifests take durable storage and history crates from merely-made/eidetic."
+verified_on = "2026-12-12"
+
+[[relation]]
+id = "gemot-depends-on-eidetic"
+source = "gemot"
+target = "eidetic"
+kind = "depends_on"
+provenance = "derived"
+evidence = "Gemot's Cargo manifests take replication crates from merely-made/eidetic."
+verified_on = "2026-12-12"
+
+[[relation]]
+id = "gemot-depends-on-murm"
+source = "gemot"
+target = "murm"
+kind = "depends_on"
+provenance = "derived"
+evidence = "Gemot's Cargo manifests take peer transport from merely-made/murm."
+verified_on = "2026-12-12"
+
+[[relation]]
+id = "knot-editor-depends-on-gemot"
+source = "knot-editor"
+target = "gemot"
+kind = "depends_on"
+provenance = "derived"
+evidence = "Knot Editor's Cargo manifests take shared site and community crates from merely-made/gemot."
+verified_on = "2026-12-12"
