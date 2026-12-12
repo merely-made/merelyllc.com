@@ -33,6 +33,7 @@ const BASE_FILES: &[&str] = &[
     "CNAME",
     "devices.css",
     "favicon.svg",
+    "graph-panel.js",
     "graph-sandbox-mount.js",
     "devices/index.html",
     "index.html",

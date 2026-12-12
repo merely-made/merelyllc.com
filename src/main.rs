@@ -15,6 +15,7 @@ use mer3ly_site::spec_roadmap::ROADMAP_DATASET_FILE;
 
 const FAVICON: &[u8] = include_bytes!("../assets/favicon.svg");
 const GRAPH_SANDBOX_MOUNT: &[u8] = include_bytes!("../assets/graph-sandbox-mount.js");
+const GRAPH_PANEL: &[u8] = include_bytes!("../assets/graph-panel.js");
 const MESSAGE_PATH_LAB: &[u8] = include_bytes!("../assets/message-path-lab.js");
 const OG_IMAGE: &[u8] = include_bytes!("../assets/og.jpg");
 const PROJECTION_PROOF: &[u8] = include_bytes!("../assets/projection-proof.js");
@@ -135,6 +136,7 @@ fn build_site(output: &Path) -> std::io::Result<()> {
         fs::write(destination, bytes)?;
     }
     fs::write(output.join("graph-sandbox-mount.js"), GRAPH_SANDBOX_MOUNT)?;
+    fs::write(output.join("graph-panel.js"), GRAPH_PANEL)?;
     fs::write(output.join("devices.css"), DEVICE_CSS)?;
     fs::write(output.join("message-path-lab.js"), MESSAGE_PATH_LAB)?;
     fs::write(output.join("projection-proof.js"), PROJECTION_PROOF)?;

@@ -78,6 +78,14 @@ pub(super) fn validate_static_assets(
     validate_copied_asset(
         artifact_root,
         source_root,
+        "graph-panel.js",
+        "assets/graph-panel.js",
+        "graph panel",
+        errors,
+    );
+    validate_copied_asset(
+        artifact_root,
+        source_root,
         "projection-proof.js",
         "assets/projection-proof.js",
         "portable projection proof",

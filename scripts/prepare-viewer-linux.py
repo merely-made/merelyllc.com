@@ -25,7 +25,7 @@ for fixture, destination, receipt in [
                          ('org-profile.html', 'projects/org-profile/index.html'),
                          ('history.json', 'repository-host-history.json')]:
         shutil.copyfile(source / name, root / target)
-    for name in ['site.css', 'graph-sandbox-mount.js', 'favicon.svg']:
+    for name in ['site.css', 'graph-sandbox-mount.js', 'graph-panel.js', 'favicon.svg']:
         shutil.copyfile(Path('assets') / name, root / name)
     prefix = re.search(r'data-sandbox-runtime="/(graphshell/[a-f0-9]+)/viewer.js"',
                        (source / 'repos.html').read_text()).group(1)

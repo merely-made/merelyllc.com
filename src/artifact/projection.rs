@@ -44,6 +44,7 @@ pub(super) fn validate_repositories_first_view(
     }
     for (attribute, href) in [
         ("data-sandbox-runtime", crate::viewer::href("viewer.js")),
+        ("data-sandbox-panel", repositories_page::graph_panel_href()),
         (
             "data-sandbox-history-src",
             host_history_href(&frozen.history_json),

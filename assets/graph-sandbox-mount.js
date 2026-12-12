@@ -54,13 +54,19 @@ if (root) {
           style.onload = resolve; style.onerror = () => reject(new Error('Viewer stylesheet unavailable'));
         });
         document.head.append(style);
-        await Promise.all([styled, import(root.dataset.sandboxRuntime)]);
+        const [, , {attachPanel}] = await Promise.all([
+          styled, import(root.dataset.sandboxRuntime), import(root.dataset.sandboxPanel),
+        ]);
         if (controller.signal.aborted) return;
         const viewer = document.createElement('graphshell-tree');
         viewer.className = 'site-graphshell-viewer';
         viewer.setAttribute('data-presenter', 'browse');
         viewer.setAttribute('data-project-link-field', 'project_url');
         viewer.setAttribute('data-source-link-field', 'github_url');
+        // The viewer draws only the graph; the page draws the inspector.
+        viewer.setAttribute('data-panel', 'host');
+        viewer.setAttribute('data-labels', 'rest');
+        viewer.setAttribute('data-territory', 'off');
         // Set data before connection: shared mount must not accept ?dataset=
         // as authority for the published site's graph.
         viewer.setAttribute('data-dataset', dataset);
@@ -71,7 +77,10 @@ if (root) {
           observer.observe(viewer, {attributes: true, attributeFilter: ['data-ready']});
         });
         surface.style.visibility = 'hidden'; surface.hidden = false;
-        surface.append(viewer);
+        const frame = document.createElement('div');
+        frame.className = 'graph-frame';
+        frame.append(viewer, attachPanel(viewer, dataset));
+        surface.append(frame);
         await ready;
         if (controller.signal.aborted) return;
         surface.style.visibility = '';

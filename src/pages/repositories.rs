@@ -29,6 +29,7 @@ pub const METADATA: PageMetadata = PageMetadata {
 
 const GRAPH_SANDBOX_LOADER: &[u8] = include_bytes!("../../assets/graph-sandbox.js");
 const GRAPH_SANDBOX_MOUNT: &[u8] = include_bytes!("../../assets/graph-sandbox-mount.js");
+const GRAPH_PANEL: &[u8] = include_bytes!("../../assets/graph-panel.js");
 const REPO_GRAPH_WASM_GLUE: &[u8] = include_bytes!("../../assets/mer3ly_repo_graph.js");
 const REPO_GRAPH_WASM: &[u8] = include_bytes!("../../assets/mer3ly_repo_graph_bg.wasm");
 const HISTORY_POINT_LIMIT: usize = 24;
@@ -110,6 +111,7 @@ fn graph_viewer(frozen: &FrozenFirstView) -> SiteView {
     let runtime = crate::viewer::href("viewer.js");
     let style = crate::viewer::href("styles.css");
     let history = host_history_href(&frozen.history_json);
+    let panel = graph_panel_href();
     element(
         "section",
         &[
@@ -120,6 +122,7 @@ fn graph_viewer(frozen: &FrozenFirstView) -> SiteView {
             ("data-sandbox-runtime", &runtime),
             ("data-viewer-style", &style),
             ("data-sandbox-history-src", &history),
+            ("data-sandbox-panel", &panel),
         ],
         vec![
             section_heading("01", "repository graph"),
@@ -529,6 +532,14 @@ pub fn graph_sandbox_mount_href() -> String {
     format!(
         "/graph-sandbox-mount.js?v={}",
         &base16ct::lower::encode_string(&Sha256::digest(GRAPH_SANDBOX_MOUNT))[..12]
+    )
+}
+
+/// The page-drawn inspector beside the live graph, imported with the viewer.
+pub fn graph_panel_href() -> String {
+    format!(
+        "/graph-panel.js?v={}",
+        &base16ct::lower::encode_string(&Sha256::digest(GRAPH_PANEL))[..12]
     )
 }
 
