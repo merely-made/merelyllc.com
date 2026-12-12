@@ -128,7 +128,7 @@ honestly: input, accessibility, surface, and window. Nothing in the
 application-facing API names a windowing system, which is why woodshed's own
 code stopped importing `winit::keyboard` along the way.
 
-Open: the ARIA projection above and WebAudio behind `woodshed-audio`'s seam.
+Open: the ARIA projection above.
 
 ### Woodshed in a browser (2026-12-11)
 
@@ -147,8 +147,9 @@ installs no fallback. IBM Plex Sans was added for that. Symbol glyphs the
 desktop takes from system fonts (the play triangles on Hear catalog and Run)
 still draw as missing-glyph boxes.
 
-Payload: 18.4 MB raw, 7.3 MB gzipped, `web-release` profile with wasm-opt.
-That is nearly twice the 3.8 MB measured on `graphshell-web` and strengthens
+Payload: 23.6 MB raw, 9.0 MB gzipped, `web-release` profile with wasm-opt.
+The profile optimizes for speed (7.7 MB gzipped at `opt-level = "s"`) because
+sound renders on the page's own thread. That is more than twice the 3.8 MB measured on `graphshell-web` and strengthens
 the case for Livery below.
 
 Delivery is `merely-made/mer3ly.net`: each app is built in its own repository
@@ -158,10 +159,16 @@ workflow compiles nothing; it downloads the named releases. Wasm stays out of
 git history, as the Operating costs below require. merelyllc.com stays the
 editorial site; mer3ly.net is where the apps run.
 
-Not in the browser yet, each behind an existing seam: sound (WebAudio behind
-`woodshed-audio`), MIDI (Web MIDI behind the MIDI seam) and saving (muniment's
-IndexedDB backend behind the session store, with the persona vault). Until
-then every visit starts fresh and the views' audio requests are dropped.
+Sound landed on 2026-12-12 (Woodshed commit 4bbdd603): the desktop's audio
+backend moved into `woodshed-playback`, and CPAL carries the same graph to Web
+Audio. Measured in Chrome: the metronome, catalog and Card previews, Rehearsal
+and the Looper's backing produce signal. A long repaint can still cause a short
+hiccup. Woodshed's host and platform plan records the details.
+
+Not in the browser yet, each behind an existing seam: the microphone (tuner,
+recording, calibration), MIDI (Web MIDI behind the MIDI seam) and saving
+(muniment's IndexedDB backend behind the session store, with the persona
+vault). Until then every visit starts fresh.
 
 ## Payload, and the lever that moves it
 
