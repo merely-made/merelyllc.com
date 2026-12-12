@@ -264,7 +264,7 @@ fn hero(data: &PublicSiteData) -> SiteView {
                 "p",
                 &[("class", "hero-copy")],
                 vec![txt(
-                    "Every project below is public. The links among them are shown as ordinary text first, so the family remains legible without JavaScript, WebGPU, or a graph canvas.",
+                    "Every project below is public. The links among them are shown as ordinary text first, so the family remains legible without JavaScript or a graph canvas.",
                 )],
             ),
             hero_ledger(&[

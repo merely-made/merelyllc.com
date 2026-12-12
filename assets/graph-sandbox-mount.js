@@ -13,7 +13,11 @@ if (root) {
   // Legacy sandbox scenes describe a different model. Never silently discard
   // them or reinterpret their authored positions as a Graphshell document.
   const legacy = location.hash.startsWith('#graphshell-scene=');
-  const eligible = () => !!navigator.gpu;
+  // The qualified viewer draws through WebGL2 in every browser (see mount.js),
+  // so WebGL2, not WebGPU, decides whether the live graph is offered.
+  const eligible = () => {
+    try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
+  };
   const refuse = () => {
     root.dataset.sandboxState = 'unavailable';
     surface.hidden = true;
@@ -40,7 +44,6 @@ if (root) {
     try {
       await Promise.race([deadline, (async () => {
         if (query.get('graph-sandbox') === 'no-wasm') throw new Error('Forced fallback');
-        if (!await navigator.gpu.requestAdapter()) throw new Error('WebGPU adapter unavailable');
         const response = await fetch(root.dataset.sandboxHistorySrc, {signal: controller.signal});
         if (!response.ok) throw new Error(`History HTTP ${response.status}`);
         const dataset = await response.text();
@@ -89,7 +92,7 @@ if (root) {
     frozen.querySelector('.graph-sandbox-frozen-scene').addEventListener('pointerdown', start);
     open.addEventListener('click', start);
   } else {
-    say('Static project map shown. The live graph requires WebGPU.');
+    say('Static project map shown. The live graph needs WebGL2, which this browser does not offer.');
   }
   if (legacy) {
     say('Cannot import this older sandbox scene. You can browse the current projects.');

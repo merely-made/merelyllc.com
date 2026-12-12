@@ -3753,3 +3753,17 @@ Rulings 19-25 settled the fold's look, the old links, the phase order (Ruling
     first trail, which entered both, was re-recorded without them.
     (5) `repository_history::tests::sampled_projection_marks_unavailable_authority_without_erasing_it`
     fails in a shallow clone, before and after this change.
+- 2026-12-12: **The live graph is offered wherever WebGL2 exists, not only
+  where WebGPU does.** The pinned viewer has drawn through WebGL2 in every
+  browser since 2026-11-19, but `/repos/`, the roadmap and the trail still
+  hid the Open button without `navigator.gpu` and refused on a null WebGPU
+  adapter. That turned away Firefox, Safari before WebGPU, and Linux
+  Chromium, all of which can draw the graph. Supersedes "Mobile and browsers
+  without WebGPU keep the frozen view" under Ruling 157 for the WebGPU part.
+  - **Gate.** Each mount asks for a `webgl2` context; without one the Open
+    button stays hidden and the status says the graph needs WebGL2. The
+    adapter check is gone. Copy that named WebGPU now names WebGL2.
+  - **Smoke.** `no-webgpu` now opens the live graph to ready; `no-adapter` is
+    replaced by `no-webgl2` (no Open button, no viewer download). The desktop
+    case records the WebGL2 renderer instead of a WebGPU adapter. All 13
+    viewer cases pass headless (Chromium, SwiftShader) against a local build.

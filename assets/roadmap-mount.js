@@ -6,7 +6,8 @@
 
 // The roadmap's live map: Graphshell's qualified viewer, imported unchanged on
 // request, drawing the roadmap dataset the site publishes. The frozen scene
-// stays the reading for visitors without WebGPU.
+// stays the reading for visitors without WebGL2,
+// which the viewer draws through in every browser.
 const root = document.querySelector('[data-roadmap-map]');
 if (root) {
   const open = root.querySelector('[data-roadmap-open]');
@@ -14,16 +15,16 @@ if (root) {
   const surface = root.querySelector('[data-roadmap-surface]');
   const text = root.querySelector('[data-roadmap-text]');
   const say = (text) => { status.textContent = text; };
-  if (!navigator.gpu) {
+  const hasWebGL2 = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } };
+  if (!hasWebGL2()) {
     open.hidden = true;
     if (text) text.open = true;
-    say('The live map needs WebGPU; the frozen scene below is the same graph.');
+    say('The live map needs WebGL2; the frozen scene below is the same graph.');
   }
   open.addEventListener('click', async () => {
     open.disabled = true;
     say('Loading the live map…');
     try {
-      if (!await navigator.gpu.requestAdapter()) throw new Error('no WebGPU adapter');
       const style = document.createElement('link');
       style.rel = 'stylesheet';
       style.href = root.dataset.viewerStyle;

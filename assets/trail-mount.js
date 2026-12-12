@@ -6,22 +6,23 @@
 
 // The Turnstone trail's live graph: Graphshell's qualified viewer, imported
 // unchanged on request, drawing the host dataset Turnstone's browser capture
-// exported. The text reading stays for visitors without WebGPU.
+// exported. The text reading stays for visitors without WebGL2,
+// which the viewer draws through in every browser.
 const root = document.querySelector('[data-trail-map]');
 if (root) {
   const open = root.querySelector('[data-trail-open]');
   const status = root.querySelector('[data-trail-status]');
   const surface = root.querySelector('[data-trail-surface]');
   const say = (text) => { status.textContent = text; };
-  if (!navigator.gpu) {
+  const hasWebGL2 = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } };
+  if (!hasWebGL2()) {
     open.hidden = true;
-    say('The live graph needs WebGPU; the list below is the same trail.');
+    say('The live graph needs WebGL2; the list below is the same trail.');
   }
   open.addEventListener('click', async () => {
     open.disabled = true;
     say('Loading the live graph…');
     try {
-      if (!await navigator.gpu.requestAdapter()) throw new Error('no WebGPU adapter');
       const style = document.createElement('link');
       style.rel = 'stylesheet';
       style.href = root.dataset.viewerStyle;

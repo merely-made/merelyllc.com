@@ -16,7 +16,7 @@ export async function checkQualifiedViewer(browser, baseUrl, receiptRoot) {
     try {
       await run(page);
       assert.deepEqual(errors.filter(error => !allowedErrors.some(pattern => pattern.test(error))), [], `${name}: uncaught page errors`);
-      if (['desktop', 'touch-live', 'legacy-share', 'no-script', 'mobile', 'tablet', 'no-webgpu'].includes(name)) {
+      if (['desktop', 'touch-live', 'legacy-share', 'no-script', 'mobile', 'tablet', 'no-webgpu', 'no-webgl2'].includes(name)) {
         assert.deepEqual(consoleErrors, [], `${name}: console errors`);
       }
       results.cases[name] = 'pass';
@@ -94,12 +94,14 @@ export async function checkQualifiedViewer(browser, baseUrl, receiptRoot) {
     await page.mouse.wheel(0, -100);
     await page.waitForTimeout(250);
     assert.equal(await page.evaluate(() => scrollY), y, 'graph wheel must not scroll document');
-    const adapter = await page.evaluate(async () => {
-      const a = await navigator.gpu.requestAdapter();
-      return a ? {vendor: a.info.vendor, architecture: a.info.architecture, device: a.info.device, description: a.info.description} : null;
+    // The viewer draws through WebGL2; record the renderer that drew it.
+    const adapter = await page.evaluate(() => {
+      const gl = document.createElement('canvas').getContext('webgl2');
+      const info = gl?.getExtension('WEBGL_debug_renderer_info');
+      return gl ? {vendor: info ? gl.getParameter(info.UNMASKED_VENDOR_WEBGL) : gl.getParameter(gl.VENDOR), renderer: info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)} : null;
     });
-    assert.ok(adapter, 'viewer requires WebGPU adapter');
-    if (process.env.MER3LY_REQUIRE_HARDWARE === 'true') assert.ok(adapter.vendor === 'amd' && !/swiftshader/i.test(JSON.stringify(adapter)), 'local acceptance needs AMD hardware');
+    assert.ok(adapter, 'viewer requires WebGL2');
+    if (process.env.MER3LY_REQUIRE_HARDWARE === 'true') assert.ok(/amd|radeon/i.test(JSON.stringify(adapter)) && !/swiftshader/i.test(JSON.stringify(adapter)), 'local acceptance needs AMD hardware');
     results.adapter = adapter;
     results.browsing_routes = await checkBrowsingRoutes(page, viewer, {pauseForCapture: true});
     // A pointer context menu can change the active subject. Re-establish the
@@ -205,15 +207,23 @@ export async function checkQualifiedViewer(browser, baseUrl, receiptRoot) {
     await page.screenshot({path: path.join(receiptRoot, 'viewer-touch-live.png'), timeout: 90000});
     results.screenshots.push('viewer-touch-live.png');
   });
+  // WebGPU is not required: the viewer draws through WebGL2 in every browser.
   await check('no-webgpu', {}, async page => {
     await page.addInitScript(() => Object.defineProperty(navigator, 'gpu', {value: undefined}));
-    await goto(page); await staticReading(page); await page.locator('[data-static-matrix] > summary').click();
+    await goto(page); await staticReading(page);
     assert.deepEqual(await heavy(page), []);
+    await activate(page); await state(page, 'ready');
+    assert.equal(await page.locator('graphshell-tree').getAttribute('data-ready'), 'true');
   });
-  await check('no-adapter', {}, async page => {
-    await page.addInitScript(() => Object.defineProperty(navigator, 'gpu', {value: {requestAdapter: async () => null}}));
-    await goto(page); await activate(page); await state(page, 'unavailable');
-    await staticReading(page); assert.deepEqual(await heavy(page), []);
+  await check('no-webgl2', {}, async page => {
+    await page.addInitScript(() => {
+      const original = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (kind, ...rest) { return kind === 'webgl2' ? null : original.call(this, kind, ...rest); };
+    });
+    await goto(page); await staticReading(page); await page.locator('[data-static-matrix] > summary').click();
+    assert.equal(await page.locator('[data-sandbox-open]').isVisible(), false);
+    assert.match(await page.locator('[data-sandbox-status]').textContent(), /needs WebGL2/);
+    assert.deepEqual(await heavy(page), []);
   });
   await check('legacy-share', {}, async page => {
     await page.goto(`${baseUrl}/repos/#graphshell-scene=legacy`, {waitUntil: 'networkidle'});
