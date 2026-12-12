@@ -3911,6 +3911,54 @@ tbody tr:last-child td {
 
 /* The embedded viewer owns gestures inside this finite desktop surface. */
 .site-graphshell-viewer { width: 100%; height: 720px; max-height: 85vh; min-height: 480px; }
+
+/* The live graph takes the site's palette: the viewer reads these Tabard
+   roles from its host element and recomputes when they change, so it follows
+   the light and dark themes. */
+.site-graphshell-viewer {
+  --tabard-color-bg: var(--cream);
+  --tabard-color-surface: var(--parchment);
+  --tabard-color-surface-2: var(--paper);
+  --tabard-color-text: var(--ink);
+  --tabard-color-text-dim: var(--faint);
+  --tabard-color-text-header: var(--oxblood);
+  --tabard-color-primary: var(--oxblood-fill);
+  --tabard-color-on-primary: var(--on-accent);
+  --tabard-color-secondary: var(--lake);
+  --tabard-color-tertiary: var(--ember);
+  --tabard-color-on-tertiary: var(--shell);
+  --tabard-color-accent: var(--oxblood);
+  --tabard-color-focus: var(--ember);
+  --tabard-color-border: var(--line);
+  --tabard-color-border-strong: var(--faint);
+  --tabard-color-success: var(--graph-sage);
+  --tabard-color-danger: var(--oxblood);
+  --tabard-color-category-1: var(--ember);
+  --tabard-color-category-2: var(--graph-sage);
+  --tabard-color-category-3: var(--lake-fill);
+  --tabard-color-category-4: var(--faint);
+  --tabard-color-category-5: var(--oxblood-fill);
+  --gs-canvas-background: var(--cream);
+  --gs-canvas-edge: var(--graph-edge);
+  --graph-sage: #5f7f4f;
+  --graph-edge: #cfc6b2;
+}
+
+@media screen {
+  :root[data-theme="dark"] .site-graphshell-viewer {
+    --graph-sage: #a9b99a;
+    --graph-edge: #4a4256;
+    --tabard-color-category-3: var(--lake);
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .site-graphshell-viewer {
+    --graph-sage: #a9b99a;
+    --graph-edge: #4a4256;
+    --tabard-color-category-3: var(--lake);
+  }
+}
 [data-sandbox-interface][hidden] { display: none; }
 
 /* Readings remain in the document; disclosure keeps the graph entrance concise. */
