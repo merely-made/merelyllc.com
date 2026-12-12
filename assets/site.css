@@ -20,6 +20,124 @@
   --page: min(100% - 48px, 960px);
   --h1-home: clamp(1.8rem, 4.75vw, 3.5rem);
   --h1-inner: clamp(1.7rem, 4.2vw, 3.1rem);
+  /* Roles that stay put in both themes: text on dark or accent fills, and
+     the fills themselves. */
+  --on-accent: #f0ebdd;
+  --on-fill: #fff;
+  --oxblood-fill: var(--oxblood);
+  --oxblood-fill-hover: var(--oxblood-hover);
+  --lake-fill: var(--lake);
+  --inverse: var(--ink);
+  color-scheme: light;
+}
+
+/* Dark theme, screen only. A visitor's saved choice (data-theme on <html>,
+   set by the inline theme script) wins; without one the system decides. */
+@media screen {
+  :root[data-theme="dark"] {
+    --oxblood: #e8957f;
+    --oxblood-hover: #f2b3a1;
+    --oxblood-fill: #8a2a20;
+    --oxblood-fill-hover: #a3382b;
+    --lake: #9dbbe0;
+    --lake-edge: #5d7290;
+    --lake-fill: #34577f;
+    --ember: #d9954a;
+    --sage: #3a4434;
+    --parchment: #1b1720;
+    --cream: #221d28;
+    --paper: #2a2431;
+    --ink: #ece5d6;
+    --muted: #b9b1a2;
+    --faint: #948c80;
+    --line: #463e4f;
+    --line-soft: #342d3c;
+    --inverse: #0f0c13;
+    color-scheme: dark;
+  }
+  :root[data-theme="dark"] .provenance-derived {
+    background: #22324a;
+  }
+  :root[data-theme="dark"] .provenance-curated {
+    background: #3d2c1a;
+    color: #e6b47a;
+  }
+  :root[data-theme="dark"] .graph-sandbox-matrix button {
+    background: rgba(42, 36, 49, 0.6);
+  }
+  :root[data-theme="dark"] .message-path-node-label {
+    background: rgba(42, 36, 49, 0.92);
+  }
+  :root[data-theme="dark"] .projection-proof-node-label {
+    background: rgba(42, 36, 49, 0.92);
+  }
+  :root[data-theme="dark"] .message-path-screen-text {
+    color: var(--ink);
+  }
+  :root[data-theme="dark"] .graph-sandbox-node[data-face="delta"].change-added .graph-sandbox-node-mark {
+    color: #9cc49d;
+    border-color: #9cc49d;
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --oxblood: #e8957f;
+    --oxblood-hover: #f2b3a1;
+    --oxblood-fill: #8a2a20;
+    --oxblood-fill-hover: #a3382b;
+    --lake: #9dbbe0;
+    --lake-edge: #5d7290;
+    --lake-fill: #34577f;
+    --ember: #d9954a;
+    --sage: #3a4434;
+    --parchment: #1b1720;
+    --cream: #221d28;
+    --paper: #2a2431;
+    --ink: #ece5d6;
+    --muted: #b9b1a2;
+    --faint: #948c80;
+    --line: #463e4f;
+    --line-soft: #342d3c;
+    --inverse: #0f0c13;
+    color-scheme: dark;
+  }
+  :root:not([data-theme="light"]) .provenance-derived {
+    background: #22324a;
+  }
+  :root:not([data-theme="light"]) .provenance-curated {
+    background: #3d2c1a;
+    color: #e6b47a;
+  }
+  :root:not([data-theme="light"]) .graph-sandbox-matrix button {
+    background: rgba(42, 36, 49, 0.6);
+  }
+  :root:not([data-theme="light"]) .message-path-node-label {
+    background: rgba(42, 36, 49, 0.92);
+  }
+  :root:not([data-theme="light"]) .projection-proof-node-label {
+    background: rgba(42, 36, 49, 0.92);
+  }
+  :root:not([data-theme="light"]) .message-path-screen-text {
+    color: var(--ink);
+  }
+  :root:not([data-theme="light"]) .graph-sandbox-node[data-face="delta"].change-added .graph-sandbox-node-mark {
+    color: #9cc49d;
+    border-color: #9cc49d;
+  }
+}
+
+.theme-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.theme-toggle[hidden] {
+  display: none;
 }
 
 *,
@@ -104,7 +222,7 @@ ol {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   background: var(--shell);
-  color: var(--parchment);
+  color: var(--on-accent);
   font: 600 0.75rem/1 var(--font-mono);
 }
 
@@ -256,13 +374,13 @@ h1 {
 }
 
 .button-primary {
-  background: var(--oxblood);
-  color: var(--parchment);
+  background: var(--oxblood-fill);
+  color: var(--on-accent);
 }
 
 .button-primary:hover {
-  background: var(--oxblood-hover);
-  color: var(--parchment);
+  background: var(--oxblood-fill-hover);
+  color: var(--on-accent);
 }
 
 .button-quiet {
@@ -270,12 +388,12 @@ h1 {
 }
 
 .button-night {
-  border-color: var(--parchment);
-  color: var(--parchment);
+  border-color: var(--on-accent);
+  color: var(--on-accent);
 }
 
 .button-night:hover {
-  background: var(--parchment);
+  background: var(--on-accent);
   color: var(--shell);
 }
 
@@ -543,11 +661,11 @@ h1 {
 }
 
 .graph-legend-node.class-product {
-  background: var(--oxblood);
+  background: var(--oxblood-fill);
 }
 
 .graph-legend-node.class-platform {
-  background: var(--lake);
+  background: var(--lake-fill);
 }
 
 .graph-legend-node.class-foundation {
@@ -562,11 +680,11 @@ h1 {
   width: 24px;
   height: 2px;
   flex: 0 0 auto;
-  background: var(--lake);
+  background: var(--lake-fill);
 }
 
 .graph-legend-edge.kind-host-for {
-  background: var(--oxblood);
+  background: var(--oxblood-fill);
 }
 
 .graph-legend-edge.kind-renders-with {
@@ -628,8 +746,8 @@ h1 {
 
 .graph-sandbox-open:hover:not(:disabled),
 .graph-sandbox-open:focus-visible {
-  background: var(--oxblood);
-  color: var(--paper);
+  background: var(--oxblood-fill);
+  color: var(--on-fill);
 }
 
 .graph-sandbox-open[hidden] {
@@ -820,7 +938,7 @@ h1 {
   height: 8px;
   grid-row: 1 / span 2;
   border-radius: 50%;
-  background: var(--lake);
+  background: var(--lake-fill);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--lake) 16%, transparent);
 }
 
@@ -939,8 +1057,8 @@ h1 {
   padding: 0 14px;
   border: 1px solid var(--ink);
   border-radius: 20px;
-  color: var(--paper);
-  background: var(--ink);
+  color: var(--on-fill);
+  background: var(--inverse);
   font: 600 0.56rem/1 var(--font-mono);
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -1012,8 +1130,8 @@ h1 {
   transform: translate(-50%, -50%);
   border: 1px solid rgba(63, 52, 39, 0.42);
   border-radius: 50%;
-  color: var(--paper);
-  background: var(--lake);
+  color: var(--on-fill);
+  background: var(--lake-fill);
   box-shadow: 0 4px 12px rgba(48, 39, 28, 0.18);
   font: 700 0.59rem/1 var(--font-mono);
   letter-spacing: 0.04em;
@@ -1072,12 +1190,12 @@ h1 {
   border: 2px solid var(--paper);
   outline: 1px solid var(--lake-edge);
   outline-offset: 7px;
-  background: var(--lake);
+  background: var(--lake-fill);
 }
 
 .graph-sandbox-node.primitive-hexagon .graph-sandbox-node-mark {
   border-radius: 0;
-  background: var(--lake);
+  background: var(--lake-fill);
   clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%);
 }
 
@@ -1094,7 +1212,7 @@ h1 {
 
 .graph-sandbox-node.primitive-diamond .graph-sandbox-node-mark {
   border-radius: 0;
-  background: var(--oxblood);
+  background: var(--oxblood-fill);
   clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
 }
 
@@ -1103,7 +1221,7 @@ h1 {
 }
 
 .graph-sandbox-node.class-person .graph-sandbox-node-mark {
-  background: var(--oxblood);
+  background: var(--oxblood-fill);
 }
 
 .graph-sandbox-node.class-community .graph-sandbox-node-mark {
@@ -1126,8 +1244,8 @@ h1 {
 .graph-sandbox-node[data-face="orbit"] .graph-sandbox-node-mark {
   border-radius: 50%;
   clip-path: none;
-  color: var(--paper);
-  background: var(--lake);
+  color: var(--on-fill);
+  background: var(--lake-fill);
 }
 
 .graph-sandbox-node-label {
@@ -1216,7 +1334,7 @@ h1 {
   width: 56px;
   height: 1px;
   transform: rotate(-38deg);
-  background: var(--oxblood);
+  background: var(--oxblood-fill);
 }
 
 .graph-sandbox-node:hover,
@@ -1311,8 +1429,8 @@ h1 {
 }
 
 .graph-sandbox-matrix-cell.has-relation {
-  color: var(--paper);
-  background: var(--lake);
+  color: var(--on-fill);
+  background: var(--lake-fill);
   font-size: 0.78rem;
 }
 
@@ -1384,7 +1502,7 @@ h1 {
   border: 2px solid var(--paper);
   border-radius: 50%;
   outline: 1px solid var(--lake-edge);
-  background: var(--lake);
+  background: var(--lake-fill);
 }
 
 .graph-sandbox-deck {
@@ -1527,8 +1645,8 @@ h1 {
 
 .repository-filter-input:checked + .repository-filter-label {
   border-color: var(--oxblood);
-  background: var(--oxblood);
-  color: var(--parchment);
+  background: var(--oxblood-fill);
+  color: var(--on-accent);
 }
 
 .repository-filter-input:checked + .repository-filter-label span {
@@ -1794,7 +1912,7 @@ h1 {
   padding: 34px 38px;
   border-radius: 8px;
   background: var(--shell);
-  color: var(--parchment);
+  color: var(--on-accent);
 }
 
 .repository-source-note .eyebrow {
@@ -2076,7 +2194,7 @@ h1 {
   position: absolute;
   inset: 8px;
   border-radius: 50%;
-  background: var(--oxblood);
+  background: var(--oxblood-fill);
 }
 
 .message-path-node-label {
@@ -2443,7 +2561,7 @@ tbody tr:last-child td {
   border: 1px solid #3a3345;
   border-radius: 8px;
   background: var(--shell);
-  color: var(--parchment);
+  color: var(--on-accent);
 }
 
 .night-card .card-kicker {

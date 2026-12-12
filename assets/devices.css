@@ -811,3 +811,18 @@
     background: #f0a24a;
   }
 }
+
+/* Dark theme (see site.css): text the light theme sets in --shell. */
+@media screen {
+  :root[data-theme="dark"] .radio-screen-text,
+  :root[data-theme="dark"] .radio-control-field select {
+    color: var(--ink);
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .radio-screen-text,
+  :root:not([data-theme="light"]) .radio-control-field select {
+    color: var(--ink);
+  }
+}

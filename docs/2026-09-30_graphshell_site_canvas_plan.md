@@ -3767,3 +3767,17 @@ Rulings 19-25 settled the fold's look, the old links, the phase order (Ruling
     replaced by `no-webgl2` (no Open button, no viewer download). The desktop
     case records the WebGL2 renderer instead of a WebGPU adapter. All 13
     viewer cases pass headless (Chromium, SwiftShader) against a local build.
+- 2026-12-12: **The site has a dark theme.** Mark: the graph follows the
+  site's light palette, and the site offers a selectable dark theme. A
+  header button cycles auto, light and dark; auto follows the system, and
+  the choice is saved in this browser (`mer3ly.theme`). An inline script in
+  `<head>` applies a saved choice before first paint; without script the
+  system preference decides. Dark rules are screen-only, so print stays light.
+  - **Roles.** Text on dark or accent fills uses `--on-accent`/`--on-fill`, and
+    the fills use `--oxblood-fill`, `--lake-fill` and `--inverse`, so the dark
+    theme can lighten `--oxblood` and `--lake` as text colours without
+    washing out buttons. Light values resolve exactly as before.
+  - **Not yet:** the live graph canvas keeps its own dark palette until the
+    viewer takes a host-supplied theme (planned with the split inspector).
+  - **Smoke.** The full site smoke stalls at the projection proof's replay in
+    a cloud container on main and on this change alike; the viewer cases pass.

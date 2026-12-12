@@ -249,6 +249,21 @@ pub fn shell(active: ActivePage, main: SiteView) -> SiteView {
                                 "nav-link",
                             )],
                         ),
+                        // Shown by THEME_SCRIPT; without script the system theme decides.
+                        element(
+                            "li",
+                            &[],
+                            vec![element(
+                                "button",
+                                &[
+                                    ("type", "button"),
+                                    ("class", "nav-link theme-toggle"),
+                                    ("data-theme-toggle", ""),
+                                    ("hidden", "hidden"),
+                                ],
+                                vec![txt("theme: auto")],
+                            )],
+                        ),
                     ],
                 )],
             ),
@@ -409,6 +424,11 @@ fn render_body(
     render_shell(metadata, &body_markup, page_stylesheet)
 }
 
+/// The visitor's colour theme: auto (follow the system), light or dark, saved
+/// in this browser only. Inline and before the stylesheet so a saved choice
+/// applies before first paint; it also reveals and drives the header toggle.
+const THEME_SCRIPT: &str = "<script>(()=>{const k='mer3ly.theme',r=document.documentElement,o=['auto','light','dark'];let s=null;try{s=localStorage.getItem(k)}catch{}if(s==='light'||s==='dark')r.dataset.theme=s;addEventListener('DOMContentLoaded',()=>{const b=document.querySelector('[data-theme-toggle]');if(!b)return;const c=()=>r.dataset.theme||'auto',show=()=>{b.textContent='theme: '+c();b.setAttribute('aria-label','Colour theme: '+c()+'. Change theme.')};b.hidden=false;show();b.addEventListener('click',()=>{const n=o[(o.indexOf(c())+1)%3];try{n==='auto'?localStorage.removeItem(k):localStorage.setItem(k,n)}catch{}if(n==='auto')delete r.dataset.theme;else r.dataset.theme=n;show()})})})()</script>";
+
 fn render_shell(
     metadata: &DocumentMetadata<'_>,
     body_markup: &str,
@@ -449,6 +469,7 @@ fn render_shell(
   <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n\
   <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n\
   <link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Young+Serif&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap\">\n\
+  {theme_script}\n\
   <link rel=\"stylesheet\" href=\"{stylesheet_href}\">\n\
 {page_stylesheet_link}\
   <script type=\"application/ld+json\">{json_ld}</script>\n\
@@ -464,6 +485,7 @@ fn render_shell(
         stylesheet_href = escape_attr(&stylesheet_href),
         page_stylesheet_link = page_stylesheet_link,
         json_ld = metadata.json_ld,
+        theme_script = THEME_SCRIPT,
         body = body_markup,
     )
 }
