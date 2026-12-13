@@ -1,6 +1,6 @@
 # Browser delivery
 
-**Status (2026-12-11):** Woodshed runs in a browser at mer3ly.net from its own
+**Status (2026-12-13):** Woodshed runs in a browser at mer3ly.net from its own
 codebase; see "Woodshed in a browser" below. As of 2026-10-09, shared Rust
 behavior drives the deployed devices,
 message-path lab and projection proof. Their site presentation remains
@@ -130,7 +130,18 @@ code stopped importing `winit::keyboard` along the way.
 
 Open: the ARIA projection above.
 
-### Woodshed in a browser (2026-12-11)
+### Woodshed in a browser (2026-12-13)
+
+[Run Woodshed](https://mer3ly.net/woodshed/). The release named in
+`mer3ly.net/apps.toml` at review is `woodshed-20261212-4bbdd603c`.
+That includes sound. It predates the Related note clock in Woodshed
+`4dd51c7f`. Updating either site's pages does not update the app bundle.
+
+The company site's carousel uses the Stage image credited in
+`content/showcases.toml`. Its theme switch and `assets/graph-panel.js`
+control the site and repository map, not the embedded practice surface.
+Changes shared with desktop belong in Woodshed's Rust views. The historical
+Chrome observations below apply to the builds they describe.
 
 Woodshed runs at `mer3ly.net/woodshed/`. `woodshed-web` mounts the
 product root `stage_root` over a fresh `UiState`, the same view and state the
@@ -266,15 +277,15 @@ and measuring it needs nightly and `build-std`.
 Revisit when a JavaScript engine lands in a browser application, or when an
 application demonstrably wants more than 4 GB.
 
-## Application order
+## Original application order (August 2026)
 
 Ranked by what each one teaches, with the owner's assessment recorded:
 
-1. **woodshed**, the obvious second. Most developed, and the donor of the
-   desktop host it would now follow into the browser. Its audio is `cpal`, so
-   it carries the WebAudio problem.
-2. **hocket**, same audio problem, same value in solving it. Woodshed and
-   hocket share `audio-primitives`, so the backend seam is solved once.
+1. **Woodshed:** delivered with playback. See the December findings above.
+2. **Hocket:** uses the same native `audio-runtime` but has its own engine
+   and capture policy. The shared DSP library does not supply a browser
+   device. Browser input, clock behavior and project round trips remain open.
+
 3. **cleromancy**, admissible once its design is settled.
 4. **isometry**, conditional on whether people can join instances. That is the
    same relay question as collaboration, so it follows that work rather than
@@ -284,9 +295,12 @@ Ranked by what each one teaches, with the owner's assessment recorded:
 6. **mesocosm** and **paredros**: not settled, not beyond prototype. Out of
    scope until they are.
 
-Audio is the first real challenge and it lands immediately. It is a backend
-swap from `cpal` to WebAudio behind the existing `woodshed-audio` seam, not a
-recompile.
+**Audio boundary, December 2026.** CPAL itself supplies Web Audio output
+in Woodshed. Its `woodshed-playback` backend is shared by its two hosts,
+not by every application. Redshank's browser target mounts the desktop
+views over fixture state, without decoding or advancing playback.
+Wavicle's Wasm-compatible codec does not supply any of those host services.
+Ringdown's MIDI and instrument support is desktop work.
 
 ## Costs
 
@@ -296,8 +310,8 @@ recompile.
   Paid once; six applications collect it.
 - A `web` feature cone and a presenter crate per application. Small per
   application, and the shape is already proven twice.
-- WebAudio backend behind the `woodshed-audio` seam. Shared by woodshed and
-  hocket through `audio-primitives`.
+- Browser audio input, device policy and durable media storage per host.
+  Shared signal processing alone does not cover these.
 - Browser transport: iroh over wasm, plus whatever session and presence model
   joining implies. The largest single item, and the one with no existing proof
   in this stack.
@@ -307,7 +321,8 @@ recompile.
 
 ### Payload
 
-3.8 MB gzipped per application with Stylo, on the measured Graphshell figure.
+The original 3.8 MB gzipped figure was for Graphshell, not a per-app size.
+Woodshed measured 9.0 MB gzipped with the speed profile above.
 Plausibly under a megabyte once Livery displaces it, unmeasured until it does.
 
 ### Infrastructure
