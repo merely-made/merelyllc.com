@@ -3,8 +3,8 @@ use std::path::Path;
 
 use crate::repositories::{AuthorityError, PublicSiteData, RepositoryRecord, ShowcaseRecord};
 use crate::site::{
-    ActivePage, PageMetadata, SiteView, element, hero_ledger, link, render_with, section_heading,
-    shell, txt,
+    ActivePage, PageMetadata, SiteView, element, hero_ledger, link, render_with_body_end,
+    section_heading, shell, txt,
 };
 
 pub const METADATA: PageMetadata = PageMetadata {
@@ -19,8 +19,14 @@ pub fn document(root: &Path) -> Result<String, AuthorityError> {
 }
 
 pub fn document_for(data: &PublicSiteData) -> String {
-    render_with(&METADATA, || view(data))
+    render_with_body_end(&METADATA, || view(data), CAROUSEL_SCRIPT)
 }
+
+/// Turns the stacked app cards into one carousel: a tab per app, arrows
+/// (and the arrow keys) through every screenshot, and the card's text and
+/// screenshot caption following along. Extra screenshots load only when
+/// shown. Without script the cards stay stacked with their first image.
+const CAROUSEL_SCRIPT: &str = "<script>(()=>{const l=document.querySelector('[data-showcase-carousel]');if(!l)return;const cards=[...l.querySelectorAll('.home-showcase-card')];if(cards.length<2)return;const slides=[];cards.forEach((c,ci)=>c.querySelectorAll('.home-showcase-figure img').forEach((im,ii)=>slides.push({c,ci,im,ii})));let i=0;const tabs=document.createElement('div');tabs.className='home-showcase-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Apps');const btns=cards.map((c,ci)=>{const b=document.createElement('button');b.type='button';b.className='home-showcase-tab';b.setAttribute('role','tab');b.textContent=c.dataset.appName;b.addEventListener('click',()=>go(slides.findIndex(s=>s.ci===ci)));tabs.append(b);return b});l.before(tabs);l.classList.add('is-carousel');cards.forEach(c=>{const f=c.querySelector('.home-showcase-figure');[['prev','Previous screenshot',-1,'\\u2039'],['next','Next screenshot',1,'\\u203a']].forEach(([k,a,d,t])=>{const b=document.createElement('button');b.type='button';b.className='home-showcase-step is-'+k;b.setAttribute('aria-label',a);b.textContent=t;b.addEventListener('click',()=>go(i+d));f.append(b)})});const key=e=>{if(e.key==='ArrowRight'){go(i+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(i-1);e.preventDefault()}};tabs.addEventListener('keydown',key);l.addEventListener('keydown',key);function go(n){i=(n+slides.length)%slides.length;const s=slides[i];cards.forEach((c,ci)=>{c.hidden=ci!==s.ci});btns.forEach((b,ci)=>b.setAttribute('aria-selected',String(ci===s.ci)));const imgs=[...s.c.querySelectorAll('.home-showcase-figure img')];imgs.forEach((im,ii)=>{if(ii===s.ii){if(!im.getAttribute('src'))im.src=im.dataset.src;im.hidden=false}else im.hidden=true});const shot=s.c.querySelector('.home-showcase-shot');if(shot)shot.textContent=s.im.dataset.caption+(imgs.length>1?' ('+(s.ii+1)+' of '+imgs.length+')':'')}go(0)})()</script>";
 
 pub fn view(data: &PublicSiteData) -> SiteView {
     shell(
@@ -190,7 +196,14 @@ fn project_showcases(data: &PublicSiteData) -> SiteView {
                     "Screenshots of the prototypes as they run today, rough edges included.",
                 )],
             ),
-            element("div", &[("class", "home-showcase-list")], showcases),
+            element(
+                "div",
+                &[
+                    ("class", "home-showcase-list"),
+                    ("data-showcase-carousel", ""),
+                ],
+                showcases,
+            ),
             link(
                 "/repos/",
                 "Explore every repository and relationship",
@@ -205,26 +218,43 @@ fn project_showcase(showcase: &ShowcaseRecord, repository: &RepositoryRecord) ->
     let profile_href = format!("/projects/{}/", repository.id);
     let (width, height) = showcase.image_size.unwrap_or((16, 9));
     let (width, height) = (width.to_string(), height.to_string());
+    let mut figure = vec![element(
+        "img",
+        &[
+            ("src", image_src.as_str()),
+            ("alt", showcase.alt.as_str()),
+            ("width", width.as_str()),
+            ("height", height.as_str()),
+            ("loading", "lazy"),
+            ("decoding", "async"),
+            ("data-caption", showcase.caption.as_str()),
+        ],
+        vec![],
+    )];
+    // Further screenshots wait, unloaded, for the carousel to show them.
+    for extra in &showcase.images {
+        let extra_src = format!("/{}", extra.image);
+        figure.push(element(
+            "img",
+            &[
+                ("class", "home-showcase-extra"),
+                ("data-src", extra_src.as_str()),
+                ("alt", extra.alt.as_str()),
+                ("decoding", "async"),
+                ("data-caption", extra.caption.as_str()),
+                ("hidden", ""),
+            ],
+            vec![],
+        ));
+    }
     element(
         "article",
-        &[("class", "home-showcase-card")],
+        &[
+            ("class", "home-showcase-card"),
+            ("data-app-name", repository.name.as_str()),
+        ],
         vec![
-            element(
-                "figure",
-                &[("class", "home-showcase-figure")],
-                vec![element(
-                    "img",
-                    &[
-                        ("src", image_src.as_str()),
-                        ("alt", showcase.alt.as_str()),
-                        ("width", width.as_str()),
-                        ("height", height.as_str()),
-                        ("loading", "lazy"),
-                        ("decoding", "async"),
-                    ],
-                    vec![],
-                )],
-            ),
+            element("figure", &[("class", "home-showcase-figure")], figure),
             element(
                 "div",
                 &[("class", "home-showcase-copy")],
@@ -240,6 +270,11 @@ fn project_showcase(showcase: &ShowcaseRecord, repository: &RepositoryRecord) ->
                         ))],
                     ),
                     element("h3", &[], vec![txt(&showcase.headline)]),
+                    element(
+                        "p",
+                        &[("class", "home-showcase-shot")],
+                        vec![txt(&showcase.caption)],
+                    ),
                     element("p", &[], vec![txt(&showcase.copy)]),
                     showcase_links(showcase, &profile_href),
                 ],

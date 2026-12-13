@@ -2636,7 +2636,7 @@ tbody tr:last-child td {
   grid-column: 1;
 }
 
-.home-showcase-copy > p:not(.card-kicker) {
+.home-showcase-copy > p:not(.card-kicker):not(.home-showcase-shot) {
   grid-column: 2;
   grid-row: 1 / span 2;
   margin-top: 0;
@@ -2656,10 +2656,73 @@ tbody tr:last-child td {
   text-wrap: balance;
 }
 
-.home-showcase-copy > p:not(.card-kicker),
+.home-showcase-copy > p:not(.card-kicker):not(.home-showcase-shot),
 .project-showcase-copy > p {
   margin-top: 17px;
   color: var(--muted);
+}
+
+.home-showcase-shot {
+  grid-column: 1;
+  margin-top: 14px;
+  color: var(--muted);
+  font: italic 0.98rem/1.45 var(--font-prose);
+}
+
+/* The carousel: tabs, one card at a time, arrows over the screenshot. */
+.home-showcase-card[hidden],
+.home-showcase-figure img[hidden] {
+  display: none;
+}
+
+.home-showcase-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.home-showcase-tab {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--muted);
+  font: 500 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.home-showcase-tab[aria-selected="true"] {
+  border-color: var(--heading);
+  color: var(--heading);
+}
+
+.home-showcase-list.is-carousel .home-showcase-figure {
+  position: relative;
+}
+
+.home-showcase-step {
+  position: absolute;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translateY(-50%);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.9;
+}
+
+.home-showcase-step.is-prev {
+  left: 10px;
+}
+
+.home-showcase-step.is-next {
+  right: 10px;
 }
 
 .showcase-index-link {
@@ -3532,13 +3595,13 @@ tbody tr:last-child td {
 
   .home-showcase-copy > .card-kicker,
   .home-showcase-copy > h3,
-  .home-showcase-copy > p:not(.card-kicker),
+  .home-showcase-copy > p:not(.card-kicker):not(.home-showcase-shot),
   .home-showcase-copy > .text-link {
     grid-column: 1;
     grid-row: auto;
   }
 
-  .home-showcase-copy > p:not(.card-kicker) {
+  .home-showcase-copy > p:not(.card-kicker):not(.home-showcase-shot) {
     margin-top: 17px;
   }
 

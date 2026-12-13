@@ -175,25 +175,7 @@ try {
     await showcaseDesktop.locator(".home-showcase-card").count(),
     7,
   );
-  const showcaseImages = showcaseDesktop.locator(".home-showcase-figure img");
-  for (const image of await showcaseImages.all()) {
-    await image.scrollIntoViewIfNeeded();
-  }
-  await showcaseDesktop.waitForFunction(() =>
-    [...document.querySelectorAll(".home-showcase-figure img")].every(
-      (image) => image.complete,
-    ),
-  );
-  assert.equal(
-    await showcaseImages.evaluateAll((images) =>
-      images.every(
-        (image) =>
-          image.complete && image.naturalWidth > 0 && image.naturalHeight > 0,
-      ),
-    ),
-    true,
-    "desktop showcase images did not decode",
-  );
+  await checkShowcaseCarousel(showcaseDesktop, "desktop");
   assert.equal(await horizontalOverflow(showcaseDesktop), 0);
   assert.deepEqual(
     showcaseDesktopDiagnostics,
@@ -216,27 +198,7 @@ try {
   });
   const showcaseMobileDiagnostics = collectDiagnostics(showcaseMobile);
   await showcaseMobile.goto(`${baseUrl}/`, { waitUntil: "networkidle" });
-  const mobileShowcaseImages = showcaseMobile.locator(
-    ".home-showcase-figure img",
-  );
-  for (const image of await mobileShowcaseImages.all()) {
-    await image.scrollIntoViewIfNeeded();
-  }
-  await showcaseMobile.waitForFunction(() =>
-    [...document.querySelectorAll(".home-showcase-figure img")].every(
-      (image) => image.complete,
-    ),
-  );
-  assert.equal(
-    await mobileShowcaseImages.evaluateAll((images) =>
-      images.every(
-        (image) =>
-          image.complete && image.naturalWidth > 0 && image.naturalHeight > 0,
-      ),
-    ),
-    true,
-    "mobile showcase images did not decode",
-  );
+  await checkShowcaseCarousel(showcaseMobile, "mobile");
   assert.equal(await horizontalOverflow(showcaseMobile), 0);
   assert.deepEqual(
     showcaseMobileDiagnostics,
@@ -1551,4 +1513,46 @@ async function projectMetadata(page) {
       code_repository: entity.codeRepository,
     };
   });
+}
+
+// The home carousel: one tab per showcase card, each tab's screenshot
+// decodes, and the arrows reach and load a further screenshot.
+async function checkShowcaseCarousel(page, label) {
+  const tabs = page.locator(".home-showcase-tab");
+  const cards = await page.locator(".home-showcase-card").count();
+  assert.equal(await tabs.count(), cards, `${label} carousel tabs`);
+  const visible = page.locator(
+    ".home-showcase-card:not([hidden]) .home-showcase-figure img:not([hidden])",
+  );
+  const decoded = async (what) => {
+    assert.equal(await visible.count(), 1, `${label} ${what}: one screenshot shown`);
+    await visible.scrollIntoViewIfNeeded();
+    await page.waitForFunction(
+      () => {
+        const image = document.querySelector(
+          ".home-showcase-card:not([hidden]) .home-showcase-figure img:not([hidden])",
+        );
+        return image?.complete && image.naturalWidth > 0;
+      },
+      null,
+      { timeout: 15_000 },
+    );
+  };
+  for (let index = 0; index < cards; index += 1) {
+    await tabs.nth(index).click();
+    assert.equal(
+      await page.locator(".home-showcase-card:not([hidden])").count(),
+      1,
+      `${label} tab ${index} shows one card`,
+    );
+    await decoded(`tab ${index}`);
+  }
+  const extras = await page.locator(".home-showcase-extra").count();
+  if (extras > 0) {
+    await tabs.first().click();
+    for (let step = 0; step < 3; step += 1) {
+      await page.locator(".home-showcase-card:not([hidden]) .home-showcase-step.is-next").click();
+      await decoded(`next ${step}`);
+    }
+  }
 }
