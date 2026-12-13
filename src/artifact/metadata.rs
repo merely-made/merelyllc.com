@@ -198,11 +198,9 @@ pub(super) fn validate_device_metadata(
     }) {
         errors.push(format!("{label} has invalid TechArticle structured data"));
     }
-    if device.status != DeviceStatus::Sellable
-        && graph.iter().any(|node| node.get("offers").is_some())
-    {
+    if graph.iter().any(|node| node.get("offers").is_some()) {
         errors.push(format!(
-            "{label} publishes an Offer for a non-sellable device"
+            "{label} publishes an Offer; the catalog sells nothing"
         ));
     }
 

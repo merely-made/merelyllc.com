@@ -24,11 +24,8 @@ state = "open"
 device = "The exact equipment grant, grantee record, and conditions for this board revision have not yet been accepted into the catalog."
 antenna = "The authorized antenna set, connector path, placement, and labeling conditions remain to be documented."
 operating_envelope = "Retinue enforces selected regional frequency and power limits; each alternate firmware image must carry limits appropriate to this exact hardware."
-note = "Protocol support and software licensing do not replace equipment authorization. The authorization record must be reviewed before sale."
+note = "Protocol support and software licensing do not replace equipment authorization."
 
-[device.sale]
-state = "not-offered"
-note = "This development specimen has no purchase link. Sale waits for a complete recipe, assembled-product testing, and a reviewed authorization record."
 
 [[device.network_support]]
 name = "Reticulum"
@@ -66,7 +63,7 @@ note = "The image exchanged a byte-exact 4 KiB Reticulum Resource in both direct
 [[device.evidence]]
 label = "Owner installation"
 state = "proven"
-note = "The published V4 ledger retains installer and recovery receipts for the public cabled route. Firmware proof does not complete the enclosure, power, antenna, or sale recipe."
+note = "The published V4 ledger retains installer and recovery receipts for the public cabled route. Firmware proof does not complete the enclosure, power or antenna recipe."
 
 [[device.open_requirement]]
 label = "Printed enclosure"
@@ -82,7 +79,7 @@ note = "Name the exact antenna and connector path, then record placement, strain
 
 [[device.open_requirement]]
 label = "Sale readiness"
-note = "Complete the authorization record, labeling, instructions, supplier traceability, product safety work, and assembled-product review before enabling purchase."
+note = "Complete the authorization record, labeling, instructions, supplier traceability, and product safety work before this recipe can be called complete."
 
 [[device]]
 id = "t114-field-radio"
@@ -108,11 +105,8 @@ state = "open"
 device = "The exact equipment grant, grantee record, and conditions for this board revision have not yet been accepted into the catalog."
 antenna = "The authorized antenna set, connector path, placement, and labeling conditions remain to be documented."
 operating_envelope = "Retinue enforces selected regional frequency and power limits; each alternate firmware image must carry limits appropriate to this exact hardware."
-note = "Protocol support and software licensing do not replace equipment authorization. The authorization record must be reviewed before sale."
+note = "Protocol support and software licensing do not replace equipment authorization."
 
-[device.sale]
-state = "not-offered"
-note = "This development specimen has no purchase link. Sale waits for a complete recipe, assembled-product testing, and a reviewed authorization record."
 
 [[device.network_support]]
 name = "Reticulum"
@@ -166,4 +160,4 @@ note = "Name the exact antenna and connector path, then record placement, strain
 
 [[device.open_requirement]]
 label = "Sale readiness"
-note = "Complete the authorization record, labeling, instructions, supplier traceability, product safety work, and assembled-product review before enabling purchase."
+note = "Complete the authorization record, labeling, instructions, supplier traceability, and product safety work before this recipe can be called complete."

@@ -657,31 +657,9 @@
   color: var(--muted);
 }
 
-.device-purchase-section {
+/* The last section ends the page with room to breathe. */
+.device-profile-main > .device-profile-section:last-child {
   padding-bottom: 120px;
-}
-
-.purchase-unavailable {
-  margin-top: 25px;
-  padding: 30px 34px;
-  border: 1px dashed var(--lake-edge);
-  border-radius: 8px;
-  background: var(--cream);
-}
-
-.purchase-unavailable strong {
-  color: var(--oxblood);
-  font: 400 1.45rem/1.2 var(--font-wordmark);
-}
-
-.purchase-unavailable p {
-  max-width: 64ch;
-  margin-top: 9px;
-  color: var(--muted);
-}
-
-.purchase-link {
-  margin-top: 25px;
 }
 
 @media (max-width: 760px) {
@@ -754,10 +732,6 @@
   .evidence-item:last-child,
   .catalog-choice:last-child {
     border-bottom: 0;
-  }
-
-  .purchase-unavailable {
-    padding: 24px 22px;
   }
 
   .radio-bench-heading,

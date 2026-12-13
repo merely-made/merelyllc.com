@@ -42,7 +42,6 @@ pub struct DeviceRecord {
     #[serde(default)]
     pub flash_recipe: Vec<FlashRecipe>,
     pub authorization: AuthorizationRecord,
-    pub sale: SaleRecord,
     #[serde(default)]
     pub evidence: Vec<DeviceEvidence>,
     #[serde(default)]
@@ -56,7 +55,6 @@ pub enum DeviceStatus {
     DevelopmentSpecimen,
     ProvenRecipe,
     AssembledPrototype,
-    Sellable,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -96,22 +94,6 @@ pub struct AuthorizationRecord {
 pub enum AuthorizationState {
     Open,
     Reviewed,
-}
-
-#[derive(Clone, Debug, Deserialize, Serialize)]
-#[serde(deny_unknown_fields)]
-pub struct SaleRecord {
-    pub state: SaleState,
-    pub note: String,
-    #[serde(default)]
-    pub purchase_url: Option<String>,
-}
-
-#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
-#[serde(rename_all = "kebab-case")]
-pub enum SaleState {
-    NotOffered,
-    Available,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -277,7 +259,6 @@ impl DeviceCatalog {
                     device.authorization.operating_envelope.as_str(),
                 ),
                 ("authorization note", device.authorization.note.as_str()),
-                ("sale note", device.sale.note.as_str()),
             ] {
                 check_public_text(&format!("device {} {field}", device.id), value, &mut errors);
             }
@@ -328,60 +309,13 @@ impl DeviceCatalog {
                 }
             }
 
-            match device.status {
-                DeviceStatus::Sellable => {
-                    if device.authorization.state != AuthorizationState::Reviewed {
-                        errors.push(format!(
-                            "sellable device {} requires reviewed authorization",
-                            device.id
-                        ));
-                    }
-                    if device.sale.state != SaleState::Available {
-                        errors.push(format!(
-                            "sellable device {} requires an available sale record",
-                            device.id
-                        ));
-                    }
-                    if device.sale.purchase_url.is_none() {
-                        errors.push(format!(
-                            "sellable device {} requires a purchase_url",
-                            device.id
-                        ));
-                    }
-                    if !device.open_requirement.is_empty() {
-                        errors.push(format!(
-                            "sellable device {} still has open requirements",
-                            device.id
-                        ));
-                    }
-                }
-                _ => {
-                    if device.sale.state != SaleState::NotOffered {
-                        errors.push(format!(
-                            "non-sellable device {} must be marked not-offered",
-                            device.id
-                        ));
-                    }
-                    if device.sale.purchase_url.is_some() {
-                        errors.push(format!(
-                            "non-sellable device {} cannot have a purchase_url",
-                            device.id
-                        ));
-                    }
-                    if device.open_requirement.is_empty() {
-                        errors.push(format!(
-                            "non-sellable device {} must disclose open requirements",
-                            device.id
-                        ));
-                    }
-                }
-            }
-            if let Some(url) = &device.sale.purchase_url {
-                check_https_url(
-                    &format!("device {} purchase_url", device.id),
-                    url,
-                    &mut errors,
-                );
+            // A catalog entry is a build reference: it always says what
+            // is still missing.
+            if device.open_requirement.is_empty() {
+                errors.push(format!(
+                    "device {} must disclose open requirements",
+                    device.id
+                ));
             }
         }
 
@@ -410,7 +344,6 @@ impl DeviceStatus {
             Self::DevelopmentSpecimen => "development specimen",
             Self::ProvenRecipe => "proven recipe",
             Self::AssembledPrototype => "assembled prototype",
-            Self::Sellable => "available to buy",
         }
     }
 }
@@ -429,15 +362,6 @@ impl AuthorizationState {
         match self {
             Self::Open => "authorization record open",
             Self::Reviewed => "authorization reviewed",
-        }
-    }
-}
-
-impl SaleState {
-    pub const fn label(self) -> &'static str {
-        match self {
-            Self::NotOffered => "not offered for sale",
-            Self::Available => "available to buy",
         }
     }
 }
@@ -516,13 +440,6 @@ fn check_source_document(device_id: &str, value: &str, errors: &mut Vec<String>)
             "device {device_id} source_document must be a public relative Retinue evidence path"
         ));
     }
-}
-
-fn check_https_url(label: &str, value: &str, errors: &mut Vec<String>) {
-    if !value.starts_with("https://") || value.contains('@') {
-        errors.push(format!("{label} must be a credential-free HTTPS URL"));
-    }
-    check_public_text(label, value, errors);
 }
 
 #[cfg(test)]

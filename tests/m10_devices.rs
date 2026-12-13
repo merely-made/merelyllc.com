@@ -1,7 +1,7 @@
 use std::path::{Path, PathBuf};
 
 use mer3ly_site::devices::{
-    AuthorizationState, DeviceCatalog, DeviceStatus, EvidenceState, NetworkSupportState, SaleState,
+    AuthorizationState, DeviceCatalog, DeviceStatus, EvidenceState, NetworkSupportState,
 };
 use mer3ly_site::firmware_catalog::{FirmwareCatalog, FirmwareRecipeState};
 use mer3ly_site::pages::devices;
@@ -22,8 +22,6 @@ fn catalog_exposes_two_honest_development_specimens() {
     assert_eq!(devices[1].id, "t114-field-radio");
     for device in devices {
         assert_eq!(device.status, DeviceStatus::DevelopmentSpecimen);
-        assert_eq!(device.sale.state, SaleState::NotOffered);
-        assert!(device.sale.purchase_url.is_none());
         assert!(device.open_requirement.len() >= 4);
         assert_eq!(device.authorization.state, AuthorizationState::Open);
         assert!(
@@ -86,7 +84,10 @@ fn index_starts_with_roles_and_distinguishes_the_forms() {
     let data = PublicSiteData::load(workspace_root()).expect("public site data");
     let document = devices::index_document_for(&data.devices);
 
-    assert!(document.contains("Start with the job. Keep the recipe open."));
+    assert!(
+        document.contains("Radios I&#x27;ve built, and how to build them.")
+            || document.contains("Radios I've built, and how to build them.")
+    );
     assert!(document.contains("choose a role"));
     assert!(document.contains("device-silhouette-v4"));
     assert!(document.contains("device-silhouette-t114"));
@@ -95,7 +96,7 @@ fn index_starts_with_roles_and_distinguishes_the_forms() {
 }
 
 #[test]
-fn profile_order_puts_purchase_after_the_open_recipe() {
+fn profile_order_follows_the_open_recipe() {
     let data = PublicSiteData::load(workspace_root()).expect("public site data");
     for device in data.devices.ordered() {
         let document = devices::document_for(device, &data.firmware);
@@ -107,9 +108,6 @@ fn profile_order_puts_purchase_after_the_open_recipe() {
         let authorization = document
             .find("radio authorization")
             .expect("authorization section");
-        let purchase = document
-            .find("buy assembled hardware")
-            .expect("purchase section");
 
         assert!(
             recipe < build
@@ -117,10 +115,9 @@ fn profile_order_puts_purchase_after_the_open_recipe() {
                 && verify < networks
                 && networks < flash
                 && flash < authorization
-                && authorization < purchase
         );
-        assert!(document.contains("data-purchase-status=\"unavailable\""));
-        assert!(!document.contains("class=\"button button-primary purchase-link\""));
+        assert!(!document.contains("purchase"));
+        assert!(!document.contains("buy assembled"));
         assert!(
             document.contains("One selected personality at a time")
                 || document.contains("one selected personality at a time")
@@ -139,7 +136,6 @@ fn catalog_layout_has_phone_specific_single_column_ledgers() {
         ".device-spec-grid",
         ".catalog-choice-grid",
         ".authorization-grid",
-        ".purchase-unavailable",
         ".radio-bench-grid",
         ".radio-oled",
         ".radio-screen-text",
@@ -383,7 +379,7 @@ fn the_site_resolve_holds_no_reticulum_licensed_crate() {
 }
 
 #[test]
-fn profiles_render_the_retained_installer_ledger_before_sale() {
+fn profiles_render_the_retained_installer_ledger() {
     let data = PublicSiteData::load(workspace_root()).expect("public site data");
     let v4 = data
         .devices
@@ -402,11 +398,5 @@ fn profiles_render_the_retained_installer_ledger_before_sale() {
     let t114_document = devices::document_for(t114, &data.firmware);
     assert!(t114_document.contains("partial recipe"));
     assert!(t114_document.contains("required external interface check is still open"));
-    let install = t114_document
-        .find("install firmware")
-        .expect("firmware section");
-    let purchase = t114_document
-        .find("buy assembled hardware")
-        .expect("purchase section");
-    assert!(install < purchase);
+    assert!(t114_document.contains("install firmware"));
 }

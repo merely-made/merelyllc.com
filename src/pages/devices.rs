@@ -3,7 +3,7 @@ use std::path::Path;
 use serde_json::json;
 use sha2::{Digest, Sha256};
 
-use crate::devices::{DeviceCatalog, DeviceRecord, DeviceStatus};
+use crate::devices::{DeviceCatalog, DeviceRecord};
 use crate::firmware_catalog::{FirmwareCatalog, FirmwarePackage, FirmwareRecipeState};
 use crate::repositories::{AuthorityError, PublicSiteData};
 use crate::site::{
@@ -19,7 +19,7 @@ const RADIO_MIRROR_WASM: &[u8] = include_bytes!("../../assets/radio_mirror_bg.wa
 
 pub const INDEX_METADATA: PageMetadata = PageMetadata {
     title: "Radio hardware catalog | Merely",
-    description: "Open radio hardware recipes ordered by product role, with demonstrated network support, installation paths, authorization records, missing work, and sale state kept separate.",
+    description: "Build notes for the radios I have built: parts, firmware, the networks each one has been shown to work on, and what is still missing. A reference for anyone who wants to make one.",
     canonical_url: "https://merelyllc.com/devices/",
 };
 
@@ -134,7 +134,7 @@ fn device_json_ld(device: &DeviceRecord, canonical: &str) -> String {
         "url": canonical,
         "publisher": { "@id": ORGANIZATION_ID },
         "isBasedOn": evidence_url,
-        "articleSection": ["Exact recipe state", "Build it", "Verify it", "Network support", "Install firmware", "Radio authorization", "Purchase"]
+        "articleSection": ["Exact recipe state", "Build it", "Verify it", "Network support", "Install firmware", "Radio authorization"]
     }));
     json_ld_for_script(&json!({
         "@context": "https://schema.org",
@@ -156,24 +156,19 @@ fn index_view(catalog: &DeviceCatalog) -> SiteView {
                         ("aria-labelledby", "device-catalog-title"),
                     ],
                     vec![
-                        element(
-                            "p",
-                            &[("class", "eyebrow")],
-                            vec![txt("open hardware catalog")],
-                        ),
+                        element("p", &[("class", "eyebrow")], vec![txt("build reference")]),
                         element(
                             "h1",
                             &[("id", "device-catalog-title")],
-                            vec![txt("Start with the job. Keep the recipe open.")],
+                            vec![txt("Radios I've built, and how to build them.")],
                         ),
                         element(
                             "p",
                             &[("class", "hero-copy")],
                             vec![txt(concat!(
-                                "Each device begins as a role and becomes an exact build recipe. ",
-                                "Demonstrated networks, installable images, radio authorization, ",
-                                "and sale readiness stay separate. Any purchase link comes after ",
-                                "the complete DIY path.",
+                                "These are the radios I have built, written up so you can build one too: ",
+                                "the parts, how to flash the firmware, which networks each has been ",
+                                "shown to work on, and what is still unfinished.",
                             ))],
                         ),
                         catalog_flow(),
@@ -191,7 +186,7 @@ fn index_view(catalog: &DeviceCatalog) -> SiteView {
                                 "These are working board-level specimens. Their Reticulum, ",
                                 "Meshtastic, and MeshCore receipts are stated as demonstrated ",
                                 "support; their public flashing flows, authorization dossiers, ",
-                                "enclosures, power assemblies, and sale readiness remain separate work.",
+                                "enclosures and power assemblies are still unfinished.",
                             ))],
                         ),
                         element(
@@ -217,8 +212,7 @@ fn catalog_flow() -> SiteView {
             "verify it",
             "choose a network",
             "install firmware",
-            "check authorization",
-            "buy assembled",
+            "check your local radio rules",
         ]
         .into_iter()
         .enumerate()
@@ -308,7 +302,7 @@ fn catalog_principle() -> SiteView {
                 "p",
                 &[("class", "closing-copy")],
                 vec![txt(
-                    "The assembled object is a convenience. The recipe, evidence, and right to replace its software are the product's foundation.",
+                    "The recipe, the evidence and your right to replace the software matter more than any finished box.",
                 )],
             ),
         ],
@@ -334,7 +328,6 @@ fn device_view(device: &DeviceRecord, firmware: &FirmwareCatalog) -> SiteView {
                 network_section(device),
                 flash_section(device, firmware),
                 authorization_section(device),
-                purchase_section(device),
             ],
         ),
     )
@@ -366,7 +359,7 @@ fn device_hero(device: &DeviceRecord) -> SiteView {
                 &[("class", "device-status-notice")],
                 vec![
                     element("strong", &[], vec![txt("Current boundary")]),
-                    txt(" This is a development specimen, not a finished kit or offered product."),
+                    txt(" This is a development specimen: a working build, not a finished kit."),
                 ],
             ),
         ],
@@ -462,45 +455,6 @@ fn authorization_section(device: &DeviceRecord) -> SiteView {
                 ],
             ),
         ],
-    )
-}
-
-fn purchase_section(device: &DeviceRecord) -> SiteView {
-    let mut contents = vec![
-        section_heading("07", "buy assembled hardware"),
-        element(
-            "p",
-            &[("class", "section-lead")],
-            vec![txt(
-                "The purchase control comes last, after the recipe, evidence, network support, installation paths, and radio authorization.",
-            )],
-        ),
-    ];
-    match (&device.status, &device.sale.purchase_url) {
-        (DeviceStatus::Sellable, Some(url)) => contents.push(external_link(
-            url,
-            "Buy this assembled device ↗",
-            "button button-primary purchase-link",
-        )),
-        _ => contents.push(element(
-            "div",
-            &[
-                ("class", "purchase-unavailable"),
-                ("data-purchase-status", "unavailable"),
-            ],
-            vec![
-                element("strong", &[], vec![txt(device.sale.state.label())]),
-                element("p", &[], vec![txt(&device.sale.note)]),
-            ],
-        )),
-    }
-    element(
-        "section",
-        &[(
-            "class",
-            "content-section device-profile-section device-purchase-section",
-        )],
-        contents,
     )
 }
 

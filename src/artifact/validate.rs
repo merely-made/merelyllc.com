@@ -399,7 +399,6 @@ pub fn validate_public_artifact(
 
     let mut device_ids = Vec::new();
     let mut device_structured_records = 0;
-    let mut sellable_devices = 0;
     for device in devices.ordered() {
         let relative = format!("devices/{}/index.html", device.id);
         let document = read_text(artifact_root, &relative, &mut errors);
@@ -458,28 +457,11 @@ pub fn validate_public_artifact(
                 device.id
             ));
         }
-        match (&device.status, &device.sale.purchase_url) {
-            (DeviceStatus::Sellable, Some(url)) => {
-                sellable_devices += 1;
-                if !document.contains(&format!("href=\"{url}\""))
-                    || !document.contains("class=\"button button-primary purchase-link\"")
-                {
-                    errors.push(format!(
-                        "sellable device profile {} is missing its final purchase link",
-                        device.id
-                    ));
-                }
-            }
-            _ => {
-                if !document.contains("data-purchase-status=\"unavailable\"")
-                    || document.contains("class=\"button button-primary purchase-link\"")
-                {
-                    errors.push(format!(
-                        "non-sellable device profile {} has an invalid purchase control",
-                        device.id
-                    ));
-                }
-            }
+        if document.contains("purchase-link") || document.contains("data-purchase") {
+            errors.push(format!(
+                "device profile {} still carries a purchase control",
+                device.id
+            ));
         }
     }
     let expected_device_ids = devices
@@ -602,7 +584,6 @@ pub fn validate_public_artifact(
                     .map(|scenario| message_path::milestones(scenario).len())
                     .sum()
             }),
-            sellable_devices,
             metadata_generated_at_utc: metadata.generated_at_utc.clone(),
             metadata_sha256: sha256(&metadata_bytes),
         })

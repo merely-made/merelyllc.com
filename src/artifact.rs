@@ -9,7 +9,7 @@ use serde::Serialize;
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 
-use crate::devices::{DeviceCatalog, DeviceRecord, DeviceStatus};
+use crate::devices::{DeviceCatalog, DeviceRecord};
 use crate::discovery::{ROBOTS_TXT, canonical_urls_from_authority_and_devices};
 use crate::host_dataset::{HOST_DATASET_FILE, validate_repository_host_dataset};
 use crate::host_history::{HOST_HISTORY_FILE, host_history_href};
@@ -92,7 +92,6 @@ pub struct ArtifactReceipt {
     message_path_traces: usize,
     message_path_events: usize,
     message_path_ledger_rows: usize,
-    sellable_devices: usize,
     metadata_generated_at_utc: String,
     metadata_sha256: String,
 }

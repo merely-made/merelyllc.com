@@ -28,11 +28,7 @@ state = "open"
 device = "Grant review open"
 antenna = "Antenna review open"
 operating_envelope = "Operating envelope review open"
-note = "Authorization must be reviewed before sale."
-
-[device.sale]
-state = "not-offered"
-note = "Development specimen only."
+note = "Authorization review is open."
 
 [[device.network_support]]
 name = "Reticulum"
@@ -62,27 +58,26 @@ fn valid_manifest_parses() {
 }
 
 #[test]
-fn development_specimen_rejects_purchase_link() {
+fn catalog_rejects_a_sale_record() {
     let text = valid_manifest().replace(
-        "state = \"not-offered\"\nnote = \"Development specimen only.\"",
-        "state = \"not-offered\"\nnote = \"Development specimen only.\"\npurchase_url = \"https://example.com/buy\"",
+        "[[device.network_support]]",
+        "[device.sale]\nstate = \"available\"\nnote = \"For sale.\"\n\n[[device.network_support]]",
     );
-    let error = DeviceCatalog::parse(&text).expect_err("purchase link must fail");
-    assert!(error.to_string().contains("cannot have a purchase_url"));
+    DeviceCatalog::parse(&text).expect_err("the catalog sells nothing");
 }
 
 #[test]
-fn sellable_record_requires_purchase_link() {
-    let text = valid_manifest()
-        .replace("status = \"development-specimen\"", "status = \"sellable\"")
-        .replace("state = \"open\"", "state = \"reviewed\"")
-        .replace("state = \"not-offered\"", "state = \"available\"")
-        .replace(
-            "[[device.open_requirement]]\nlabel = \"Enclosure\"\nnote = \"Needs a checked print.\"",
-            "",
-        );
-    let error = DeviceCatalog::parse(&text).expect_err("missing purchase link must fail");
-    assert!(error.to_string().contains("requires a purchase_url"));
+fn every_entry_discloses_what_is_missing() {
+    let text = valid_manifest().replace(
+        "[[device.open_requirement]]\nlabel = \"Enclosure\"\nnote = \"Needs a checked print.\"",
+        "",
+    );
+    let error = DeviceCatalog::parse(&text).expect_err("open requirements are required");
+    assert!(
+        error
+            .to_string()
+            .contains("must disclose open requirements")
+    );
 }
 
 #[test]
