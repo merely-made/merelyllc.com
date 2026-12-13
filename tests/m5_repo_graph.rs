@@ -251,7 +251,7 @@ fn qualified_viewer_is_the_lazy_owner() {
     let mut mounting = gzip(GRAPH_SANDBOX_MOUNT.as_bytes());
     for (name, bytes) in mer3ly_site::viewer::FILES {
         match *name {
-            "pkg/webgl2/graphshell_web_bg.wasm" => assert!(gzip(bytes) <= 3_407_872),
+            "pkg/webgl2/graphshell_web_bg.wasm" => assert!(gzip(bytes) <= 3_670_016),
             "pkg/physics/graphshell_physics_bg.wasm" => assert!(gzip(bytes) <= 655_360),
             "pkg/webgl2/graphshell_web.js"
             | "pkg/physics/graphshell_physics.js"

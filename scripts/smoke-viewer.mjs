@@ -57,31 +57,36 @@ export async function checkQualifiedViewer(browser, baseUrl, receiptRoot) {
     assert.equal(await viewer.getAttribute('data-ready'), 'true');
     assert.equal(await page.title(), title);
     await staticReading(page);
-    await viewer.getByRole('button', {name: 'Choose projects', exact: true}).press('Enter');
-    const choices = viewer.getByRole('button', {name: /^Select /});
-    await choices.first().waitFor({state: 'attached'});
+    // The page draws the project list and details (assets/graph-panel.js); the
+    // viewer draws only the graph and keeps no inspector of its own.
+    assert.equal(await viewer.getByRole('button', {name: 'Choose projects', exact: true}).count(), 0, 'the viewer leaves the inspector to the page');
+    const panel = page.getByRole('complementary', {name: 'Project details', exact: true});
+    const choices = panel.locator('.graph-panel-project');
     assert.equal(await choices.count(), results.repositories);
     const selectedProject = authority.nodes[0];
-    await viewer.getByRole('button', {name: `Select ${selectedProject.name}`, exact: true}).focus();
-    await page.keyboard.press('Enter');
-    await viewer.getByRole('button', {name: 'Manage selection', exact: true}).waitFor();
-    assert.equal(await viewer.getByRole('button', {name: 'Clear project selection', exact: true}).count(), 0);
-    await viewer.getByRole('link', {name: 'Project page', exact: true}).first().waitFor({state: 'attached'});
-    assert.ok(await viewer.getByRole('link', {name: 'Project page', exact: true}).count() > 0);
-    // Canvas links expose accessible actions, not native anchor hrefs. Bind
-    // the expectation to the public disclosure and verify actual navigation.
+    const inspected = id => page.waitForFunction(id => (document.querySelector('graphshell-tree').dataset.inspected ?? '') === id, id, {timeout: 30000, polling: 100});
+    await panel.getByRole('button', {name: selectedProject.name, exact: true}).click();
+    await inspected(selectedProject.id);
+    assert.equal(await panel.locator('h4').textContent(), selectedProject.name);
+    assert.equal(await viewer.getAttribute('data-selected'), selectedProject.id);
     const history = JSON.parse(await viewer.getAttribute('data-dataset'));
     const disclosed = history.revisions.at(-1).dataset.occurrences.find(item => item.occurrence_id === selectedProject.id);
     const projectLink = disclosed.values.project_url.value;
     assert.match(projectLink, /^https:\/\/merelyllc\.com\/projects\/[a-z0-9-]+\/$/);
     assert.equal(new URL(projectLink).pathname, `/projects/${selectedProject.id}/`);
+    const pageLink = panel.getByRole('link', {name: 'Project page', exact: true});
+    assert.equal(await pageLink.getAttribute('href'), new URL(projectLink).pathname);
     assert.equal((await page.request.get(new URL(new URL(projectLink).pathname, baseUrl).href)).status(), 200);
     results.selected_project = projectLink;
+    // The page's requests reach the viewer too: clearing returns the list.
+    await panel.getByRole('button', {name: 'Clear selection', exact: true}).click();
+    await inspected('');
+    await panel.getByRole('searchbox', {name: 'Filter projects', exact: true}).waitFor();
     await viewer.scrollIntoViewIfNeeded();
-    const panel = await viewer.getByRole('region', {name: 'Project inspector', exact: true}).boundingBox();
+    const panelBox = await panel.boundingBox();
     const graph = viewer.getByRole('group', {name: /^\d+ of \d+ shown$/});
     const graphBox = await graph.boundingBox();
-    assert.ok(panel && graphBox && panel.x >= graphBox.x + graphBox.width - 2, 'inspector beside graph');
+    assert.ok(panelBox && graphBox && panelBox.x >= graphBox.x + graphBox.width - 2, 'details beside graph');
     // The current viewer keeps the browse menu behind its "View controls" disclosure.
     const graphMenu = viewer.getByRole('button', {name: 'Graph menu', exact: true});
     if (!await graphMenu.count()) await viewer.getByRole('button', {name: /^View controls/}).press('Enter');
@@ -105,28 +110,14 @@ export async function checkQualifiedViewer(browser, baseUrl, receiptRoot) {
     results.adapter = adapter;
     results.browsing_routes = await checkBrowsingRoutes(page, viewer, {pauseForCapture: true});
     // A pointer context menu can change the active subject. Re-establish the
-    // disclosed subject before checking its canonical navigation.
-    if (await viewer.getByRole('button', {name: 'Manage selection', exact: true}).count()) {
-      await viewer.getByRole('button', {name: 'Manage selection', exact: true}).press('Enter');
-      await viewer.getByRole('button', {name: 'Clear project selection', exact: true}).press('Enter');
-      await viewer.getByRole('region', {name: 'Project inspector', exact: true}).getByRole('status').filter({hasText: /^0 selected/}).waitFor();
+    // disclosed subject from the page before checking its canonical navigation.
+    if (await panel.getByRole('button', {name: 'Clear selection', exact: true}).count()) {
+      await panel.getByRole('button', {name: 'Clear selection', exact: true}).click();
+      await inspected('');
     }
-    if (await viewer.getByRole('button', {name: 'Choose projects', exact: true}).count()) {
-      await viewer.getByRole('button', {name: 'Choose projects', exact: true}).press('Enter');
-    }
-    const selectedChoice = viewer.getByRole('button', {name: `Select ${selectedProject.name}`, exact: true});
-    await selectedChoice.waitFor();
-    if (await selectedChoice.getAttribute('aria-pressed') !== 'true') await selectedChoice.press('Enter');
-    await page.waitForFunction(name => [...document.querySelectorAll('graphshell-tree [role="button"]')].some(el => el.textContent === `Select ${name}` && el.getAttribute('aria-pressed') === 'true'), selectedProject.name);
-    await viewer.getByRole('link', {name: 'Project page', exact: true}).first().waitFor();
-    await viewer.getByRole('button', {name: 'Hide project list', exact: true}).press('Enter');
-    await selectedChoice.waitFor({state: 'detached'});
-    const hideSelection = viewer.getByRole('button', {name: 'Hide selection controls', exact: true});
-    if (await hideSelection.count()) {
-      await hideSelection.press('Enter');
-      await viewer.getByRole('button', {name: 'Manage selection', exact: true}).waitFor();
-    }
-    await viewer.getByRole('link', {name: 'Project page', exact: true}).first().waitFor();
+    await panel.getByRole('button', {name: selectedProject.name, exact: true}).click();
+    await inspected(selectedProject.id);
+    await pageLink.waitFor();
     results.capture_bounds = await captureViewer(page, viewer, path.join(receiptRoot, 'viewer-desktop-component.png'));
     await page.screenshot({path: path.join(receiptRoot, 'viewer-desktop-viewport.png'), timeout: 90000});
     // Preserve the visible viewer first. SwiftShader can need more than the
@@ -138,15 +129,9 @@ export async function checkQualifiedViewer(browser, baseUrl, receiptRoot) {
     results.resources = await heavy(page);
     assert.ok(results.resources.some(url => url.includes('graphshell_web_bg.wasm')));
     assert.equal(await page.evaluate(() => performance.getEntriesByType('resource').some(r => r.name.includes('untrusted-dataset'))), false);
-    // Exercise the real canonical navigation against the frozen local artifact,
-    // including subsequent assets, rather than mixing in a deployed revision.
-    await page.route('https://merelyllc.com/**', async route => {
-      const url = new URL(route.request().url());
-      const response = await page.request.get(new URL(url.pathname + url.search, baseUrl).href);
-      await route.fulfill({response});
-    });
-    await viewer.getByRole('link', {name: 'Project page', exact: true}).first().press('Enter');
-    await page.waitForURL(new URL(projectLink, baseUrl).href);
+    // The page's own link navigates within the frozen local artifact.
+    await pageLink.click();
+    await page.waitForURL(new URL(new URL(projectLink).pathname, baseUrl).href);
     assert.equal(await page.locator('h1').count(), 1);
   });
   await check('no-script', {javaScriptEnabled: false}, async page => {

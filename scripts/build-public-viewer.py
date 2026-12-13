@@ -61,7 +61,7 @@ sys.exit(subprocess.call(['python3', {str(STORAGE)!r}, 'build', '--lane', {lane!
 
 def build(args, source, web, out):
     flags = ['--cfg', 'getrandom_backend="wasm_js"', '-C', 'link-arg=-zstack-size=4194304',
-             f'--remap-path-prefix={Path.home()}=/build']
+             '--cfg', 'genet_no_form_patterns', f'--remap-path-prefix={Path.home()}=/build']
     # CARGO_ENCODED_RUSTFLAGS replaces the web port's configured target rustflags, so it repeats them.
     env = dict(os.environ, CARGO_ENCODED_RUSTFLAGS='\x1f'.join(flags))
     with tempfile.TemporaryDirectory() as scratch:
@@ -71,6 +71,7 @@ def build(args, source, web, out):
             '--cargo', str(cargo_shim(Path(scratch), args.lane)),
             '--wasm-bindgen', args.wasm_bindgen,
             '--terser', str(args.terser or web / 'scripts/node_modules/.bin/terser'),
+            '--wasm-opt', str(args.wasm_opt or web / 'scripts/node_modules/.bin/wasm-opt'),
         ], cwd=source, env=env, check=True)
     return flags
 
@@ -97,6 +98,8 @@ def install(source, web, out, flags):
     head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=source, text=True).strip()
     # The delivery report asks the checkout's own rustc; the wrapper builds with TOOLCHAIN.
     rustc = subprocess.check_output(['rustc', f'+{TOOLCHAIN}', '--version'], text=True).split(' (')[0]
+    wasm_opt = delivery.get('wasm_opt')
+    optimizer = f"; {wasm_opt['version']} {' '.join(wasm_opt['command'][:2])}" if wasm_opt else ''
     sizes = {key: {'gzip6': row['gzip6_bytes'], 'gzip9': row['gzip9_bytes'], 'cap': row['cap_bytes']}
              for key, row in delivery['sizes'].items()}
     provenance = {
@@ -107,8 +110,8 @@ def install(source, web, out, flags):
         'resolved_lock_sha256': hashlib.sha256(lock.encode()).hexdigest(),
         'files': {name: sha256(ASSETS / name) for name in files},
         'artifacts': delivery['artifacts'],
-        'toolchain': f"{rustc}; wasm-bindgen 0.2.129; terser {delivery['minifier_version'].split()[-1]}; "
-                     'viewer profile; no default features; engine-free',
+        'toolchain': f"{rustc}; wasm-bindgen 0.2.129; terser {delivery['minifier_version'].split()[-1]}"
+                     f"{optimizer}; viewer profile; no default features; engine-free",
         'rustflags': flags,
         'sizes': sizes,
         'build_adjustment': 'Cargo through the build-storage wrapper; target dir and rustflags as scripts/build-public-viewer.py sets them.',
@@ -127,13 +130,14 @@ def main():
     parser.add_argument('--out-dir', type=Path, required=True)
     parser.add_argument('--wasm-bindgen', default='wasm-bindgen')
     parser.add_argument('--terser', type=Path, help='defaults to the web port scripts/node_modules/.bin/terser')
+    parser.add_argument('--wasm-opt', type=Path, help='defaults to the web port scripts/node_modules/.bin/wasm-opt')
     parser.add_argument('--skip-build', action='store_true', help='install an existing --out-dir build')
     args = parser.parse_args()
     source = args.source.resolve()
     web = source / 'ports/graphshell/web'
     assert not subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=no'], cwd=source).strip(), 'source must be clean'
     flags = ['--cfg', 'getrandom_backend="wasm_js"', '-C', 'link-arg=-zstack-size=4194304',
-             '--remap-path-prefix=<build-host-home>=/build']
+             '--cfg', 'genet_no_form_patterns', '--remap-path-prefix=<build-host-home>=/build']
     if not args.skip_build:
         build(args, source, web, args.out_dir.resolve())
     provenance = install(source, web, args.out_dir.resolve(), flags)

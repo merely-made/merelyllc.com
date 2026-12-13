@@ -4,11 +4,11 @@ use sha2::{Digest, Sha256};
 pub const QUALIFIED_WASM: &[(&str, &str)] = &[
     (
         "pkg/webgl2/graphshell_web_bg.wasm",
-        "61daf58315098d57e26b2e6555f7a3b4b813c6e42b79ab254a052a05951ed4cc",
+        "c29455a07ca277682391748dbbc59d9bc03b9156edaeb7d5a299d100492cd1b2",
     ),
     (
         "pkg/physics/graphshell_physics_bg.wasm",
-        "eae38540ca1a55f7989c3bf968e06210dccc9ff0a6e174e87f7de9528afe6f3b",
+        "6f6fea41517f892204138f1521d1d3d14f65448fb1dd5c7e9ad4c6ad8dfb0304",
     ),
 ];
 pub const FILES: &[(&str, &[u8])] = &[
@@ -42,9 +42,9 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!("../assets/graphshell/pkg/physics/worker.js"),
     ),
     (
-        "pkg/webgl2/snippets/genet-presenter-efb9887771c95a54/inline0.js",
+        "pkg/webgl2/snippets/genet-presenter-9a7abb8b8cde2108/inline0.js",
         include_bytes!(
-            "../assets/graphshell/pkg/webgl2/snippets/genet-presenter-efb9887771c95a54/inline0.js"
+            "../assets/graphshell/pkg/webgl2/snippets/genet-presenter-9a7abb8b8cde2108/inline0.js"
         ),
     ),
     (

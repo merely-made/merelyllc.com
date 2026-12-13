@@ -1,90 +1,90 @@
 {
-  "runtime_source": "d3dd2c177b45d4ecd5fc79e181716d08501a2e8c",
+  "runtime_source": "71a8267792b0adf1e3e8a34cb6b86c3142795e66",
   "runtime_repository": "turnstone ports/graphshell/web",
-  "graphshell_source": "2b0b5ff4a512704c9690256735779abd7ab12fbb",
+  "graphshell_source": "0b002837e652a32e85d05b58ebc8345238cc0452",
   "dependency_sources": {
-    "armillary": "0bad2d7ec5609e0d97b1970f5764302cb4846a4c",
-    "distillery": "48b10680a964959fb3e8354e94b9ac8612c49e34",
-    "dramatis": "2679db85e3860faaf4848a630a82ccfb43c7eb34",
-    "eidetic": "63741b5e25d9126cf7af9df77e8555a9f560c315",
-    "emblem": "5ee5ba5a1732c6a39200e7ac5a45108f9ea351ff",
-    "gemot": "23021d06f57b564526e3b3161bed260d65edcd65",
-    "genet": "8ca4d8399b897afd08813f3241ee91138d73d70f",
-    "graphshell": "2b0b5ff4a512704c9690256735779abd7ab12fbb",
-    "inker": "1194c74adc5f7718dd8a8ab6df1701d9d23e4720",
-    "mere": "0dcdac36182ddcc7e5f4efa65b7e41d9169c52df",
-    "murm": "113232db3e1321c682dcf2734db713acbcc86571",
-    "netrender": "7060634fb93c6df5b43c4971e03ccaef0b2b7feb",
-    "seiche": "46fc0061272378669ced7c3b463868611cd4cb09",
-    "wgpu-cue": "ee41d51b970db4d6730474df3609b44ee61616a9",
-    "wgpu-graft": "db9d6bea71bd24a9208040a1f9d494e48a16527c"
+    "armillary": "8a10e1a562048cd84fdcc7424d1b01529b093654",
+    "distillery": "3a287a73a98c3137ba7b80557d12202275fc60c0",
+    "dramatis": "727e8b5496d25d6aec8b04f5796318ff979b94a9",
+    "eidetic": "9c85293462f95ee68fa2c8c96016cabd31f53145",
+    "emblem": "802a4950acde7165998cf60a7ee4aab59b18db39",
+    "gemot": "15346eeb781c572d9654b7661fdab81cfec3b31f",
+    "genet": "82d3920f6f68030501548f800f88148742313eaa",
+    "graphshell": "0b002837e652a32e85d05b58ebc8345238cc0452",
+    "inker": "a7a53c5853e32fa46be03c7ea4ea475d04ec85d2",
+    "mere": "670848dd531d38cd6e72cbdf7299eeb9bb772ec4",
+    "murm": "95e8ed960ec2c1add9cae21195b5b71dc5bf3766",
+    "netrender": "d1ef7b4cd0af4918983c2011f5184c110755d2f1",
+    "seiche": "ad562201ca664b43332dd9c158f6a7da14ea64f0",
+    "wgpu-cue": "6fd59fbe4bec7a18d4b560121784ed6414abf4a2"
   },
-  "resolved_lock_sha256": "e94342d187c40b22b45bfc103c0ebdf04c74b14cc08f7af5729feba26eda8aea",
+  "resolved_lock_sha256": "801fa4ef06d8ee03677df5047ece50f264971bb5043cd5bf42129e3549f1bbb2",
   "files": {
     "viewer.js": "6f9859b00ec2492f4c779fe64bf23d1c9c5aad6fcd70a7535f25188aa0c329b0",
     "mount.js": "212abac2d6074eb1db350a01646964df8f721ec6a66fdee3de1fdafbedd7f119",
     "styles.css": "544d28e3d8d734d4f9920358ce8276cecc5bcd52fe5b2040c6d581f3f0fd31e6",
-    "pkg/webgl2/graphshell_web.js": "59a5d7f0c9ecc12bd89df3ef6102f859050f5e090c06a297da2e6a8916167af8",
-    "pkg/webgl2/graphshell_web_bg.wasm": "61daf58315098d57e26b2e6555f7a3b4b813c6e42b79ab254a052a05951ed4cc",
+    "pkg/webgl2/graphshell_web.js": "a214ee610784543075327eaaef9a346496bf523157ec31c01842847eaf36cf0c",
+    "pkg/webgl2/graphshell_web_bg.wasm": "c29455a07ca277682391748dbbc59d9bc03b9156edaeb7d5a299d100492cd1b2",
     "pkg/physics/graphshell_physics.js": "afb02aed2587907d2e872c30f88bd4aca3b7ae3ddd043a18983499c00b492153",
-    "pkg/physics/graphshell_physics_bg.wasm": "eae38540ca1a55f7989c3bf968e06210dccc9ff0a6e174e87f7de9528afe6f3b",
+    "pkg/physics/graphshell_physics_bg.wasm": "6f6fea41517f892204138f1521d1d3d14f65448fb1dd5c7e9ad4c6ad8dfb0304",
     "pkg/physics/worker.js": "c44e3fbabfec106bc0174fb688e67c78a44e78e130bf5058229c0363503d7a59",
-    "pkg/webgl2/snippets/genet-presenter-efb9887771c95a54/inline0.js": "6b6e0a83cb8c25ad3aa36935ee4925cdfaf13764c3ef308f3c4a241b7b9a28ee"
+    "pkg/webgl2/snippets/genet-presenter-9a7abb8b8cde2108/inline0.js": "6b6e0a83cb8c25ad3aa36935ee4925cdfaf13764c3ef308f3c4a241b7b9a28ee"
   },
   "artifacts": {
     "webgl2": [
       "presentation-webgl2",
-      "without-classic-vello",
       "without-table-layout",
       "physics-worker-default"
     ]
   },
-  "toolchain": "rustc 1.99.1; wasm-bindgen 0.2.129; terser 5.51.2; viewer profile; no default features; engine-free",
+  "toolchain": "rustc 1.99.1; wasm-bindgen 0.2.129; terser 5.51.2; wasm-opt version 132 (version_132) -Oz --converge; viewer profile; no default features; engine-free",
   "rustflags": [
     "--cfg",
     "getrandom_backend=\"wasm_js\"",
     "-C",
     "link-arg=-zstack-size=4194304",
+    "--cfg",
+    "genet_no_form_patterns",
     "--remap-path-prefix=<build-host-home>=/build"
   ],
   "sizes": {
     "wasm:webgl2": {
-      "gzip6": 3139028,
-      "gzip9": 3125248,
+      "gzip6": 3578598,
+      "gzip9": 3545503,
       "cap": 3670016
     },
     "glue:webgl2": {
-      "gzip6": 12666,
-      "gzip9": 12454,
+      "gzip6": 12660,
+      "gzip9": 12915,
       "cap": 20480
     },
     "physics:wasm": {
-      "gzip6": 492391,
-      "gzip9": 490656,
+      "gzip6": 499473,
+      "gzip9": 497094,
       "cap": 655360
     },
     "glue:physics": {
-      "gzip6": 2045,
+      "gzip6": 2043,
       "gzip9": 2045,
       "cap": 20480
     },
     "glue:physics-worker": {
-      "gzip6": 1008,
+      "gzip6": 1006,
       "gzip9": 1008,
       "cap": 20480
     },
     "mount": {
-      "gzip6": 609,
+      "gzip6": 607,
       "gzip9": 609,
       "cap": 8192
     },
     "history": {
-      "gzip6": 6704,
-      "gzip9": 6254,
+      "gzip6": 6490,
+      "gzip9": 6292,
       "cap": 131072
     }
   },
-  "build_adjustment": "Cargo through the build-storage wrapper; target dir and rustflags as scripts/build-public-viewer.py sets them.",
-  "previous_published_runtime_source": "14b91e3df2e239924bdb3d7b88a58d00f40871ae",
+  "build_adjustment": "Built on a Linux host (T-PC) with build-viewer.py directly (no build-storage wrapper, -j6); the lock is the one that build left.",
+  "previous_published_runtime_source": "d3dd2c177b45d4ecd5fc79e181716d08501a2e8c",
   "previous_layout": "Mere ports/graphshell/web, one pkg/graphshell_web wasm; the viewer source left Mere in the engine split (U4)."
 }

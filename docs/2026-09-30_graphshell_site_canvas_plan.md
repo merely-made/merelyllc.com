@@ -3781,3 +3781,7 @@ Rulings 19-25 settled the fold's look, the old links, the phase order (Ruling
     viewer takes a host-supplied theme (planned with the split inspector).
   - **Smoke.** The full site smoke stalls at the projection proof's replay in
     a cloud container on main and on this change alike; the viewer cases pass.
+
+### 2026-12-13: page-drawn project panel; viewer re-pinned to current main at 3.50 MiB
+
+The live graph's inspector is now site HTML (`assets/graph-panel.js`): the viewer draws only the graph (`data-panel="host"`, captions at rest, no territory field) and talks to the page through `data-host-request` and the `graphshell-selection` event. Captions now draw on the web (the node document had no font, and captions shrank with the zoom). The viewer is re-pinned to Turnstone 71a8267 / Graphshell 0b00283, built with a pinned wasm-opt pass and `--cfg genet_no_form_patterns` (no regex engine). Mark adopted Turnstone's own viewer budget for the site: the Wasm cap is 3,670,016 B gzip (was 3,407,872 B), so the site can follow current main.

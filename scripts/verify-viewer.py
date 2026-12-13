@@ -13,10 +13,10 @@ PHYSICS_WASM = 'pkg/physics/graphshell_physics_bg.wasm'
 GLUE = ('pkg/webgl2/graphshell_web.js', 'pkg/physics/graphshell_physics.js', 'pkg/physics/worker.js')
 MOUNTING = ('viewer.js', 'mount.js', 'styles.css')
 files = provenance['files']
-assert provenance['runtime_source'] == 'd3dd2c177b45d4ecd5fc79e181716d08501a2e8c'
-assert provenance['graphshell_source'] == '2b0b5ff4a512704c9690256735779abd7ab12fbb'
-assert files[WEBGL2_WASM] == '61daf58315098d57e26b2e6555f7a3b4b813c6e42b79ab254a052a05951ed4cc'
-assert files[PHYSICS_WASM] == 'eae38540ca1a55f7989c3bf968e06210dccc9ff0a6e174e87f7de9528afe6f3b'
+assert provenance['runtime_source'] == '71a8267792b0adf1e3e8a34cb6b86c3142795e66'
+assert provenance['graphshell_source'] == '0b002837e652a32e85d05b58ebc8345238cc0452'
+assert files[WEBGL2_WASM] == 'c29455a07ca277682391748dbbc59d9bc03b9156edaeb7d5a299d100492cd1b2'
+assert files[PHYSICS_WASM] == '6f6fea41517f892204138f1521d1d3d14f65448fb1dd5c7e9ad4c6ad8dfb0304'
 for name, expected in files.items():
     assert hashlib.sha256((assets / name).read_bytes()).hexdigest() == expected, name
 published = {p.relative_to(assets).as_posix() for p in assets.rglob('*') if p.is_file()}
@@ -32,7 +32,8 @@ def gzipped(path, level):
     return len(gzip.compress(path.read_bytes(), compresslevel=level, mtime=0))
 for level in (6, 9):
     sizes = {name: gzipped(assets / name, level) for name in files}
-    assert sizes[WEBGL2_WASM] <= 3_407_872, sizes
+    # Turnstone's own viewer budget (R157, 3.50 MiB), adopted 2026-12-13 to pin current main.
+    assert sizes[WEBGL2_WASM] <= 3_670_016, sizes
     assert sizes[PHYSICS_WASM] <= 655_360, sizes
     for name in GLUE:
         assert sizes[name] <= 20_480, sizes
