@@ -1,8 +1,8 @@
 [[showcase]]
 repository = "turnstone"
 order = 1
-headline = "A browser shaped like a graph, not a stack of tabs."
-copy = "Turnstone keeps pages, media and notes as nodes you can relate, arrange and open together. It reads the web, Gemini and Gopher side by side, and it remembers how you got from one to the next. It is early: the graph and the workbench run today, and the browser shell around them is still being built."
+headline = "The web, Gemini and Gopher, open side by side."
+copy = "Turnstone is a browser that reads the web, Gemini and Gopher in one workbench. Underneath, it keeps pages, media and notes as a graph you can relate and arrange, and it remembers how you got from one to the next. It is early: the graph and the workbench run today, and the browser shell around them is still being built."
 image = "showcase/turnstone.png"
 alt = "Turnstone's workbench with three tiles: the Merely home page, the Project Gemini capsule set in serif on a dark background, and the Floodgap Gopher menu in monospace, with the trail from Meres to the Gopher menu in the chrome row."
 caption = "The web, Gemini and Gopher open side by side. The left tile is this site, rendered by Genet."

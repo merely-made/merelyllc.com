@@ -130,14 +130,14 @@ fn radio_feature() -> SiteView {
                                 "p",
                                 &[],
                                 vec![txt(
-                                    "Small LoRa radios relay encrypted messages device to device without cell towers, internet service, or a monthly bill. Three units are exchanging data on the workbench today. The next field target is a ten-site FIVCO pilot.",
+                                    "Small LoRa radios relay encrypted messages device to device without cell towers, internet service, or a monthly bill. Neighbors host them, and every radio added makes the network reach further. Three are passing messages on the workbench today; the next step is ten sites across five counties.",
                                 )],
                             ),
                             element(
                                 "div",
                                 &[("class", "feature-links")],
                                 vec![
-                                    link("/radio.html", "Read the pilot brief", "text-link"),
+                                    link("/radio.html", "How we can build it", "text-link"),
                                     link("/devices/", "Explore the hardware catalog", "text-link"),
                                 ],
                             ),

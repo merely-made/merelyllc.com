@@ -15,7 +15,7 @@ const RADIO_MIRROR_WASM: &[u8] = include_bytes!("../../assets/radio_mirror_bg.wa
 
 pub const METADATA: PageMetadata = PageMetadata {
     title: "Community radio | Merely",
-    description: "A low-cost, open-source LoRa radio pilot for community-owned backup communications across the FIVCO counties.",
+    description: "Small, cheap LoRa radios that neighbors host themselves, passing messages when cell towers and internet go down. Open source, community owned, starting with ten sites across the FIVCO counties.",
     canonical_url: "https://merelyllc.com/radio.html",
 };
 
@@ -87,13 +87,13 @@ fn hero() -> SiteView {
             element(
                 "h1",
                 &[],
-                vec![txt("Resilient communities, connected peer-to-peer.")],
+                vec![txt("A radio network we can build ourselves.")],
             ),
             element(
                 "p",
                 &[("class", "hero-copy")],
                 vec![txt(
-                    "Low-cost, community-owned radio networks that keep people messaging when cell towers and internet go down.",
+                    "Small radios, each about the price of a tank of gas, that pass messages from neighbor to neighbor when cell towers and internet go down. Anyone can host one, and every one added makes the network reach further.",
                 )],
             ),
         ],
@@ -108,12 +108,12 @@ fn problem_solution() -> SiteView {
             numbered_card(
                 "01",
                 "the problem",
-                "Storms, floods, and ice take down power and communications in our region, sometimes for days. Families cannot reach each other, and volunteer responders lose coordination exactly when they need it most.",
+                "Storms, floods, and ice take down power and communications in our region, sometimes for days. Families cannot reach each other, and the people helping out lose touch exactly when they need it most.",
             ),
             numbered_card(
                 "02",
                 "the approach",
-                "Small LoRa radios relay data device to device at long range. Hosted at fire stations, churches, ridgelines, and public facilities, they form local networks that can link with their neighbors.",
+                "Small LoRa radios relay messages device to device over long distances. Put one on a porch, a church, a fire station or a ridgeline and it links with the ones around it. Nobody has to own the whole thing for it to work.",
             ),
         ],
     )
@@ -277,7 +277,7 @@ fn pilot() -> SiteView {
         "section",
         &[("class", "content-section")],
         vec![
-            section_heading("04", "the FIVCO pilot"),
+            section_heading("04", "the first ten sites"),
             element(
                 "div",
                 &[("class", "pilot-grid")],
@@ -302,7 +302,7 @@ fn pilot() -> SiteView {
                                 "p",
                                 &[],
                                 vec![txt(
-                                    "Ten sites across Boyd, Carter, Elliott, Greenup, and Lawrence counties, hosted by local organizations and public facilities, with high ground prioritized for useful range.",
+                                    "Ten sites across Boyd, Carter, Elliott, Greenup, and Lawrence counties in the FIVCO region, hosted by neighbors, churches, fire stations and other local groups, on high ground where we can get it.",
                                 )],
                             ),
                             element(
@@ -326,7 +326,7 @@ fn pilot() -> SiteView {
                                         "li",
                                         &[],
                                         vec![txt(
-                                            "A costed, step-by-step playbook other Appalachian counties can copy.",
+                                            "A costed, step-by-step playbook any Appalachian community can copy.",
                                         )],
                                     ),
                                 ],
@@ -335,7 +335,7 @@ fn pilot() -> SiteView {
                                 "aside",
                                 &[("class", "callout")],
                                 vec![txt(
-                                    "Three working radios, built in a single day, are exchanging data over the air now. A county-scale pilot is chiefly a materials, siting, and training problem.",
+                                    "Three working radios, built in a single day, are exchanging data over the air now. Growing that to a county takes radios, places to put them, and people who know how to keep them running. All three can come from the people who live there.",
                                 )],
                             ),
                         ],
@@ -531,13 +531,13 @@ fn partnership() -> SiteView {
                     element(
                         "p",
                         &[("class", "card-kicker")],
-                        vec![txt("06 · partnership")],
+                        vec![txt("06 · how we build it")],
                     ),
                     element(
                         "p",
                         &[],
                         vec![txt(
-                            "Merely is the technical partner: building, installing, and maintaining equipment, then training local hosts. An eligible public or nonprofit partner holds grant funds. The community owns its network.",
+                            "Merely builds, installs and maintains equipment and teaches people to host it. A grant can speed things up, held by a public or nonprofit partner, but the network does not wait on one: a radio costs about $50, and every one a neighbor puts up makes it stronger. The community owns its network.",
                         )],
                     ),
                 ],
