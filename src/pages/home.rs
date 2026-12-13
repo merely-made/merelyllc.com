@@ -30,9 +30,9 @@ pub fn view(data: &PublicSiteData) -> SiteView {
             &[("id", "main")],
             vec![
                 hero(data),
+                principle(),
                 project_showcases(data),
                 radio_feature(),
-                principle(),
             ],
         ),
     )
@@ -67,20 +67,8 @@ fn hero(data: &PublicSiteData) -> SiteView {
                 "p",
                 &[("class", "hero-copy")],
                 vec![txt(
-                    "I spent a decade wanting a different kind of web browser, so I'm building one, along with the apps that grew up around it. They keep your data on your own devices, they're open source, and they won't upsell you.",
+                    "I spent a decade wanting a different kind of web browser, so I'm building it, along with a platform to empower people: keep your data on your own devices, talk to each other directly, and let a thousand communities bloom.",
                 )],
-            ),
-            element(
-                "div",
-                &[("class", "hero-actions")],
-                vec![
-                    link("#apps", "See the apps", "button button-primary"),
-                    link(
-                        "/repos/",
-                        "See how the pieces connect",
-                        "button button-quiet",
-                    ),
-                ],
             ),
             hero_ledger(&[
                 ("public repositories", public.to_string()),
@@ -89,7 +77,7 @@ fn hero(data: &PublicSiteData) -> SiteView {
                     authority.relations.relation.len().to_string(),
                 ),
                 (
-                    "apps shown here",
+                    "projects shown here",
                     data.showcases.ordered().len().to_string(),
                 ),
             ]),
@@ -119,18 +107,14 @@ fn radio_feature() -> SiteView {
                             element(
                                 "p",
                                 &[("class", "card-kicker")],
-                                vec![txt("Retinue · field status")],
+                                vec![txt("Reticulum · community radio")],
                             ),
-                            element(
-                                "h3",
-                                &[],
-                                vec![txt("Radios that work when the towers do not.")],
-                            ),
+                            element("h3", &[], vec![txt("Radios that neighbors host.")]),
                             element(
                                 "p",
                                 &[],
                                 vec![txt(
-                                    "Small LoRa radios relay encrypted messages device to device without cell towers, internet service, or a monthly bill. Neighbors host them, and every radio added makes the network reach further. Three are passing messages on the workbench today; the next step is ten sites across five counties.",
+                                    "Small LoRa radios relay encrypted messages device to device, without cell towers, internet service or a monthly bill. Neighbors can host them, and every radio added makes the network reach further. They run on Reticulum (RNS), the established mesh stack its own open community has grown worldwide. We use and support it, alongside Retinue, our experimental Rust implementation, which we hope will one day bridge other mesh standards too.",
                                 )],
                             ),
                             element(
@@ -203,7 +187,7 @@ fn project_showcases(data: &PublicSiteData) -> SiteView {
                 "p",
                 &[("class", "section-intro")],
                 vec![txt(
-                    "Every picture is a capture of the app itself, taken from its own repository. They show where the work is today, rough edges included.",
+                    "Screenshots of the prototypes as they run today, rough edges included.",
                 )],
             ),
             element("div", &[("class", "home-showcase-list")], showcases),

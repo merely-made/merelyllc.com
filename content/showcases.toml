@@ -1,8 +1,33 @@
 [[showcase]]
-repository = "turnstone"
+repository = "genet"
 order = 1
+headline = "A web engine forked from Servo, rebuilt on wgpu."
+copy = "Genet is a pure-Rust, cross-platform web engine. It started as Servo and now runs its own CSS and layout on a fork of Taffy, paints through Vello and wgpu, and takes the script engine you pick: Vano (our fork of Nova), Bole (our fork of Boa) or Piccolo for Lua. It also builds with no script engine at all, which makes it easy to embed. Every Merely app draws its interface with it, and it renders Gemini and Gopher as natively as HTML."
+image = "showcase/genet.png"
+alt = "Pelt showing two tiled panes under a single-row chrome carrying its own window controls: the Merely home page in the left pane with a second tab behind it, and the Floodgap Gopher menu set in monospace on the right."
+caption = "Genet's test browser tiling a web page beside a Gopher menu."
+source_url = "https://github.com/merely-made/genet/blob/main/assets/screenshots/pelt-tiles.png"
+source_license = "MPL-2.0"
+
+[[showcase.images]]
+image = "showcase/genet-2.png"
+alt = "A Gemini capsule rendered as a native serif document, its address gemini://geminiprotocol.net/ in the chrome row."
+caption = "A Gemini capsule set as a native document."
+source_url = "https://github.com/merely-made/genet/blob/main/assets/screenshots/pelt-gemini.png"
+source_license = "MPL-2.0"
+
+[[showcase.images]]
+image = "showcase/genet-3.png"
+alt = "The scripted profile, its engine control reading Scripted, showing a page whose counter and list are rebuilt live by JavaScript at tick 21."
+caption = "The scripted profile: a page rebuilt live by JavaScript."
+source_url = "https://github.com/merely-made/genet/blob/main/assets/screenshots/pelt-scripted.png"
+source_license = "MPL-2.0"
+
+[[showcase]]
+repository = "turnstone"
+order = 2
 headline = "The web, Gemini and Gopher, open side by side."
-copy = "Turnstone is a browser that reads the web, Gemini and Gopher in one workbench. Underneath, it keeps pages, media and notes as a graph you can relate and arrange, and it remembers how you got from one to the next. It is early: the graph and the workbench run today, and the browser shell around them is still being built."
+copy = "Turnstone is a modular browser: pick the engine or engines you want. For the full web it can embed your system's webview, Servo or Chromium, so the normal web works the way you expect. But the web is more than HTML, CSS and JavaScript, and Turnstone also reads Gemini, Gopher, Scroll, Finger and other protocols ordinary browsers ignore. Underneath, it keeps pages, media and notes as a graph you can relate and arrange, and it remembers how you got from one site to the next. It is early: the graph and the workbench run today, and the browser shell around them is still being built."
 image = "showcase/turnstone.png"
 alt = "Turnstone's workbench with three tiles: the Merely home page, the Project Gemini capsule set in serif on a dark background, and the Floodgap Gopher menu in monospace, with the trail from Meres to the Gopher menu in the chrome row."
 caption = "The web, Gemini and Gopher open side by side. The left tile is this site, rendered by Genet."
@@ -25,9 +50,9 @@ source_license = "MIT OR Apache-2.0"
 
 [[showcase]]
 repository = "woodshed"
-order = 2
-headline = "Practice material that knows how it relates."
-copy = "Woodshed is a practice toolkit for musicians. Pick a scale, chord, arpeggio or progression and it draws the fretboard, plays it back, and suggests what to practice next: the chords that share tones, the arpeggio of the same shape, the progression it belongs to."
+order = 3
+headline = "An expansive musical catalog."
+copy = "Woodshed is a practice toolkit for musicians. Pick a scale, chord, arpeggio or progression and it shows your selection on the fretboard, plays it back, and shows what it relates to: chords that share tones, arpeggios of the same shape, progressions they belong to."
 image = "showcase/woodshed.png"
 alt = "Woodshed's Stage showing an A dominant seventh sharp five chord across a fretboard with related musical material below."
 caption = "Woodshed staging a chord, its fretboard positions, and what relates to it."
@@ -36,9 +61,9 @@ source_license = "MIT OR Apache-2.0"
 
 [[showcase]]
 repository = "knot-editor"
-order = 3
-headline = "Plain-text writing, kept where it lives."
-copy = "Knot Editor opens Djot, Gemtext and Scrolltext files in place, with a live preview beside the source and several documents tiled at once. It builds Gemini, Spartan and Scroll sites from a folder and serves them locally, and it lends the same editing surface to Turnstone."
+order = 4
+headline = "Peer-to-peer sync for your writing. Never pay for sync again."
+copy = "Knot Editor lets you choose the formats you write in, Markdown-style and small-web alike, and edit them in place or keep them in an encrypted vault that syncs between your devices. It shows the source beside a live preview, with as many documents tiled as you like. It builds Gemini, Spartan and Scroll sites from a folder and serves them locally, and it lends the same editing surface to Turnstone."
 image = "showcase/knot-editor.png"
 alt = "Knot Editor with field_notes.djot open: Djot source with highlighted headings on the left and its rendered live preview on the right."
 caption = "A Djot document and its live preview, side by side."
@@ -47,7 +72,7 @@ source_license = "MPL-2.0"
 
 [[showcase]]
 repository = "cleromancy"
-order = 4
+order = 5
 headline = "A divination journal that shows its work."
 copy = "Cleromancy keeps a journal of tarot, dice and astrology readings on your own device. Each reading says how it was made, which deck and layout, and how the cards were drawn, so you can replay it later and see the same thing. Sync with your other devices happens only when you say so."
 image = "showcase/cleromancy.png"
@@ -58,7 +83,7 @@ source_license = "MIT OR Apache-2.0"
 
 [[showcase]]
 repository = "isocosm"
-order = 5
+order = 6
 headline = "One simulated world, played three ways."
 copy = "Isocosm generates a world, its history and its people, and keeps it running whether or not anyone is playing. Three games sit on top of it: Isocosm: VTT, a pixel-art battlemap with campaign records, turn order and peer-to-peer play; Isocosm: Mesocosm, an ecological roguelike of lineages; and Isocosm: Eponym, a second-person action RPG."
 image = "showcase/isocosm.png"
@@ -68,35 +93,10 @@ source_url = "https://github.com/merely-made/isocosm/blob/549399a8/assets/screen
 source_license = "MIT OR Apache-2.0"
 
 [[showcase]]
-repository = "genet"
-order = 6
-headline = "A web engine that apps can be built from."
-copy = "Genet is a pure-Rust web engine forked from Servo and rebuilt on wgpu. An app can take only the parts it needs: static documents, interactive pages, scripted pages, or the full web. Every Merely app draws its interface with it, and it renders Gemini and Gopher as natively as HTML."
-image = "showcase/genet.png"
-alt = "Pelt showing two tiled panes under a single-row chrome carrying its own window controls: the Merely home page in the left pane with a second tab behind it, and the Floodgap Gopher menu set in monospace on the right."
-caption = "Genet's test browser tiling a web page beside a Gopher menu."
-source_url = "https://github.com/merely-made/genet/blob/main/assets/screenshots/pelt-tiles.png"
-source_license = "MPL-2.0"
-
-[[showcase.images]]
-image = "showcase/genet-2.png"
-alt = "A Gemini capsule rendered as a native serif document, its address gemini://geminiprotocol.net/ in the chrome row."
-caption = "A Gemini capsule set as a native document."
-source_url = "https://github.com/merely-made/genet/blob/main/assets/screenshots/pelt-gemini.png"
-source_license = "MPL-2.0"
-
-[[showcase.images]]
-image = "showcase/genet-3.png"
-alt = "The scripted profile, its engine control reading Scripted, showing a page whose counter and list are rebuilt live by JavaScript at tick 21."
-caption = "The scripted profile: a page rebuilt live by JavaScript."
-source_url = "https://github.com/merely-made/genet/blob/main/assets/screenshots/pelt-scripted.png"
-source_license = "MPL-2.0"
-
-[[showcase]]
 repository = "mere"
 order = 7
-headline = "One graph model, carried between applications."
-copy = "Mere is the library under all of it. It gives every app the same way to address content, lay it out in space, remember it locally and share it with people you trust, so a note made in one app can show up in another. Graphshell is its small reference app."
+headline = "The linked-data layer under everything."
+copy = "Mere is a semantic-web engine that stores data as interrelated logs. It is the pool of data your apps share, or keep separate, keyed to an app or to an identity as you need. You can share it with people you trust or keep it encrypted to yourself, and it is the base Gemot builds on for managing data as a community."
 image = "showcase/mere.png"
 alt = "Graphshell displaying a local Mere graph arranged as a grid beside search, arrangement, and transfer controls."
 caption = "Graphshell, Mere's reference app, arranging a local graph."

@@ -28,6 +28,8 @@
   --oxblood-fill-hover: var(--oxblood-hover);
   --lake-fill: var(--lake);
   --inverse: var(--ink);
+  /* Headings: oxblood in light, a warm yellow against the red in dark. */
+  --heading: var(--oxblood);
   color-scheme: light;
 }
 
@@ -44,15 +46,16 @@
     --lake-fill: #34577f;
     --ember: #d9954a;
     --sage: #3a4434;
-    --parchment: #1b1720;
-    --cream: #221d28;
-    --paper: #2a2431;
+    --parchment: #13161d;
+    --cream: #1a1e26;
+    --paper: #222731;
     --ink: #ece5d6;
     --muted: #b9b1a2;
     --faint: #948c80;
-    --line: #463e4f;
-    --line-soft: #342d3c;
-    --inverse: #0f0c13;
+    --line: #3a4251;
+    --line-soft: #2a303c;
+    --inverse: #0b0d12;
+    --heading: #e8c35a;
     color-scheme: dark;
   }
   :root[data-theme="dark"] .provenance-derived {
@@ -63,13 +66,13 @@
     color: #e6b47a;
   }
   :root[data-theme="dark"] .graph-sandbox-matrix button {
-    background: rgba(42, 36, 49, 0.6);
+    background: rgba(34, 39, 49, 0.6);
   }
   :root[data-theme="dark"] .message-path-node-label {
-    background: rgba(42, 36, 49, 0.92);
+    background: rgba(34, 39, 49, 0.92);
   }
   :root[data-theme="dark"] .projection-proof-node-label {
-    background: rgba(42, 36, 49, 0.92);
+    background: rgba(34, 39, 49, 0.92);
   }
   :root[data-theme="dark"] .message-path-screen-text {
     color: var(--ink);
@@ -91,15 +94,16 @@
     --lake-fill: #34577f;
     --ember: #d9954a;
     --sage: #3a4434;
-    --parchment: #1b1720;
-    --cream: #221d28;
-    --paper: #2a2431;
+    --parchment: #13161d;
+    --cream: #1a1e26;
+    --paper: #222731;
     --ink: #ece5d6;
     --muted: #b9b1a2;
     --faint: #948c80;
-    --line: #463e4f;
-    --line-soft: #342d3c;
-    --inverse: #0f0c13;
+    --line: #3a4251;
+    --line-soft: #2a303c;
+    --inverse: #0b0d12;
+    --heading: #e8c35a;
     color-scheme: dark;
   }
   :root:not([data-theme="light"]) .provenance-derived {
@@ -110,13 +114,13 @@
     color: #e6b47a;
   }
   :root:not([data-theme="light"]) .graph-sandbox-matrix button {
-    background: rgba(42, 36, 49, 0.6);
+    background: rgba(34, 39, 49, 0.6);
   }
   :root:not([data-theme="light"]) .message-path-node-label {
-    background: rgba(42, 36, 49, 0.92);
+    background: rgba(34, 39, 49, 0.92);
   }
   :root:not([data-theme="light"]) .projection-proof-node-label {
-    background: rgba(42, 36, 49, 0.92);
+    background: rgba(34, 39, 49, 0.92);
   }
   :root:not([data-theme="light"]) .message-path-screen-text {
     color: var(--ink);
@@ -328,7 +332,7 @@ main {
 h1 {
   margin-top: 18px;
   max-width: 15ch;
-  color: var(--oxblood);
+  color: var(--heading);
   font: 400 var(--h1-home)/0.98 var(--font-wordmark);
   letter-spacing: -0.025em;
   text-wrap: balance;
@@ -463,7 +467,7 @@ h1 {
 .feature-copy h3 {
   max-width: 17ch;
   margin-top: 10px;
-  color: var(--oxblood);
+  color: var(--heading);
   font: 400 clamp(1.35rem, 3vw, 1.99rem)/1.08 var(--font-wordmark);
 }
 
@@ -532,7 +536,7 @@ h1 {
 }
 
 .project-card h3 {
-  color: var(--oxblood);
+  color: var(--heading);
   font: 500 0.83rem/1.3 var(--font-mono);
 }
 
@@ -1744,7 +1748,7 @@ h1 {
 
 .repository-card h2 {
   margin-top: 5px;
-  color: var(--oxblood);
+  color: var(--heading);
   font: 400 clamp(1.31rem, 3vw, 1.76rem)/1.05 var(--font-wordmark);
 }
 
@@ -2647,7 +2651,7 @@ tbody tr:last-child td {
 .home-showcase-copy h3,
 .project-showcase-copy h2 {
   margin-top: 12px;
-  color: var(--oxblood);
+  color: var(--heading);
   font: 400 clamp(1.31rem, 2.7vw, 1.99rem)/1.08 var(--font-wordmark);
   text-wrap: balance;
 }
@@ -2785,7 +2789,7 @@ tbody tr:last-child td {
 }
 
 .projection-proof-heading h2 {
-  color: var(--oxblood);
+  color: var(--heading);
   font: 400 clamp(1.35rem, 3vw, 2.03rem)/1.08 var(--font-wordmark);
 }
 

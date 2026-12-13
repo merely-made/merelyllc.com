@@ -201,11 +201,7 @@ pub fn shell(active: ActivePage, main: SiteView) -> SiteView {
                 &[("href", "/"), ("class", "brand")],
                 vec![
                     element("span", &[("class", "brand-name")], vec![txt("merely")]),
-                    element(
-                        "span",
-                        &[("class", "brand-kind")],
-                        vec![txt("software + hardware")],
-                    ),
+                    element("span", &[("class", "brand-kind")], vec![txt("made")]),
                 ],
             ),
             element(

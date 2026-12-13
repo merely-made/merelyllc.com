@@ -25,12 +25,12 @@ fn showcase_authority_is_bounded_and_ordered() {
             .map(|showcase| showcase.repository.as_str())
             .collect::<Vec<_>>(),
         [
+            "genet",
             "turnstone",
             "woodshed",
             "knot-editor",
             "cleromancy",
             "isocosm",
-            "genet",
             "mere"
         ]
     );
