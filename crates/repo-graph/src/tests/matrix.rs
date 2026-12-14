@@ -308,7 +308,11 @@ async fn one_matrix_mapping_survives_local_remote_and_frozen_realizations() {
             snapshot: snapshot.clone(),
             resources: resources.clone(),
         },
-        |_: &mut MatrixSnapshotEndpoint, _| Err("the frozen receipt does not resume".into()),
+        |_: &mut MatrixSnapshotEndpoint, _| {
+            Err(chirograph::CarrierFailure::refused(
+                "the frozen receipt does not resume",
+            ))
+        },
     );
     let mut local_viewer = RetainedEndpointSession::over(
         Box::new(local_carrier),
