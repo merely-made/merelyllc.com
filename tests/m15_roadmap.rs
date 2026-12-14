@@ -59,3 +59,22 @@ fn roadmap_links_only_to_catalogued_merely_made_repositories() {
         }
     }
 }
+
+#[test]
+fn a_repository_outside_the_live_set_keeps_its_claims_but_not_its_github_links() {
+    let root = workspace_root();
+    let mut authority = mer3ly_site::repositories::PublicSiteData::load(&root)
+        .unwrap()
+        .authority;
+    let url = "https://github.com/merely-made/genet";
+    let before = roadmap::page_with_authority(&root, &authority).unwrap();
+    assert!(before.dataset_json.contains(url));
+    authority
+        .repositories
+        .repository
+        .retain(|r| r.id != "genet");
+    let after = roadmap::page_with_authority(&root, &authority).unwrap();
+    assert!(after.dataset_json.contains("repo:genet"));
+    assert!(!after.dataset_json.contains(url));
+    assert!(!after.html.contains(url));
+}

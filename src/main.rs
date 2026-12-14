@@ -71,7 +71,8 @@ fn build_site(output: &Path) -> std::io::Result<()> {
     }
     fs::create_dir_all(output.join("repos"))?;
     fs::create_dir_all(output.join("roadmap"))?;
-    let roadmap_page = roadmap::page(root).map_err(std::io::Error::other)?;
+    let roadmap_page =
+        roadmap::page_with_authority(root, &data.authority).map_err(std::io::Error::other)?;
     fs::write(
         output.join("roadmap").join("index.html"),
         &roadmap_page.html,

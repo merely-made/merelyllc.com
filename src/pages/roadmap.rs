@@ -11,7 +11,7 @@
 
 use std::path::Path;
 
-use crate::repositories::{Authority, AuthorityError};
+use crate::repositories::{Authority, AuthorityError, PublicSiteData};
 use crate::site::{
     ActivePage, PageMetadata, SiteView, element, external_link, hero_ledger, render_with_body_end,
     section_heading, shell, txt,
@@ -38,15 +38,23 @@ pub struct RoadmapPage {
 
 /// Load the registry, fill fetched counts, and build the page and its dataset.
 pub fn page(root: &Path) -> Result<RoadmapPage, AuthorityError> {
-    let authority = Authority::load(root)?;
+    page_with_authority(root, &PublicSiteData::load(root)?.authority)
+}
+
+/// Use the same live repository set as the rest of the artifact. The
+/// migration ledger still supplies claims for repositories absent from it.
+pub fn page_with_authority(
+    root: &Path,
+    authority: &Authority,
+) -> Result<RoadmapPage, AuthorityError> {
     let text = std::fs::read_to_string(root.join(SPEC_REGISTRY_PATH)).map_err(|error| {
         AuthorityError::from_message(format!("read {SPEC_REGISTRY_PATH}: {error}"))
     })?;
     let mut registry = SpecRegistry::parse(&text)?;
     let catalog = CatalogSnapshot::load(root)?;
-    let provenance = spec_results::apply(&mut registry, &authority, root)
+    let provenance = spec_results::apply(&mut registry, authority, root)
         .map_err(|errors| AuthorityError::from_message(errors.join("\n")))?;
-    let roadmap = Roadmap::build(&registry, &provenance, &catalog, &text, &authority);
+    let roadmap = Roadmap::build(&registry, &provenance, &catalog, &text, authority);
     let scene = roadmap
         .frozen_scene()
         .map_err(AuthorityError::from_message)?;

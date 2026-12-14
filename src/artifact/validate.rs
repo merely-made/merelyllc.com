@@ -156,7 +156,7 @@ pub fn validate_public_artifact(
     // published bytes must match exactly.
     let roadmap = read_text(artifact_root, "roadmap/index.html", &mut errors);
     let roadmap_dataset = read_text(artifact_root, ROADMAP_DATASET_FILE, &mut errors);
-    match crate::pages::roadmap::page(source_root) {
+    match crate::pages::roadmap::page_with_authority(source_root, authority) {
         Ok(expected) => {
             if roadmap != expected.html {
                 errors.push("roadmap page differs from the registry it is built from".to_owned());

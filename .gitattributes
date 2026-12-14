@@ -16,3 +16,10 @@ docs/handoffs/2026-10-07_viewer_cone/harness/p0_worker_*.scn -text whitespace=cr
 
 # Authorized integration receipts retain hashes and literal tool output.
 docs/handoffs/2026-10-07_viewer_cone/logs/integration/** -text -whitespace
+
+# The favicon is regenerated verbatim. Viewer and trail provenance hash
+# the published bytes, including line endings.
+assets/favicon.svg text eol=lf
+assets/graphshell/**/*.js text eol=lf
+assets/graphshell/**/*.css text eol=lf
+content/trails/*/host-dataset.json text eol=lf

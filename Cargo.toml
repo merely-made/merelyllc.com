@@ -74,7 +74,6 @@ scenograph = { git = "https://github.com/merely-made/cambium.git", branch = "mai
 scenomise = { git = "https://github.com/merely-made/cambium.git", branch = "main" }
 incipit = { git = "https://github.com/merely-made/graphshell.git", branch = "main" }
 chirograph = { git = "https://github.com/merely-made/graphshell.git", branch = "main" }
-mere-surface-api = { git = "https://github.com/merely-made/cambium.git", branch = "main" }
 workbench = { git = "https://github.com/merely-made/cambium.git", branch = "main" }
 hest = { git = "https://github.com/merely-made/graphshell.git", branch = "main" }
 sprigging = { git = "https://github.com/merely-made/cambium.git", branch = "main" }
