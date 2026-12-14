@@ -6,7 +6,7 @@ name = "mer3ly-repo-graph"
 version = "0.1.0"
 edition = "2024"
 
-rust-version = "1.97.1"
+rust-version.workspace = true
 publish = false
 description = "Mer3ly repository authority adapters for Mere arrangements and portable sceno scenes."
 repository = "https://github.com/merely-made/mer3ly-net"
@@ -88,9 +88,7 @@ hodograph = { git = "https://github.com/merely-made/eidetic.git", branch = "main
 periplus = { git = "https://github.com/merely-made/eidetic.git", branch = "main" }
 quadstore = { git = "https://github.com/merely-made/eidetic.git", branch = "main" }
 eidetic = { git = "https://github.com/merely-made/eidetic.git", branch = "main" }
-stickleback = { git = "https://github.com/merely-made/eidetic.git", branch = "main" }
 muniment = { git = "https://github.com/merely-made/eidetic.git", branch = "main" }
-mere-proofs = { git = "https://github.com/merely-made/eidetic.git", branch = "main" }
 # wgpu-cue's webcue takes this from crates.io while inker takes it from
 # Genet; one source keeps their types identical.
 document-session-api = { git = "https://github.com/merely-made/genet.git", branch = "main" }
