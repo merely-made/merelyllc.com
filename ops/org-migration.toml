@@ -656,6 +656,24 @@ actions_workflows = 1
 # ids (claims re-homed 2026-11-19); heads are as read that day. This does not claim
 # the historical migration review covered these projects.
 [[migration]]
+id = "cambium"
+current_slug = "merely-made/cambium"
+target_slug = "merely-made/cambium"
+classification = "platform"
+batch = "platform"
+disposition = "already-in-org"
+visibility = "public"
+default_branch = "main"
+head = "3781ce8084aca1bdc54d7b6cac2c2f734ad1329f"
+license_status = "MPL-2.0"
+provenance_status = "not-assessed-in-historical-migration"
+sensitive_information_status = "not-assessed-in-historical-migration"
+publication_gate_status = "not-applicable"
+pages_status = "none"
+packages_status = "not-inventoried"
+actions_workflows = 0
+
+[[migration]]
 id = "graphshell"
 current_slug = "merely-made/graphshell"
 target_slug = "merely-made/graphshell"

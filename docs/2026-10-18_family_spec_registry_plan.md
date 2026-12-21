@@ -370,6 +370,18 @@ wording is retained as decision history rather than a fresh request.
   per file from `cargo test --test lua_suite` (didgeridoo 63928fa). 32 files:
   1 pass, 1 skips itself without ltests, 22 fail, 8 cannot-load. The
   `lua-5.4`/`piccolo-fork` claim carries `files_all_pass = 1, files = 32`.
+- 2026-12-21: every spec and claim was rechecked, and Mark ruled the results as
+  one batch. The registry now holds 551 specs and 695 claims: 361 ADOPT, 152
+  PULL, 119 SKIP, 63 WATCH, none open or split. The method and findings are in
+  section 11 of mere's standards survey.
+  - `cambium` joined the migration ledger so its claims could move there, and
+    `murm` received the transport claims that had stayed on `retinue`.
+  - Claims that named one spec twice in one repository, once with a crate and
+    once without, were merged into one row each (23 pairs).
+  - ADOPT says a standard matters. Depth says how much is built. An ADOPT row
+    may have depth `none` (Mark, 2026-12-21: "Keep ADOPT").
+  - Not done: the `measured` counts still come from the 2026-09-29 census. A
+    newer one ran on 2026-12-01.
 
 ## Recovering the analysis
 
