@@ -35,10 +35,10 @@ layout-dom-api = ">=0.1.1"
 mer3ly-radio-mirror = { path = "crates/radio-mirror" }
 mer3ly-repo-graph = { path = "crates/repo-graph" }
 regex = "1"
-sceno = { git = "https://github.com/merely-made/graphshell.git", branch = "main" }
-scenograph = { git = "https://github.com/merely-made/cambium.git", branch = "main" }
-scenomise = { git = "https://github.com/merely-made/cambium.git", branch = "main" }
-scenotime = { git = "https://github.com/merely-made/graphshell.git", branch = "main" }
+sceno = { git = "https://github.com/merely-made/scenograph.git", branch = "main" }
+scenograph = { git = "https://github.com/merely-made/scenograph.git", branch = "main" }
+scenomise = { git = "https://github.com/merely-made/scenograph.git", branch = "main" }
+scenotime = { git = "https://github.com/merely-made/scenograph.git", branch = "main" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 base16ct = { version = "1", features = ["alloc"] }
@@ -68,10 +68,10 @@ too_many_lines = "warn"
 
 [patch.crates-io]
 # Producer contracts use the same Mere source as the host.
-sceno = { git = "https://github.com/merely-made/graphshell.git", branch = "main" }
-scenotime = { git = "https://github.com/merely-made/graphshell.git", branch = "main" }
-scenograph = { git = "https://github.com/merely-made/cambium.git", branch = "main" }
-scenomise = { git = "https://github.com/merely-made/cambium.git", branch = "main" }
+sceno = { git = "https://github.com/merely-made/scenograph.git", branch = "main" }
+scenotime = { git = "https://github.com/merely-made/scenograph.git", branch = "main" }
+scenograph = { git = "https://github.com/merely-made/scenograph.git", branch = "main" }
+scenomise = { git = "https://github.com/merely-made/scenograph.git", branch = "main" }
 incipit = { git = "https://github.com/merely-made/graphshell.git", branch = "main" }
 chirograph = { git = "https://github.com/merely-made/graphshell.git", branch = "main" }
 workbench = { git = "https://github.com/merely-made/cambium.git", branch = "main" }
@@ -96,3 +96,14 @@ oxrdfio = { git = "https://github.com/mark-ik/oxigraph", branch = "mark-ik/0.5" 
 oxrdfxml = { git = "https://github.com/mark-ik/oxigraph", branch = "mark-ik/0.5" }
 oxttl = { git = "https://github.com/mark-ik/oxigraph", branch = "mark-ik/0.5" }
 # end house patches
+
+# Scenograph split overlap; removed once both donors retire their copies.
+[patch."https://github.com/merely-made/graphshell.git"]
+curation = { git = "https://github.com/merely-made/scenograph.git", branch = "main" }
+sceno = { git = "https://github.com/merely-made/scenograph.git", branch = "main" }
+sceno-backdrops = { git = "https://github.com/merely-made/scenograph.git", branch = "main" }
+scenotime = { git = "https://github.com/merely-made/scenograph.git", branch = "main" }
+
+[patch."https://github.com/merely-made/cambium.git"]
+scenograph = { git = "https://github.com/merely-made/scenograph.git", branch = "main" }
+scenomise = { git = "https://github.com/merely-made/scenograph.git", branch = "main" }
