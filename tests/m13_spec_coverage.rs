@@ -74,6 +74,7 @@ fn catalog_spec(shortname: &str, categories: &[&str]) -> CatalogSpec {
         categories: categories.iter().map(|c| (*c).to_owned()).collect(),
         standing: "good".to_owned(),
         test_paths: Vec::new(),
+        exclude_paths: Vec::new(),
         references: Vec::new(),
     }
 }

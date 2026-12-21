@@ -4654,7 +4654,7 @@ relation = "implements"
 depth = "full"
 verdict = "ADOPT"
 evidence = "WPT fetch/ not wired | W3C review S1"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 2016, wpt_total = 5901, files_all_pass = 87, files = 564, idl_named = 3, idl_total = 4 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 2332, wpt_total = 5691, files_all_pass = 101, files = 564, idl_named = 3, idl_total = 4 }
 source = "atlas-2026-10-18 mere-survey-2026-08-24#11 catalog-join-2026-10-18 mere-w3c-review-2026-07-05#S1"
 verified_on = "2026-12-21"
 
@@ -4783,7 +4783,7 @@ relation = "implements"
 depth = "full"
 verdict = "ADOPT"
 evidence = "components/netfetcher/src/referrer.rs:19 referrer_header, :98 parse_policy, :116 policy_from_header; per-hop recompute fetch/mod.rs:113-116, redirect Referrer-Policy fetch/redirect.rs:136 | W3C review S2"
-measured = { on = "2026-09-29", engine = "vano", scope = "disk-mode census, 82 shards", wpt_pass = 2, wpt_total = 8448, files_all_pass = 1, files = 1390 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404", wpt_pass = 2, wpt_total = 8451, files_all_pass = 1, files = 1390 }
 source = "atlas-2026-10-18 mere-survey-2026-08-24#11 catalog-join-2026-10-18 mere-w3c-review-2026-07-05#S2"
 verified_on = "2026-12-21"
 
@@ -4794,7 +4794,7 @@ relation = "implements"
 depth = "full"
 verdict = "ADOPT"
 evidence = "components/netfetcher/src/fetch/mixed_content.rs:25 resolve_mixed_content (optionally-blockable destinations upgraded, blockable blocked, loopback exempt); ws block websocket.rs:410 | components/netfetcher/src/fetch/mixed_content.rs (102 lines), components/script-runtime-api/policy.rs; components/genet-host-api/lib.rs:143-148"
-measured = { on = "2026-09-29", engine = "vano", scope = "disk-mode census, 82 shards", wpt_pass = 2, wpt_total = 2281, files_all_pass = 0, files = 388 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404", wpt_pass = 2, wpt_total = 2281, files_all_pass = 0, files = 388 }
 source = "atlas-2026-10-18 mere-survey-2026-08-24#11 catalog-join-2026-10-18"
 verified_on = "2026-12-21"
 
@@ -4805,7 +4805,7 @@ relation = "implements"
 depth = "partial"
 verdict = "ADOPT"
 evidence = "components/script-runtime-api/policy.rs:1-15 (upgrade-insecure-requests, block-all-mixed-content), components/script-runtime-api/dom/body_load.rs:49 (script-src inline handlers), components/netfetcher/src/context.rs:190 (CspChecker connect-src hook, AllowAllCsp default) | Network half of a policy genet already has a hook for. components/netfetcher/src/context.rs:188-201 CspChecker/AllowAllCsp; consulted fetch/mod.rs:141 and websocket.rs:416; also components/script-runtime-api/policy.rs:68-147 and dom/body_load.rs:38-104"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 175, wpt_total = 3479, files_all_pass = 64, files = 823, idl_named = 0, idl_total = 1 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 190, wpt_total = 3499, files_all_pass = 68, files = 823, idl_named = 0, idl_total = 1 }
 source = "atlas-2026-10-18 mere-survey-2026-08-24#11 catalog-join-2026-10-18 mere-w3c-review-2026-07-05#S2"
 verified_on = "2026-12-21"
 
@@ -4837,7 +4837,7 @@ relation = "should"
 depth = "none"
 verdict = "PULL"
 evidence = "Network half of a policy genet already has a hook for. No Rust implementation | Network half of a policy genet already has a hook for. no Sec-Fetch-* anywhere in components or ports/ortet"
-measured = { on = "2026-09-29", engine = "vano", scope = "disk-mode census, 82 shards", wpt_pass = 3, wpt_total = 1710, files_all_pass = 0, files = 90 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404", wpt_pass = 3, wpt_total = 1747, files_all_pass = 0, files = 90 }
 source = "atlas-2026-10-18 mere-survey-2026-08-24#11 catalog-join-2026-10-18"
 verified_on = "2026-12-21"
 
@@ -7152,7 +7152,7 @@ relation = "implements"
 depth = "partial"
 verdict = "ADOPT"
 evidence = "components/script-runtime-api/lib.rs:3070 (globalThis.console = {log, error})"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 10, wpt_total = 51, files_all_pass = 2, files = 21, idl_named = 1, idl_total = 1 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 12, wpt_total = 52, files_all_pass = 4, files = 21, idl_named = 1, idl_total = 1 }
 source = "catalog-join-2026-10-18 mere-survey-2026-08-24#11"
 verified_on = "2026-12-21"
 
@@ -7174,7 +7174,7 @@ relation = "implements"
 depth = "partial"
 verdict = "ADOPT"
 evidence = "W3C review C1"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 5297, wpt_total = 9771, files_all_pass = 290, files = 1012, idl_named = 33, idl_total = 34 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 27629, wpt_total = 32952, files_all_pass = 364, files = 1012, idl_named = 33, idl_total = 34 }
 consumers = ["genet:design_docs/2026-09-07_standards_to_features_ledger.md#row-6", "genet:design_docs/2026-09-07_standards_to_features_ledger.md#row-14"]
 unlocks = [
   { feature = "re-extract body text on SPA navigation so the index tracks what was read", consumer = "mere:design_docs/mere_docs/implementation_strategy/2026-08-12_search_surface_wiring_plan.md" },
@@ -7234,7 +7234,7 @@ relation = "implements"
 depth = "partial"
 verdict = "ADOPT"
 evidence = "W3C review S1"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 7561, wpt_total = 35303, files_all_pass = 4, files = 1313, idl_named = 2, idl_total = 4 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 176625, wpt_total = 708135, files_all_pass = 236, files = 1313, idl_named = 2, idl_total = 4 }
 consumers = ["genet:design_docs/2026-09-07_standards_to_features_ledger.md#row-8"]
 unlocks = [
   { feature = "history and bookmark import from every browser's export", consumer = "genet:design_docs/2026-09-07_standards_to_features_ledger.md row 8" },
@@ -7249,7 +7249,7 @@ relation = "implements"
 depth = "partial"
 verdict = "ADOPT"
 evidence = "repos/genet (engine); pelt is NOT in graphshell: repos/turnstone/ports/pelt/Cargo.toml; castellan now repos/dramatis/crates/castellan-client"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 7574, wpt_total = 35445, files_all_pass = 880, files = 10669, idl_named = 104, idl_total = 161 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 71995, wpt_total = 104309, files_all_pass = 1091, files = 10669, idl_named = 104, idl_total = 161 }
 consumers = ["genet:design_docs/2026-09-07_standards_to_features_ledger.md#row-11", "genet:design_docs/2026-09-07_standards_to_features_ledger.md#row-12", "genet:design_docs/2026-09-07_standards_to_features_ledger.md#row-14"]
 unlocks = [
   { feature = "indexing and embedding off the document thread", consumer = "genet:design_docs/2026-09-07_standards_to_features_ledger.md row 11 (workers)" },
@@ -7278,7 +7278,7 @@ relation = "implements"
 depth = "partial"
 verdict = "ADOPT"
 evidence = "W3C review S1"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 547, wpt_total = 2389, files_all_pass = 14, files = 168, idl_named = 13, idl_total = 13 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 2257, wpt_total = 2470, files_all_pass = 91, files = 168, idl_named = 13, idl_total = 13 }
 source = "catalog-join-2026-10-18 mere-w3c-review-2026-07-05#S1"
 verified_on = "2026-12-21"
 
@@ -7289,7 +7289,7 @@ relation = "implements"
 depth = "partial"
 verdict = "ADOPT"
 evidence = "W3C review S1"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 514, wpt_total = 814, files_all_pass = 18, files = 77, idl_named = 2, idl_total = 2 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 877, wpt_total = 1285, files_all_pass = 19, files = 77, idl_named = 2, idl_total = 2 }
 consumers = ["genet:design_docs/2026-09-07_standards_to_features_ledger.md#row-7"]
 unlocks = [
   { feature = "page identity from canonical URLs", consumer = "mere:design_docs/mere_docs/implementation_strategy/2026-08-12_search_surface_wiring_plan.md" },
@@ -7404,7 +7404,7 @@ relation = "implements"
 depth = "partial"
 verdict = "ADOPT"
 evidence = "W3C review S11"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 876, wpt_total = 2012, files_all_pass = 78, files = 729, idl_named = 2, idl_total = 2 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 1093, wpt_total = 2012, files_all_pass = 76, files = 729, idl_named = 2, idl_total = 2 }
 source = "catalog-join-2026-10-18 mere-w3c-review-2026-07-05#S11 mere-survey-2026-08-24#11"
 verified_on = "2026-12-21"
 
@@ -8101,7 +8101,7 @@ relation = "implements"
 depth = "partial"
 verdict = "ADOPT"
 evidence = "components/script-runtime-api/file_reader.rs, file_reader.js:161 FileReaderSync, components/script-runtime-api/form_data.rs:416 FileList"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 435, wpt_total = 953, files_all_pass = 7, files = 111, idl_named = 3, idl_total = 5 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 587, wpt_total = 1015, files_all_pass = 10, files = 111, idl_named = 3, idl_total = 5 }
 source = "catalog-join-2026-10-18 mere-survey-2026-08-24#11"
 verified_on = "2026-12-21"
 
@@ -8134,7 +8134,7 @@ relation = "implements"
 depth = "partial"
 verdict = "ADOPT"
 evidence = "W3C review S12"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 13, wpt_total = 26, files_all_pass = 3, files = 17, idl_named = 1, idl_total = 1 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 17, wpt_total = 26, files_all_pass = 6, files = 17, idl_named = 1, idl_total = 1 }
 consumers = ["genet:design_docs/2026-09-07_standards_to_features_ledger.md#row-5"]
 unlocks = [
   { feature = "dwell_ms filled honestly", consumer = "mere:design_docs/mere_docs/implementation_strategy/2026-08-12_search_surface_wiring_plan.md" },
@@ -8151,7 +8151,7 @@ relation = "implements"
 depth = "partial"
 verdict = "ADOPT"
 evidence = "W3C review C9"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 10, wpt_total = 1711, files_all_pass = 2, files = 445, idl_named = 0, idl_total = 12 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 10, wpt_total = 1700, files_all_pass = 2, files = 445, idl_named = 0, idl_total = 12 }
 consumers = ["genet:design_docs/2026-09-07_standards_to_features_ledger.md#row-9"]
 unlocks = [
   { feature = "muniment's OPFS lane hosted by our own engine", consumer = "mere:design_docs/eidetic_docs/implementation_strategy/2026-08-22_redb_opfs_feasibility_plan.md" },
@@ -8167,7 +8167,7 @@ relation = "implements"
 depth = "none"
 verdict = "PULL"
 evidence = "Ordinary web platform with WPT coverage; the spec is Genet's guide. no MathML layout or MathMLElement"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 50, wpt_total = 575, files_all_pass = 6, files = 579, idl_named = 0, idl_total = 1 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 73, wpt_total = 675, files_all_pass = 13, files = 579, idl_named = 0, idl_total = 1 }
 source = "catalog-join-2026-10-18 mere-survey-2026-08-24#11"
 verified_on = "2026-12-21"
 
@@ -8211,7 +8211,7 @@ relation = "implements"
 depth = "stub"
 verdict = "ADOPT"
 evidence = "components/script-runtime-api/timing.rs:18-20 (navigation entry type absent), :555 legacy performance.timing/navigation"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 86, wpt_total = 124, files_all_pass = 15, files = 56, idl_named = 2, idl_total = 4 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 84, wpt_total = 133, files_all_pass = 8, files = 56, idl_named = 2, idl_total = 4 }
 source = "catalog-join-2026-10-18 mere-w3c-review-2026-07-05#S12"
 verified_on = "2026-12-21"
 
@@ -8222,7 +8222,7 @@ relation = "implements"
 depth = "partial"
 verdict = "ADOPT"
 evidence = "W3C review S12"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 70, wpt_total = 115, files_all_pass = 38, files = 72, idl_named = 3, idl_total = 3 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 76, wpt_total = 115, files_all_pass = 42, files = 72, idl_named = 3, idl_total = 3 }
 consumers = ["genet:design_docs/2026-09-07_standards_to_features_ledger.md#row-5"]
 unlocks = [
   { feature = "dwell_ms filled honestly", consumer = "mere:design_docs/mere_docs/implementation_strategy/2026-08-12_search_surface_wiring_plan.md" },
@@ -8261,7 +8261,7 @@ relation = "implements"
 depth = "partial"
 verdict = "ADOPT"
 evidence = "W3C review C6"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 145, wpt_total = 655, files_all_pass = 8, files = 265, idl_named = 3, idl_total = 3 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 167, wpt_total = 677, files_all_pass = 11, files = 265, idl_named = 3, idl_total = 3 }
 source = "catalog-join-2026-10-18 mere-w3c-review-2026-07-05#C6"
 verified_on = "2026-12-21"
 
@@ -8283,7 +8283,7 @@ relation = "implements"
 depth = "stub"
 verdict = "ADOPT"
 evidence = "components/script-runtime-api/timing.rs:18 (resource entry type absent)"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 11, wpt_total = 284, files_all_pass = 6, files = 147, idl_named = 0, idl_total = 1 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 22, wpt_total = 337, files_all_pass = 5, files = 147, idl_named = 0, idl_total = 1 }
 source = "catalog-join-2026-10-18 mere-w3c-review-2026-07-05#S12"
 verified_on = "2026-12-21"
 
@@ -8294,7 +8294,7 @@ relation = "implements"
 depth = "none"
 verdict = "PULL"
 evidence = "Ordinary web platform with WPT coverage; the spec is Genet's guide. components/livery/properties.toml animation-timeline:2900, animation-range-start:2893 [[unimplemented]]; no ScrollTimeline/ViewTimeline"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 323, wpt_total = 1922, files_all_pass = 0, files = 242, idl_named = 0, idl_total = 2, css_props_named = 2, css_props_total = 11 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 323, wpt_total = 1922, files_all_pass = 0, files = 242, idl_named = 0, idl_total = 2, css_props_named = 2, css_props_total = 11 }
 source = "catalog-join-2026-10-18 mere-survey-2026-08-24#11"
 verified_on = "2026-12-21"
 
@@ -8305,7 +8305,7 @@ relation = "implements"
 depth = "partial"
 verdict = "ADOPT"
 evidence = "W3C review C6"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 6214, wpt_total = 6672, files_all_pass = 27, files = 161, idl_named = 1, idl_total = 1 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 30615, wpt_total = 33984, files_all_pass = 36, files = 161, idl_named = 1, idl_total = 1 }
 consumers = ["genet:design_docs/2026-09-07_standards_to_features_ledger.md#row-2"]
 unlocks = [
   { feature = "web clip as a real gesture", consumer = "mere:design_docs/mere_docs/implementation_strategy/2026-06-26_capture_provenance_consent_plan.md" },
@@ -8322,7 +8322,7 @@ relation = "implements"
 depth = "none"
 verdict = "PULL"
 evidence = "ports/genet-wpt/src/main.rs:984-985 ('serviceworker-unsupported'); no ServiceWorker/serviceWorker symbol under components"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 3, wpt_total = 1631, files_all_pass = 0, files = 304, idl_named = 2, idl_total = 14 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 6, wpt_total = 1748, files_all_pass = 0, files = 304, idl_named = 2, idl_total = 14 }
 source = "catalog-join-2026-10-18 mere-w3c-review-2026-07-05#S6"
 verified_on = "2026-12-21"
 
@@ -8344,7 +8344,7 @@ relation = "implements"
 depth = "stub"
 verdict = "PULL"
 evidence = "components/script-runtime-api/canvas/images/svg.rs:6; dom/bootstrap.js:1617 svgElementProto (namespace and <script> only)"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 305, wpt_total = 2909, files_all_pass = 37, files = 1640, idl_named = 1, idl_total = 60 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 309, wpt_total = 3121, files_all_pass = 39, files = 1640, idl_named = 1, idl_total = 60 }
 source = "catalog-join-2026-10-18 mere-survey-2026-08-24#7.164+7.1"
 verified_on = "2026-12-21"
 
@@ -8366,7 +8366,7 @@ relation = "implements"
 depth = "partial"
 verdict = "ADOPT"
 evidence = "components/script-runtime-api/event_target.js:374 UIEvent, :399 MouseEvent, :431 WheelEvent, :448 FocusEvent, :457 KeyboardEvent"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 19, wpt_total = 117, files_all_pass = 8, files = 76, idl_named = 2, idl_total = 6 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 25, wpt_total = 187, files_all_pass = 12, files = 76, idl_named = 2, idl_total = 6 }
 source = "catalog-join-2026-10-18 mere-survey-2026-08-24#11"
 verified_on = "2026-12-21"
 
@@ -8377,7 +8377,7 @@ relation = "implements"
 depth = "partial"
 verdict = "ADOPT"
 evidence = "components/script-runtime-api/timing.rs:370 PerformanceMark, :399 PerformanceMeasure"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 244, wpt_total = 306, files_all_pass = 42, files = 59, idl_named = 2, idl_total = 2 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 283, wpt_total = 306, files_all_pass = 43, files = 59, idl_named = 2, idl_total = 2 }
 source = "catalog-join-2026-10-18 mere-survey-2026-08-24#11"
 verified_on = "2026-12-21"
 
@@ -8399,7 +8399,7 @@ relation = "implements"
 depth = "none"
 verdict = "PULL"
 evidence = "Ordinary web platform with WPT coverage; the spec is Genet's guide. no Animation/KeyframeEffect/DocumentTimeline/getAnimations"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 64, wpt_total = 1449, files_all_pass = 1, files = 174, idl_named = 1, idl_total = 5 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 64, wpt_total = 1449, files_all_pass = 1, files = 174, idl_named = 1, idl_total = 5 }
 source = "catalog-join-2026-10-18 mere-survey-2026-08-24#11"
 verified_on = "2026-12-21"
 
@@ -8410,7 +8410,7 @@ relation = "implements"
 depth = "none"
 verdict = "PULL"
 evidence = "Ordinary web platform with WPT coverage; the spec is Genet's guide. same as web-animations-1: no Animation interfaces under components"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 64, wpt_total = 1449, files_all_pass = 1, files = 174, idl_named = 0, idl_total = 5 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 64, wpt_total = 1449, files_all_pass = 1, files = 174, idl_named = 0, idl_total = 5 }
 source = "catalog-join-2026-10-18 mere-survey-2026-08-24#11"
 verified_on = "2026-12-21"
 
@@ -8421,7 +8421,7 @@ relation = "implements"
 depth = "stub"
 verdict = "PULL"
 evidence = "Ordinary web platform with WPT coverage; the spec is Genet's guide. components/media/audio/context.rs:112 (AudioContext, vendored servo-media audio graph); no binding in script-runtime-api/genet-scripted; no non-media Cargo.toml consumer"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 698, wpt_total = 1514, files_all_pass = 0, files = 276, idl_named = 23, idl_total = 39 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 698, wpt_total = 1514, files_all_pass = 0, files = 276, idl_named = 23, idl_total = 39 }
 source = "catalog-join-2026-10-18 mere-survey-2026-08-24#11"
 verified_on = "2026-12-21"
 
@@ -8432,7 +8432,7 @@ relation = "implements"
 depth = "stub"
 verdict = "PULL"
 evidence = "same as webaudio-1.0 (components/media/audio/context.rs:112)"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 698, wpt_total = 1514, files_all_pass = 0, files = 276, idl_named = 23, idl_total = 39 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 698, wpt_total = 1514, files_all_pass = 0, files = 276, idl_named = 23, idl_total = 39 }
 source = "catalog-join-2026-10-18 mere-w3c-review-2026-07-05#S8"
 verified_on = "2026-12-21"
 
@@ -8454,7 +8454,7 @@ relation = "implements"
 depth = "partial"
 verdict = "ADOPT"
 evidence = "components/script-runtime-api/subtle.rs:66, :562; components/script-runtime-api/crypto.rs:5; components/script-runtime-api/Cargo.toml:71 (digests, HMAC, HKDF, PBKDF2)"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 107, wpt_total = 9652, files_all_pass = 6, files = 274, idl_named = 2, idl_total = 3 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 28148, wpt_total = 62442, files_all_pass = 14, files = 274, idl_named = 2, idl_total = 3 }
 consumers = ["genet:design_docs/2026-09-07_standards_to_features_ledger.md#row-10"]
 unlocks = [
   { feature = "pack signing and sealing in the browser lane", consumer = "genet:design_docs/2026-09-07_standards_to_features_ledger.md row 10" },
@@ -8492,7 +8492,7 @@ relation = "implements"
 depth = "partial"
 verdict = "ADOPT"
 evidence = "components/script-runtime-api/fetch.rs:90 (sync XHR seam), :582 ProgressEvent; design_docs/2026-09-07_xhr_plan.md:3"
-measured = { on = "2026-09-29", engine = "vano", scope = "WPT from the 2026-09-29 disk-mode census (82 shards); IDL and CSS names in genet components/ at 6f00922", wpt_pass = 361, wpt_total = 1578, files_all_pass = 92, files = 425, idl_named = 5, idl_total = 5 }
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404; IDL and CSS names in genet components/ at 6f00922", wpt_pass = 435, wpt_total = 1603, files_all_pass = 123, files = 425, idl_named = 5, idl_total = 5 }
 source = "catalog-join-2026-10-18 mere-survey-2026-08-24#11"
 verified_on = "2026-12-21"
 
@@ -8579,6 +8579,7 @@ unlocks = [
   { feature = "lazy media", consumer = "mere:design_docs/mere_docs/implementation_strategy/2026-08-12_search_surface_wiring_plan.md" },
   { feature = "attention receipts for the trail pane", consumer = "mere:design_docs/mere_docs/implementation_strategy/2026-08-12_search_surface_wiring_plan.md" },
 ]
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census (82 shards) at genet fe59211e404", wpt_pass = 213, wpt_total = 309, files_all_pass = 60, files = 119 }
 source = "genet-ledger-2026-09-07 mere-w3c-review-2026-07-05#C8 mere-survey-2026-08-24#11"
 verified_on = "2026-12-21"
 

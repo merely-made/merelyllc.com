@@ -838,6 +838,10 @@
     "cors",
     "fetch"
    ],
+   "exclude_paths": [
+    "fetch/local-network-access",
+    "fetch/metadata"
+   ],
    "references": [
     "CSP3",
     "FileAPI",
@@ -1003,6 +1007,10 @@
     "workers",
     "worklets",
     "x-frame-options"
+   ],
+   "exclude_paths": [
+    "html/cross-origin-embedder-policy/credentialless",
+    "html/dom/partial-updates/tentative"
    ],
    "references": [
     "CSP3",
@@ -2192,6 +2200,9 @@
    "test_paths": [
     "storage"
    ],
+   "exclude_paths": [
+    "storage/buckets"
+   ],
    "references": [
     "ecmascript",
     "html",
@@ -2247,6 +2258,9 @@
    "standing": "good",
    "test_paths": [
     "test"
+   ],
+   "exclude_paths": [
+    "test/intl402"
    ],
    "references": []
   },
@@ -6330,6 +6344,9 @@
    "standing": "good",
    "test_paths": [
     "content-security-policy"
+   ],
+   "exclude_paths": [
+    "content-security-policy/embedded-enforcement"
    ],
    "references": [
     "css-cascade-6",
@@ -14498,6 +14515,16 @@
    "standing": "good",
    "test_paths": [
     "webxr"
+   ],
+   "exclude_paths": [
+    "webxr/anchors",
+    "webxr/ar-module",
+    "webxr/dom-overlay",
+    "webxr/gamepads-module",
+    "webxr/hand-input",
+    "webxr/hit-test",
+    "webxr/layers",
+    "webxr/plane-detection"
    ],
    "references": [
     "dom",

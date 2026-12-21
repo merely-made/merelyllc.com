@@ -380,8 +380,21 @@ wording is retained as decision history rather than a fresh request.
     once without, were merged into one row each (23 pairs).
   - ADOPT says a standard matters. Depth says how much is built. An ADOPT row
     may have depth `none` (Mark, 2026-12-21: "Keep ADOPT").
-  - Not done: the `measured` counts still come from the 2026-09-29 census. A
-    newer one ran on 2026-12-01.
+- 2026-12-21: genet's WPT counts now come from the 2026-12-01 census, through
+  `scripts/wpt-spec-counts.py`. The join that made the first counts was never
+  committed. The script reproduces all 32 of its rows from the 2026-09-29
+  receipt (genet `cd9c61c118c^`, `design_docs/receipts/2026-09-29_vano_wpt_census/`).
+  - A test file counts for every spec whose `test_paths` contain it and whose
+    `exclude_paths` do not. The snapshot had dropped `exclude_paths`; it is back
+    for the six specs that have one, from the same browser-specs 5.3.0.
+  - 33 rows carry counts: the original 32 and `intersection-observer`, which had
+    no passes in September.
+  - Both runs are Vano in disk mode over the same 23,999 files. Passing subtests
+    went from 33,824 of 144,238 to 348,258 of 1,035,114. 89% of the gain is in
+    files that reported nothing in September. That run used a development build
+    and an older runner, so the rise is not all engine work.
+  - The December run also covered CSS. Those results are not joined, and the IDL
+    and CSS name counts are still the October ones.
 
 ## Recovering the analysis
 
@@ -467,8 +480,9 @@ shows the progress as we make commits", and chose to begin with the counts.
 - didgeridoo's suite test fails when its file disagrees with a run, and
   `LUA_SUITE_RECORD=1` rewrites it. So its published count follows every tested
   commit, not someone's memory to copy it.
-- Still hand-copied: genet's WPT census and name counts, whose sources are
-  long runs and session-time joins. They have no small results file yet.
+- Still by hand: genet's WPT counts, joined from a census by
+  `scripts/wpt-spec-counts.py` since 2026-12-21, and its name counts. They have
+  no small results file yet.
 - `tests/m14_spec_results.rs` has five tests: the committed cache applies, a
   fixture overlay carries its source commit, a missing source fails, sources
   resolve through the ledger, and `measured` with `measured_from` is rejected.

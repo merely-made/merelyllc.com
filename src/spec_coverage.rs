@@ -45,6 +45,9 @@ pub struct CatalogSpec {
     pub standing: String,
     #[serde(default)]
     pub test_paths: Vec<String>,
+    /// Folders inside `test_paths` that belong to another spec.
+    #[serde(default)]
+    pub exclude_paths: Vec<String>,
     /// Normative references, as registry or catalog ids.
     #[serde(default)]
     pub references: Vec<String>,
