@@ -127,6 +127,17 @@ fn measured_block_needs_a_date() {
         &VALID.replace("wpt_pass = 2016", "wpt_pass = 9999"),
         "claim fetch / genet / netfetcher wpt_pass 9999 exceeds its total 5901",
     );
+    assert_rejected(
+        &VALID.replace("wpt_pass = 2016", "reftests_skipped = 3, wpt_pass = 2016"),
+        "claim fetch / genet / netfetcher reftests_skipped needs reftests_run",
+    );
+    assert_rejected(
+        &VALID.replace(
+            "wpt_pass = 2016",
+            "reftests_pass = 5, reftests_run = 4, wpt_pass = 2016",
+        ),
+        "claim fetch / genet / netfetcher reftests_pass 5 exceeds its total 4",
+    );
 }
 
 #[test]

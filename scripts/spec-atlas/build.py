@@ -14,15 +14,15 @@ specs = {s["id"]: s for s in reg["spec"]}
 
 GROUPS = [("Engines", ["genet", "vano", "boa-fork", "piccolo-fork"]),
           ("Rendering & embedding", ["netrender", "wgpu-weld", "wgpu-scry", "wgpu-graft"]),
-          ("Workbench", ["mere", "graphshell", "inker", "eidetic", "seiche", "dramatis", "armillary", "distillery"]),
+          ("Workbench", ["mere", "graphshell", "inker", "eidetic", "seiche", "dramatis", "armillary", "distillery", "cambium", "gemot"]),
           ("Apps", ["turnstone", "knot-editor", "woodshed", "isocosm", "cleromancy"]),
           ("Spec libraries", ["smolweb", "turquet", "wavicle", "emblem", "pipit", "mora"]),
-          ("Transport", ["retinue"]), ("Site", ["mer3ly"]), ("Family-wide verdicts", ["family"])]
+          ("Transport", ["murm", "retinue"]), ("Site", ["mer3ly"]), ("Family-wide verdicts", ["family"])]
 TIER = {**{r: "spec" for r in ["genet", "vano", "boa-fork", "piccolo-fork", "mere", "graphshell", "inker", "dramatis", "knot-editor", "woodshed",
-                                "cleromancy", "smolweb", "turquet", "wavicle", "emblem", "retinue", "mer3ly"]},
-        **{r: "dep" for r in ["netrender", "wgpu-weld", "wgpu-scry", "wgpu-graft", "turnstone", "eidetic", "distillery"]},
-        **{r: "thin" for r in ["isocosm", "pipit", "mora", "seiche", "armillary"]}}
-LABEL = {"retinue": "murm", "boa-fork": "bole", "piccolo-fork": "didgeridoo", "mer3ly": "merelyllc.com"}
+                                "cleromancy", "smolweb", "turquet", "wavicle", "emblem", "murm", "retinue", "mer3ly"]},
+        **{r: "dep" for r in ["netrender", "wgpu-weld", "wgpu-scry", "wgpu-graft", "turnstone", "eidetic", "distillery", "cambium"]},
+        **{r: "thin" for r in ["isocosm", "pipit", "mora", "seiche", "armillary", "gemot"]}}
+LABEL = {"boa-fork": "bole", "piccolo-fork": "didgeridoo", "mer3ly": "merelyllc.com"}
 REL = {"implements": "impl", "via-dep": "dep", "should": "should", "adjacent": "adj"}
 RANK = {"full": 0, "partial": 1, "stub": 2, "planned": 3, "none": 4}
 
@@ -36,6 +36,8 @@ if missing:
 repos = []
 for group, ids in GROUPS:
     for rid in ids:
+        if rid not in claims_by_repo:
+            continue
         rows = []
         for c in sorted(claims_by_repo.get(rid, []), key=lambda c: (RANK[c["depth"]], specs[c["spec"]]["name"].lower())):
             s = specs[c["spec"]]
@@ -69,6 +71,7 @@ for s in catalog:
     rows.append(dict(s=s["shortname"], t=s["title"], o=s["organization"], f=fam(s["shortname"], s["title"], s["organization"]),
                      st=s["standing"], u=s["url"], m="yes" if m.get("wpt_total") else ("out-of-scope" if s["test_paths"] else "no-wpt"),
                      pf=m.get("files_all_pass", 0), fi=m.get("files", 0), sp=m.get("wpt_pass", 0), stt=m.get("wpt_total", 0),
+                     rp=m.get("reftests_pass", 0), rr=m.get("reftests_run", 0), rs=m.get("reftests_skipped", 0),
                      ih=m.get("idl_named", 0), it=m.get("idl_total", 0), ch=m.get("css_props_named"), ct=m.get("css_props_total")))
 
 t = open(TEMPLATE).read()

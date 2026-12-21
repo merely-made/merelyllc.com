@@ -136,6 +136,14 @@ pub struct Measured {
     pub files_all_pass: Option<u64>,
     #[serde(default)]
     pub files: Option<u64>,
+    /// Screenshot tests that matched a verified reference, of those that ran.
+    #[serde(default)]
+    pub reftests_pass: Option<u64>,
+    #[serde(default)]
+    pub reftests_run: Option<u64>,
+    /// Screenshot tests the runner could not attempt, outside `reftests_run`.
+    #[serde(default)]
+    pub reftests_skipped: Option<u64>,
     #[serde(default)]
     pub idl_named: Option<u64>,
     #[serde(default)]
@@ -429,6 +437,11 @@ pub(crate) fn check_measured(label: &str, measured: &Measured, errors: &mut Vec<
     let pairs = [
         ("wpt_pass", measured.wpt_pass, measured.wpt_total),
         ("files_all_pass", measured.files_all_pass, measured.files),
+        (
+            "reftests_pass",
+            measured.reftests_pass,
+            measured.reftests_run,
+        ),
         ("idl_named", measured.idl_named, measured.idl_total),
         (
             "css_props_named",
@@ -448,6 +461,9 @@ pub(crate) fn check_measured(label: &str, measured: &Measured, errors: &mut Vec<
             (None, None) => {}
             _ => errors.push(format!("{label} {name} needs both its count and its total")),
         }
+    }
+    if measured.reftests_skipped.is_some() && measured.reftests_run.is_none() {
+        errors.push(format!("{label} reftests_skipped needs reftests_run"));
     }
     if !any {
         errors.push(format!("{label} measured block has no counts"));

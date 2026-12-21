@@ -393,8 +393,24 @@ wording is retained as decision history rather than a fresh request.
     went from 33,824 of 144,238 to 348,258 of 1,035,114. 89% of the gain is in
     files that reported nothing in September. That run used a development build
     and an older runner, so the rise is not all engine work.
-  - The December run also covered CSS. Those results are not joined, and the IDL
-    and CSS name counts are still the October ones.
+  - The IDL and CSS name counts are still the October ones.
+- 2026-12-21: the same census's CSS results are joined too, on 67 genet rows.
+  Each agrees with the census scorecard. 100 rows now carry WPT counts.
+  - Screenshot tests have their own fields. `reftests_run` is those that passed
+    or failed, `reftests_pass` those that matched a verified reference, and
+    `reftests_skipped` those the static renderer could not attempt, mostly
+    because the page needs script. A match against an unverified reference
+    counts as run, not as a pass.
+  - Across CSS, 8,908 of 19,728 screenshot tests pass and 4,100 were skipped.
+    Scripted CSS tests pass 36,208 of 137,939 subtests on Vano.
+  - WPT has one folder for every level of a CSS spec, so Fonts 4 and Fonts 5
+    carry the same counts. The scope names the other specs. A row with depth
+    `none` can therefore show passes that belong to an earlier level.
+  - browser-specs lists no spec for six folders whose tests link to one: masking,
+    compositing, filter effects, geometry, motion and forced colors. The script
+    maps those itself.
+  - 28 CSS folders have results and no genet claim, among them selectors,
+    css-values, css-syntax, css-nesting and css-pseudo.
 
 ## Recovering the analysis
 

@@ -92,7 +92,7 @@ tr.grp td{background:var(--accent-soft);font:600 12px var(--mono);letter-spacing
     <h2 style="font-size:24px">Is every app built on a spec? Yes, with three qualifications.</h2>
     <ul>
       <li><b>Every repo has at least one relevant spec</b>, and for about half the family a spec is the product itself: genet, netfetcher, vano, bole, smolweb, turquet, wavicle and emblem. Specs don't reach the house-grammar crates: scenograph, chirograph, platen, servitor, armillary and the UI internals. Those formats are Merely's own and ought to be published as specs.</li>
-      <li><b>“W3C” is too narrow a word for it.</b> The core of the web engine is WHATWG (HTML, DOM, Fetch, URL, Encoding, Streams): about three-quarters of genet's passing WPT subtests (24,756 of 33,824 in the 2026-09-29 census). Outside the browser, most of what the apps implement is IETF RFCs or community specs (Gemini, Reticulum, LXMF, Meshtastic, Djot, WavPack, IconVG), plus IAU/IERS for the sky.</li>
+      <li><b>“W3C” is too narrow a word for it.</b> The core of the web engine is WHATWG (HTML, DOM, Fetch, URL, Encoding, Streams): about three-quarters of genet's passing WPT subtests (281,715 of 384,466 in the 2026-12-01 census). Outside the browser, most of what the apps implement is IETF RFCs or community specs (Gemini, Reticulum, LXMF, Meshtastic, Djot, WavPack, IconVG), plus IAU/IERS for the sky.</li>
       <li><b>W3C's distinctive share is data, identity and annotation.</b> mere already ships JSON-LD, RDF 1.2, SPARQL 1.2 and RDFC-1.0; Web Annotation is in inker's fleece and DTCG tokens in graphshell's tabard; dramatis speaks <code>did:key</code>. The unused fits are a short list: SHACL, VC 2.0, PROV-O as a model, ActivityPub, WebSub, Webmention, PLS, MusicXML and WCAG statements.</li>
     </ul>
   </div>
@@ -135,7 +135,7 @@ tr.grp td{background:var(--accent-soft);font:600 12px var(--mono);letter-spacing
     <label><input type="checkbox" id="specTouched"> Touched only</label>
     <span class="count" id="specCount"></span>
   </div>
-  <div class="scroll" style="max-height:620px"><table id="specTable"><thead><tr><th>Spec</th><th>Body</th><th>Family</th><th class="n">WPT subtests</th><th class="n">Files all-pass</th><th class="n">IDL named</th><th class="n">CSS props</th></tr></thead><tbody></tbody></table></div>
+  <div class="scroll" style="max-height:620px"><table id="specTable"><thead><tr><th>Spec</th><th>Body</th><th>Family</th><th class="n">WPT subtests</th><th class="n">Files all-pass</th><th class="n">Screenshots</th><th class="n">IDL named</th><th class="n">CSS props</th></tr></thead><tbody></tbody></table></div>
 </section>
 
 <section>
@@ -181,7 +181,7 @@ tr.grp td{background:var(--accent-soft);font:600 12px var(--mono);letter-spacing
   <div class="sec-head"><span class="num">§7</span><h2>Method and limits</h2></div>
   <ul class="list small">
     <li>Catalogs: <code>browser-specs@4</code> (615 specs with WPT paths), W3C API <code>/specifications</code> (1,720 TR docs), <code>@webref/css</code> 8.7.7 (758 properties). Fetched 2026-10-18.</li>
-    <li>Genet measures: WPT outcomes from <code>Code/testing/genet/design_docs/receipts/2026-09-29_vano_wpt_census</code>, joined to each spec's <code>testPaths</code>. Overlapping paths can count toward more than one spec. IDL and CSS coverage are name-mention heuristics over genet <code>components/</code> at <code>6f00922</code>. They show footprint, not conformance: shorthands and generated names can be missed, and common words like <code>Range</code> can over-count.</li>
+    <li>Genet measures: WPT outcomes from <code>Code/testing/genet/wpt-census-fe59211e404</code>, joined to each spec's <code>testPaths</code> by <code>scripts/wpt-spec-counts.py</code>. Scripted tests ran on Vano. Screenshot tests ran on Livery without script, and a pass is a match against a verified reference. Overlapping paths can count toward more than one spec. IDL and CSS coverage are name-mention heuristics over genet <code>components/</code> at <code>6f00922</code>. They show footprint, not conformance: shorthands and generated names can be missed, and common words like <code>Range</code> can over-count.</li>
     <li>Repo maps: read-only surveys of READMEs, manifests, design docs and source greps across 25 repos: the 23 code repos in merely-made, plus hocket and netfetcher. Nothing was built or run. Depth reflects each repo's own receipts and docs.</li>
     <li>Local <code>repos/murm</code> is the murm repository. mere's tables reflect main as of today.</li>
   </ul>
@@ -215,9 +215,9 @@ const fmt=n=>n.toLocaleString("en-US");
 const chip=d=>el("span",{class:"chip d-"+d},d);
 
 // Stats
-const touched=r=>(r.sp>0)||r.ih>0||(r.ch||0)>0;
+const touched=r=>(r.sp>0)||(r.rp>0)||r.ih>0||(r.ch||0)>0;
 const allSpecs=REPOS.flatMap(r=>r.specs);
-[[String(REPOS.filter(r=>r.id!=="family").length),"repos in the registry"],[fmt(allSpecs.length),"claims: a spec and a repo"],[ROWS.filter(touched).length+" / "+ROWS.length,"browser specs genet touches"],["33,824 / 144,238","WPT subtests passing, 2026-09-29 census"],[fmt(ROWS.reduce((a,r)=>a+(r.ch||0),0))+" / "+fmt(ROWS.reduce((a,r)=>a+(r.ct||0),0)),"CSS property names in Livery source"]]
+[[String(REPOS.filter(r=>r.id!=="family").length),"repos in the registry"],[fmt(allSpecs.length),"claims: a spec and a repo"],[ROWS.filter(touched).length+" / "+ROWS.length,"browser specs genet touches"],["384,466 / 1,173,053","WPT subtests passing, 2026-12-01 census"],["8,908 / 19,728","CSS screenshot tests passing, of those that ran"],[fmt(ROWS.reduce((a,r)=>a+(r.ch||0),0))+" / "+fmt(ROWS.reduce((a,r)=>a+(r.ct||0),0)),"CSS property names in Livery source"]]
  .forEach(([b,s])=>document.getElementById("stats").append(el("div",{class:"stat"},el("b",{},b),el("span",{},s))));
 
 // Tiers
@@ -262,7 +262,7 @@ function drawSpecs(){const q=sq.value.toLowerCase().trim();sb.textContent="";let
  const frag=document.createDocumentFragment();
  rows.forEach(r=>{n++;const a=el("a",{href:r.u,target:"_blank",rel:"noopener"},r.t);
   frag.append(el("tr",{},el("td",{},a,el("div",{class:"rel"},r.s)),el("td",{class:"mono small"},r.o),el("td",{class:"small muted"},r.f),
-   el("td",{class:"n"},r.m==="yes"?ratio(r.sp,r.stt):(r.m==="out-of-scope"?"not run":"—")),el("td",{class:"n"},r.fi?ratio(r.pf,r.fi):"—"),
+   el("td",{class:"n"},r.m==="yes"?ratio(r.sp,r.stt):(r.m==="out-of-scope"?"not run":"—")),el("td",{class:"n"},r.fi?ratio(r.pf,r.fi):"—"),el("td",{class:"n",title:r.rs?fmt(r.rs)+" skipped":""},ratio(r.rp,r.rr)),
    el("td",{class:"n"},r.it?r.ih+" / "+r.it:"—"),el("td",{class:"n"},r.ct?r.ch+" / "+r.ct:"—")))});
  sb.append(frag);document.getElementById("specCount").textContent=n+" of "+ROWS.length}
 [sq,sf,so,stc].forEach(x=>x.addEventListener("input",drawSpecs));drawSpecs();

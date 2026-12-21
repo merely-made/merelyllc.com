@@ -125,10 +125,16 @@ fn publishable(url: &str, allowed: &BTreeSet<String>) -> bool {
 fn count_text(claim: &ClaimRecord) -> Option<String> {
     let m = claim.measured.as_ref()?;
     let pair = |a: Option<u64>, b: Option<u64>, unit: &str| {
-        a.zip(b).map(|(a, b)| format!("{a} / {b} {unit}"))
+        a.zip(b)
+            .filter(|(_, b)| *b > 0)
+            .map(|(a, b)| format!("{a} / {b} {unit}"))
     };
-    pair(m.wpt_pass, m.wpt_total, "passing")
-        .or_else(|| pair(m.files_all_pass, m.files, "files passing"))
+    let scripted = pair(m.wpt_pass, m.wpt_total, "passing")
+        .or_else(|| pair(m.files_all_pass, m.files, "files passing"));
+    let screenshots = pair(m.reftests_pass, m.reftests_run, "screenshot tests passing");
+    let tests: Vec<String> = scripted.into_iter().chain(screenshots).collect();
+    (!tests.is_empty())
+        .then(|| tests.join("; "))
         .or_else(|| pair(m.css_props_named, m.css_props_total, "CSS properties named"))
         .or_else(|| pair(m.idl_named, m.idl_total, "interfaces named"))
 }
