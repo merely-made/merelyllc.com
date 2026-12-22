@@ -4647,6 +4647,294 @@ catalog = "none"
 url = "https://wicg.github.io/direct-sockets/"
 suite = "none"
 
+[[spec]]
+id = "css-syntax-3"
+name = "CSS Syntax 3"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-syntax-3/"
+suite = "wpt:css/css-syntax"
+
+[[spec]]
+id = "css-values-3"
+name = "CSS Values 3"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-values-3/"
+suite = "wpt:css/css-values"
+
+[[spec]]
+id = "css-values-4"
+name = "CSS Values 4"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-values-4/"
+suite = "wpt:css/css-values"
+
+[[spec]]
+id = "selectors-3"
+name = "Selectors 3"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/selectors-3/"
+suite = "wpt:css/selectors"
+
+[[spec]]
+id = "selectors-4"
+name = "Selectors 4"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/selectors-4/"
+suite = "wpt:css/selectors"
+
+[[spec]]
+id = "css-easing-1"
+name = "CSS Easing Functions 1"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-easing-1/"
+suite = "wpt:css/css-easing"
+
+[[spec]]
+id = "css-shadow-1"
+name = "CSS Shadow 1"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://drafts.csswg.org/css-shadow-1/"
+suite = "wpt:css/css-shadow"
+
+[[spec]]
+id = "css-pseudo-4"
+name = "CSS Pseudo-Elements 4"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-pseudo-4/"
+suite = "wpt:css/css-pseudo"
+
+[[spec]]
+id = "css-style-attr"
+name = "CSS Style Attributes"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-style-attr/"
+suite = "wpt:css/css-style-attr"
+
+[[spec]]
+id = "css-counter-styles-3"
+name = "CSS Counter Styles 3"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-counter-styles-3/"
+suite = "wpt:css/css-counter-styles"
+
+[[spec]]
+id = "css-nesting-1"
+name = "CSS Nesting 1"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-nesting-1/"
+suite = "wpt:css/css-nesting"
+
+[[spec]]
+id = "css-values-5"
+name = "CSS Values 5"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-values-5/"
+suite = "wpt:css/css-values"
+
+[[spec]]
+id = "css-easing-2"
+name = "CSS Easing Functions 2"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-easing-2/"
+suite = "wpt:css/css-easing"
+
+[[spec]]
+id = "css-properties-values-api-1"
+name = "CSS Properties and Values API 1"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-properties-values-api-1/"
+suite = "wpt:css/css-properties-values-api"
+
+[[spec]]
+id = "css-scroll-snap-1"
+name = "CSS Scroll Snap 1"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-scroll-snap-1/"
+suite = "wpt:css/css-scroll-snap"
+
+[[spec]]
+id = "css-overscroll-1"
+name = "CSS Overscroll Behavior 1"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-overscroll-1/"
+suite = "wpt:css/css-overscroll-behavior"
+
+[[spec]]
+id = "css-scroll-anchoring-1"
+name = "CSS Scroll Anchoring 1"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-scroll-anchoring-1/"
+suite = "wpt:css/css-scroll-anchoring"
+
+[[spec]]
+id = "css-scrollbars-1"
+name = "CSS Scrollbars Styling 1"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-scrollbars-1/"
+suite = "wpt:css/css-scrollbars"
+
+[[spec]]
+id = "css-env-1"
+name = "CSS Environment Variables 1"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-env-1/"
+suite = "wpt:css/css-env"
+
+[[spec]]
+id = "css-ruby-1"
+name = "CSS Ruby Annotation Layout 1"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-ruby-1/"
+suite = "wpt:css/css-ruby"
+
+[[spec]]
+id = "css-typed-om-1"
+name = "CSS Typed OM 1"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-typed-om-1/"
+suite = "wpt:css/css-typed-om"
+
+[[spec]]
+id = "css-namespaces-3"
+name = "CSS Namespaces 3"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-namespaces-3/"
+suite = "wpt:css/css-namespaces"
+
+[[spec]]
+id = "css-mixins-1"
+name = "CSS Functions and Mixins"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-mixins-1/"
+suite = "wpt:css/css-mixins"
+
+[[spec]]
+id = "css-color-hdr-1"
+name = "CSS Color HDR 1"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-color-hdr-1/"
+suite = "wpt:css/css-color-hdr"
+
+[[spec]]
+id = "css-size-adjust-1"
+name = "CSS Size Adjustment 1"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://drafts.csswg.org/css-size-adjust-1/"
+suite = "wpt:css/css-size-adjust"
+
+[[spec]]
+id = "css-rhythm-1"
+name = "CSS Rhythmic Sizing 1"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-rhythm-1/"
+suite = "wpt:css/css-rhythm"
+
+[[spec]]
+id = "selectors-5"
+name = "Selectors 5"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/selectors-5/"
+suite = "wpt:css/selectors"
+
+[[spec]]
+id = "css-scroll-snap-2"
+name = "CSS Scroll Snap 2"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-scroll-snap-2/"
+suite = "wpt:css/css-scroll-snap"
+
+[[spec]]
+id = "css-typed-om-2"
+name = "CSS Typed OM 2"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://drafts.css-houdini.org/css-typed-om-2/"
+suite = "wpt:css/css-typed-om"
+
+[[spec]]
+id = "css-gcpm-3"
+name = "CSS GCPM 3"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-gcpm-3/"
+suite = "wpt:css/css-gcpm"
+
+[[spec]]
+id = "css-paint-api-1"
+name = "CSS Painting API 1"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-paint-api-1/"
+suite = "wpt:css/css-paint-api"
+
+[[spec]]
+id = "css-parser-api"
+name = "CSS Parser API"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://wicg.github.io/css-parser-api/"
+suite = "wpt:css/css-parser-api"
+
+[[spec]]
+id = "css3-exclusions"
+name = "CSS Exclusions 1"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css3-exclusions/"
+suite = "wpt:css/css-exclusions"
+
+[[spec]]
+id = "css-round-display-1"
+name = "CSS Round Display 1"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-round-display-1/"
+suite = "wpt:css/css-round-display"
+
+[[spec]]
+id = "css-speech-1"
+name = "CSS Speech 1"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://www.w3.org/TR/css-speech-1/"
+suite = "wpt:css/css-speech"
+
+[[spec]]
+id = "css-gcpm-4"
+name = "CSS GCPM 4"
+body = "W3C"
+catalog = "browser-specs"
+url = "https://drafts.csswg.org/css-gcpm-4/"
+suite = "wpt:css/css-gcpm"
+
 [[claim]]
 spec = "fetch"
 repo = "genet"
@@ -11952,5 +12240,394 @@ relation = "should"
 depth = "planned"
 verdict = "PULL"
 evidence = "Linux route to KeePassXC, client side only"
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-syntax-3"
+repo = "genet"
+relation = "via-dep"
+depth = "partial"
+verdict = "ADOPT"
+evidence = "components/livery/src/css_comments.rs:11 and the stylesheet parser use the cssparser crate"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404", wpt_pass = 99, wpt_total = 432, files_all_pass = 10, files = 44, reftests_pass = 1, reftests_run = 1, reftests_skipped = 0 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-values-3"
+repo = "genet"
+relation = "implements"
+depth = "partial"
+verdict = "ADOPT"
+evidence = "components/livery/src/values/calc.rs:429 calc(), with units from :145"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404; same tests as css-values-4, css-values-5", wpt_pass = 2982, wpt_total = 9460, files_all_pass = 55, files = 270, reftests_pass = 68, reftests_run = 164, reftests_skipped = 38 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-values-4"
+repo = "genet"
+relation = "implements"
+depth = "partial"
+verdict = "ADOPT"
+evidence = "components/livery/src/values/calc.rs:430-448 min(), max(), clamp(), rounding and trigonometry; dynamic viewport units from :177"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404; same tests as css-values-3, css-values-5", wpt_pass = 2982, wpt_total = 9460, files_all_pass = 55, files = 270, reftests_pass = 68, reftests_run = 164, reftests_skipped = 38 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "selectors-3"
+repo = "genet"
+relation = "implements"
+depth = "partial"
+verdict = "ADOPT"
+evidence = "components/cadency/src/parse.rs parses and matches the level except ::first-line and named namespace prefixes"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404; same tests as selectors-4, selectors-5", wpt_pass = 2231, wpt_total = 5562, files_all_pass = 67, files = 469, reftests_pass = 153, reftests_run = 229, reftests_skipped = 106 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "selectors-4"
+repo = "genet"
+relation = "implements"
+depth = "partial"
+verdict = "ADOPT"
+evidence = "components/cadency/src/parse.rs:556 :nth-child(of), :581 :is(), :582 :where(). No :has()"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404; same tests as selectors-3, selectors-5", wpt_pass = 2231, wpt_total = 5562, files_all_pass = 67, files = 469, reftests_pass = 153, reftests_run = 229, reftests_skipped = 106 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-easing-1"
+repo = "genet"
+relation = "implements"
+depth = "partial"
+verdict = "ADOPT"
+evidence = "components/livery/src/values/property/animation.rs:564 keywords and cubic-bezier(). No steps()"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404; same tests as css-easing-2", wpt_pass = 48, wpt_total = 156, files_all_pass = 1, files = 14 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-shadow-1"
+repo = "genet"
+relation = "implements"
+depth = "partial"
+verdict = "ADOPT"
+evidence = "components/cadency/src/parse.rs:470 ::slotted(), :475 ::part(), :535 :host"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404", wpt_pass = 98, wpt_total = 351, files_all_pass = 38, files = 93, reftests_pass = 1, reftests_run = 34, reftests_skipped = 77 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-pseudo-4"
+repo = "genet"
+relation = "implements"
+depth = "partial"
+verdict = "ADOPT"
+evidence = "components/cadency/src/parse.rs:259-265 ::before, ::after and ::first-letter; components/buckram/src/box_tree.rs:1102 list markers. No ::first-line, ::selection or ::placeholder"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404", wpt_pass = 38, wpt_total = 550, files_all_pass = 4, files = 83, reftests_pass = 34, reftests_run = 108, reftests_skipped = 147 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-style-attr"
+repo = "genet"
+relation = "implements"
+depth = "partial"
+verdict = "ADOPT"
+evidence = "components/genet-livery/src/invalidation.rs:189 tracks inline style in the cascade"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404", reftests_pass = 14, reftests_run = 16, reftests_skipped = 0 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-counter-styles-3"
+repo = "genet"
+relation = "implements"
+depth = "stub"
+verdict = "ADOPT"
+evidence = "components/livery/src/values/property/layout.rs:55 has disc, decimal and strings only; components/livery/src/css_source.rs:210 only tokenizes @counter-style"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404", wpt_pass = 0, wpt_total = 116, files_all_pass = 0, files = 15, reftests_pass = 14, reftests_run = 210, reftests_skipped = 25 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-nesting-1"
+repo = "genet"
+relation = "should"
+depth = "none"
+verdict = "ADOPT"
+evidence = "No code found in genet components/ at e67b26f. Ordinary stylesheets use it, and their nested rules are lost without it"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404", wpt_pass = 3, wpt_total = 85, files_all_pass = 1, files = 28, reftests_pass = 4, reftests_run = 12, reftests_skipped = 5 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-values-5"
+repo = "genet"
+relation = "implements"
+depth = "partial"
+verdict = "PULL"
+evidence = "components/livery/src/values/calc.rs:448 sibling-index(); components/livery/src/values/content.rs:120 attr() in content only. No typed attr() or if()"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404; same tests as css-values-3, css-values-4", wpt_pass = 2982, wpt_total = 9460, files_all_pass = 55, files = 270, reftests_pass = 68, reftests_run = 164, reftests_skipped = 38 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-easing-2"
+repo = "genet"
+relation = "should"
+depth = "none"
+verdict = "PULL"
+evidence = "No code found in genet components/ at e67b26f. linear() with stops belongs in the same type as Easing 1"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404; same tests as css-easing-1", wpt_pass = 48, wpt_total = 156, files_all_pass = 1, files = 14 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-properties-values-api-1"
+repo = "genet"
+relation = "should"
+depth = "none"
+verdict = "PULL"
+evidence = "components/livery/src/css_source.rs:211 only tokenizes @property. Typed custom properties change how they are stored"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404", wpt_pass = 15, wpt_total = 710, files_all_pass = 1, files = 114, reftests_pass = 1, reftests_run = 6, reftests_skipped = 1 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-scroll-snap-1"
+repo = "genet"
+relation = "should"
+depth = "none"
+verdict = "PULL"
+evidence = "No code found in genet components/ at e67b26f. Leave room for it in the scrolling code"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404; same tests as css-scroll-snap-2", wpt_pass = 130, wpt_total = 791, files_all_pass = 7, files = 160, reftests_pass = 2, reftests_run = 12, reftests_skipped = 11 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-overscroll-1"
+repo = "genet"
+relation = "should"
+depth = "none"
+verdict = "PULL"
+evidence = "No code found in genet components/ at e67b26f. Leave room for it in the scrolling code. The passes only read a set value back"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404", wpt_pass = 18, wpt_total = 73, files_all_pass = 0, files = 10 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-scroll-anchoring-1"
+repo = "genet"
+relation = "should"
+depth = "none"
+verdict = "PULL"
+evidence = "No code found in genet components/ at e67b26f. Leave room for it in the scrolling code"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404", wpt_pass = 3, wpt_total = 91, files_all_pass = 2, files = 75, reftests_pass = 0, reftests_run = 0, reftests_skipped = 4 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-scrollbars-1"
+repo = "genet"
+relation = "should"
+depth = "none"
+verdict = "PULL"
+evidence = "No code found in genet components/ at e67b26f. Genet draws no scrollbars, so the screenshot passes are not support"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404", wpt_pass = 19, wpt_total = 46, files_all_pass = 6, files = 26, reftests_pass = 11, reftests_run = 11, reftests_skipped = 20 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-env-1"
+repo = "genet"
+relation = "should"
+depth = "none"
+verdict = "PULL"
+evidence = "No code found in genet components/ at e67b26f. env() lets a host report safe areas"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404", wpt_pass = 13, wpt_total = 42, files_all_pass = 0, files = 10 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-ruby-1"
+repo = "genet"
+relation = "implements"
+depth = "stub"
+verdict = "PULL"
+evidence = "components/buckram/src/box_tree.rs:749 names the box type and lays nothing out. Needed for Japanese and Chinese text"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404", wpt_pass = 21, wpt_total = 75, files_all_pass = 6, files = 25, reftests_pass = 21, reftests_run = 83, reftests_skipped = 23 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-typed-om-1"
+repo = "genet"
+relation = "should"
+depth = "none"
+verdict = "PULL"
+evidence = "No code found in genet components/ at e67b26f. A script view of style values"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404; same tests as css-typed-om-2", wpt_pass = 9, wpt_total = 435, files_all_pass = 2, files = 363, reftests_pass = 0, reftests_run = 0, reftests_skipped = 5 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-namespaces-3"
+repo = "genet"
+relation = "should"
+depth = "none"
+verdict = "PULL"
+evidence = "No code found in genet components/ at e67b26f. Cadency parses no named prefixes. Matters for SVG and XML pages"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404", files_all_pass = 0, files = 1, reftests_pass = 6, reftests_run = 22, reftests_skipped = 1 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-mixins-1"
+repo = "genet"
+relation = "adjacent"
+depth = "none"
+verdict = "WATCH"
+evidence = "No code found in genet components/ at e67b26f. Large and still changing"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404", wpt_pass = 63, wpt_total = 511, files_all_pass = 1, files = 47 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-color-hdr-1"
+repo = "genet"
+relation = "adjacent"
+depth = "none"
+verdict = "WATCH"
+evidence = "No code found in genet components/ at e67b26f. Matters once Genet pages reach HDR output"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404", wpt_pass = 13, wpt_total = 116, files_all_pass = 0, files = 4 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-size-adjust-1"
+repo = "genet"
+relation = "adjacent"
+depth = "none"
+verdict = "WATCH"
+evidence = "No code found in genet components/ at e67b26f. For phones; no W3C release yet"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404", wpt_pass = 6, wpt_total = 215, files_all_pass = 0, files = 5 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-rhythm-1"
+repo = "genet"
+relation = "adjacent"
+depth = "none"
+verdict = "WATCH"
+evidence = "No code found in genet components/ at e67b26f. Still a draft; useful for print-like text"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404", wpt_pass = 24, wpt_total = 155, files_all_pass = 3, files = 17, reftests_pass = 3, reftests_run = 18, reftests_skipped = 0 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "selectors-5"
+repo = "genet"
+relation = "adjacent"
+depth = "none"
+verdict = "WATCH"
+evidence = "No code found in genet components/ at e67b26f. First published in February 2026"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404; same tests as selectors-3, selectors-4", wpt_pass = 2231, wpt_total = 5562, files_all_pass = 67, files = 469, reftests_pass = 153, reftests_run = 229, reftests_skipped = 106 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-scroll-snap-2"
+repo = "genet"
+relation = "adjacent"
+depth = "none"
+verdict = "WATCH"
+evidence = "No code found in genet components/ at e67b26f. Waits on level 1"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404; same tests as css-scroll-snap-1", wpt_pass = 130, wpt_total = 791, files_all_pass = 7, files = 160, reftests_pass = 2, reftests_run = 12, reftests_skipped = 11 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-typed-om-2"
+repo = "genet"
+relation = "adjacent"
+depth = "none"
+verdict = "WATCH"
+evidence = "No code found in genet components/ at e67b26f. Waits on level 1; no W3C release yet"
+measured = { on = "2026-12-01", engine = "vano", scope = "WPT from the 2026-12-01 disk-mode census at genet fe59211e404; same tests as css-typed-om-1", wpt_pass = 9, wpt_total = 435, files_all_pass = 2, files = 363, reftests_pass = 0, reftests_run = 0, reftests_skipped = 5 }
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-gcpm-3"
+repo = "genet"
+relation = "adjacent"
+depth = "none"
+verdict = "WATCH"
+evidence = "No code found in genet components/ at e67b26f. Running headers and footnotes; waits on paged output"
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-paint-api-1"
+repo = "genet"
+relation = "adjacent"
+depth = "none"
+verdict = "SKIP"
+evidence = "No code found in genet components/ at e67b26f. Nothing here asks for it, as with the Layout API"
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-parser-api"
+repo = "genet"
+relation = "adjacent"
+depth = "none"
+verdict = "SKIP"
+evidence = "No code found in genet components/ at e67b26f. An unofficial proposal, off the standards track"
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css3-exclusions"
+repo = "genet"
+relation = "adjacent"
+depth = "none"
+verdict = "SKIP"
+evidence = "No code found in genet components/ at e67b26f. No published draft since 2015"
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-round-display-1"
+repo = "genet"
+relation = "adjacent"
+depth = "none"
+verdict = "SKIP"
+evidence = "No code found in genet components/ at e67b26f. For round watch screens; no published draft since 2016"
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-speech-1"
+repo = "genet"
+relation = "adjacent"
+depth = "none"
+verdict = "SKIP"
+evidence = "No code found in genet components/ at e67b26f. No Genet speech output to style"
+source = "mere-survey-2026-08-24#11"
+verified_on = "2026-12-21"
+
+[[claim]]
+spec = "css-gcpm-4"
+repo = "genet"
+relation = "adjacent"
+depth = "none"
+verdict = "SKIP"
+evidence = "No code found in genet components/ at e67b26f. Level 3 is enough to watch"
 source = "mere-survey-2026-08-24#11"
 verified_on = "2026-12-21"

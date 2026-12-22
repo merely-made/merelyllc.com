@@ -409,8 +409,13 @@ wording is retained as decision history rather than a fresh request.
   - browser-specs lists no spec for six folders whose tests link to one: masking,
     compositing, filter effects, geometry, motion and forced colors. The script
     maps those itself.
-  - 28 CSS folders have results and no genet claim, among them selectors,
-    css-values, css-syntax, css-nesting and css-pseudo.
+- 2026-12-21: Mark approved genet claims for the 28 CSS folders that had results
+  and no claim. They cover 36 specs: 11 ADOPT, 11 PULL, 8 WATCH and 6 SKIP. The
+  registry now holds 587 specs and 731 claims.
+  - Nesting is ADOPT with nothing built. Scroll snap, overscroll, scroll
+    anchoring and scrollbar styling are PULL, to share one scrolling design.
+  - Low scores on unbuilt specs are not support. Those tests check that bad input
+    is refused, or read back a value that Livery ignores.
 
 ## Recovering the analysis
 
