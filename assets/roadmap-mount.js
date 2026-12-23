@@ -21,9 +21,42 @@ if (root) {
     if (text) text.open = true;
     say('The live map needs WebGL2; the frozen scene below is the same graph.');
   }
+  // The viewer's modules name each other one at a time, and the Wasm comes
+  // last. Ask for all of them together, as soon as the button is reached.
+  let warmed = false;
+  const warm = () => {
+    if (warmed) return;
+    warmed = true;
+    for (const [file, attributes] of [
+      ['mount.js', {rel: 'modulepreload'}],
+      ['pkg/webgl2/graphshell_web.js', {rel: 'modulepreload'}],
+      ['pkg/webgl2/graphshell_web_bg.wasm', {rel: 'preload', as: 'fetch', type: 'application/wasm', crossorigin: 'anonymous'}],
+    ]) {
+      const link = document.createElement('link');
+      for (const [name, value] of Object.entries(attributes)) link.setAttribute(name, value);
+      link.href = new URL(file, new URL(root.dataset.viewerRuntime, location.href));
+      document.head.append(link);
+    }
+  };
+  // A finger resting on the button may be the start of a scroll.
+  open.addEventListener('pointerenter', (event) => { if (event.pointerType !== 'touch') warm(); });
+  open.addEventListener('focus', warm);
+  // Resolves when the viewer has drawn its first frame, not when it is mounted.
+  const drawn = (viewer) => new Promise((resolve, reject) => {
+    const check = () => {
+      if (viewer.dataset.ready === 'true') resolve();
+      else if (viewer.dataset.mountError) reject(new Error(viewer.dataset.mountError));
+      else return;
+      observer.disconnect();
+    };
+    const observer = new MutationObserver(check);
+    observer.observe(viewer, {attributes: true, attributeFilter: ['data-ready', 'data-mount-error']});
+  });
   open.addEventListener('click', async () => {
     open.disabled = true;
+    root.setAttribute('aria-busy', 'true');
     say('Loading the live map…');
+    warm();
     try {
       const style = document.createElement('link');
       style.rel = 'stylesheet';
@@ -33,21 +66,31 @@ if (root) {
         style.onerror = () => reject(new Error('viewer stylesheet unavailable'));
       });
       document.head.append(style);
-      await Promise.all([styled, import(root.dataset.viewerRuntime)]);
+      const data = fetch(root.dataset.datasetSrc).then((response) => {
+        if (!response.ok) throw new Error(`dataset HTTP ${response.status}`);
+        return response.text();
+      });
+      const [dataset] = await Promise.all([data, styled, import(root.dataset.viewerRuntime)]);
       const viewer = document.createElement('graphshell-tree');
       viewer.className = 'site-graphshell-viewer';
       viewer.setAttribute('data-presenter', 'browse');
       viewer.setAttribute('data-project-link-field', 'detail_url');
       viewer.setAttribute('data-source-link-field', 'source_url');
-      viewer.setAttribute('data-dataset-src', root.dataset.datasetSrc);
+      viewer.setAttribute('data-dataset', dataset);
       surface.hidden = false;
+      const ready = drawn(viewer);
       surface.append(viewer);
+      await ready;
       open.hidden = true;
       say('');
     } catch (error) {
+      surface.hidden = true;
+      surface.replaceChildren();
       open.disabled = false;
       if (text) text.open = true;
       say(`The live map could not load (${error.message ?? error}); the frozen scene below is the same graph.`);
+    } finally {
+      root.removeAttribute('aria-busy');
     }
   });
 }

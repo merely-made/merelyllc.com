@@ -61,7 +61,8 @@ sys.exit(subprocess.call(['python3', {str(STORAGE)!r}, 'build', '--lane', {lane!
 
 def build(args, source, web, out):
     flags = ['--cfg', 'getrandom_backend="wasm_js"', '-C', 'link-arg=-zstack-size=4194304',
-             '--cfg', 'genet_no_form_patterns', f'--remap-path-prefix={Path.home()}=/build']
+             '--cfg', 'genet_no_form_patterns', '-C', 'target-feature=+simd128',
+             f'--remap-path-prefix={Path.home()}=/build']
     # CARGO_ENCODED_RUSTFLAGS replaces the web port's configured target rustflags, so it repeats them.
     env = dict(os.environ, CARGO_ENCODED_RUSTFLAGS='\x1f'.join(flags))
     with tempfile.TemporaryDirectory() as scratch:
@@ -137,7 +138,8 @@ def main():
     web = source / 'ports/graphshell/web'
     assert not subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=no'], cwd=source).strip(), 'source must be clean'
     flags = ['--cfg', 'getrandom_backend="wasm_js"', '-C', 'link-arg=-zstack-size=4194304',
-             '--cfg', 'genet_no_form_patterns', '--remap-path-prefix=<build-host-home>=/build']
+             '--cfg', 'genet_no_form_patterns', '-C', 'target-feature=+simd128',
+             '--remap-path-prefix=<build-host-home>=/build']
     if not args.skip_build:
         build(args, source, web, args.out_dir.resolve())
     provenance = install(source, web, args.out_dir.resolve(), flags)
