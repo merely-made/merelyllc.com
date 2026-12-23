@@ -919,6 +919,7 @@ try {
   const canvasTurnstone = canvasProjection.locator(
     '[data-projection-node="turnstone"]',
   );
+  await canvasTurnstone.scrollIntoViewIfNeeded();
   const turnstoneBefore = Number(await canvasTurnstone.getAttribute("data-x"));
   const turnstoneBox = await canvasTurnstone.boundingBox();
   assert.ok(turnstoneBox, "canvas Turnstone node needs a draggable box");
