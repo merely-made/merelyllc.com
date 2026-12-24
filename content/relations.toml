@@ -35,15 +35,6 @@ evidence = "Isocosm's root Cargo manifest (the VTT, formerly Isometry) uses Gene
 verified_on = "2026-09-04"
 
 [[relation]]
-id = "isocosm-depends-on-mere"
-source = "isocosm"
-target = "mere"
-kind = "depends_on"
-provenance = "derived"
-evidence = "Isocosm's root Cargo manifest (the VTT, formerly Isometry) uses Mere graph, replication, identity, and scene packages, and takes Cambium, its Genet winit host, and Sprigging from there since they moved to Mere on 2026-09-03."
-verified_on = "2026-09-04"
-
-[[relation]]
 id = "isocosm-depends-on-netrender"
 source = "isocosm"
 target = "netrender"
@@ -67,35 +58,8 @@ source = "knot-editor"
 target = "mere"
 kind = "depends_on"
 provenance = "derived"
-evidence = "Knot Editor's workspace manifest resolves its Mere graph, identity, transport, and host packages, and Cambium, Illume, Inker, and the Knot editor host, from merely-made/mere at one revision."
-verified_on = "2026-09-04"
-
-[[relation]]
-id = "mere-depends-on-knot-editor"
-source = "mere"
-target = "knot-editor"
-kind = "depends_on"
-provenance = "derived"
-evidence = "Mere's root Cargo manifest resolves knot-editor and knot-document from merely-made/knot-editor; Djinn consumes the editor through that workspace entry."
-verified_on = "2026-09-04"
-
-[[relation]]
-id = "mere-depends-on-genet"
-source = "mere"
-target = "genet"
-kind = "depends_on"
-provenance = "derived"
-evidence = "Mere Cargo manifests use Genet's host, document, layout, render, and engine packages. The Cambium user-interface family is no longer among them; it moved into Mere on 2026-09-03."
-verified_on = "2026-09-04"
-
-[[relation]]
-id = "mere-depends-on-netrender"
-source = "mere"
-target = "netrender"
-kind = "depends_on"
-provenance = "derived"
-evidence = "Mere Cargo manifests use rendering packages from merely-made/netrender."
-verified_on = "2026-07-29"
+evidence = "Knot Editor's Cargo manifests take mere, mere-ontology, pandect and catchment from merely-made/mere."
+verified_on = "2026-12-23"
 
 [[relation]]
 id = "mere-depends-on-retinue"
@@ -121,8 +85,8 @@ source = "turnstone"
 target = "mere"
 kind = "depends_on"
 provenance = "derived"
-evidence = "Turnstone's root Cargo manifest uses Mere graph, host, memory, identity, and scene packages, and takes Cambium, Workbench, Sprigging, Inker, and the surface API from there since they moved to Mere on 2026-09-03."
-verified_on = "2026-09-04"
+evidence = "Turnstone's Cargo manifests take mere, mere-ontology, mere-shacl and pandect from merely-made/mere."
+verified_on = "2026-12-23"
 
 [[relation]]
 id = "turnstone-depends-on-netrender"
@@ -157,8 +121,8 @@ source = "woodshed"
 target = "genet"
 kind = "depends_on"
 provenance = "derived"
-evidence = "Woodshed's root Cargo manifest resolves Genet's raw host, layout, scripted-DOM, probe, Taffy, Parley, and IPC packages from one immutable Genet revision; its moved UI and application packages come from Mere."
-verified_on = "2026-09-05"
+evidence = "Woodshed's Cargo manifests take genet-livery, genet-scripted-dom, layout-dom-api, genet-clipboard, genet-media-controller and taproot from merely-made/genet."
+verified_on = "2026-12-23"
 
 [[relation]]
 id = "woodshed-depends-on-mere"
@@ -166,8 +130,8 @@ source = "woodshed"
 target = "mere"
 kind = "depends_on"
 provenance = "derived"
-evidence = "Woodshed resolves Cambium, Sprigging, Workbench, Tinct, the surface API, scenes, identity, and storage packages from one immutable merely-made/mere revision; its headed P4e receipt passed after the 2026-09-04 repoint."
-verified_on = "2026-09-05"
+evidence = "Woodshed's Cargo manifests take mere, mere-ontology, mere-records and catchment from merely-made/mere."
+verified_on = "2026-12-23"
 
 [[relation]]
 id = "woodshed-depends-on-netrender"
@@ -220,8 +184,8 @@ source = "cleromancy"
 target = "mere"
 kind = "depends_on"
 provenance = "derived"
-evidence = "Cleromancy Cargo.toml pins Graphshell, Cambium, and the Mere graph and persistence crates from merely-made/mere."
-verified_on = "2026-10-06"
+evidence = "Cleromancy's Cargo manifests take mere, mere-ontology, pandect and personal-facts from merely-made/mere."
+verified_on = "2026-12-23"
 
 [[relation]]
 id = "cleromancy-depends-on-genet"
@@ -230,15 +194,6 @@ target = "genet"
 kind = "depends_on"
 provenance = "derived"
 evidence = "Cleromancy Cargo.toml pins layout-dom-api and taproot from merely-made/genet."
-verified_on = "2026-10-06"
-
-[[relation]]
-id = "mere-depends-on-emblem"
-source = "mere"
-target = "emblem"
-kind = "depends_on"
-provenance = "derived"
-evidence = "Mere Cargo.toml declares emblem 0.2.0 for IconVG faces."
 verified_on = "2026-10-06"
 
 [[relation]]
@@ -265,8 +220,8 @@ source = "knot-editor"
 target = "graphshell"
 kind = "depends_on"
 provenance = "derived"
-evidence = "Knot Editor's Cargo manifests take Cambium and its desktop host from merely-made/graphshell."
-verified_on = "2026-12-12"
+evidence = "Knot Editor's Cargo manifests take its host, canvas and graph session crates from merely-made/graphshell."
+verified_on = "2026-12-23"
 
 [[relation]]
 id = "cleromancy-depends-on-graphshell"
