@@ -4,11 +4,11 @@ use sha2::{Digest, Sha256};
 pub const QUALIFIED_WASM: &[(&str, &str)] = &[
     (
         "pkg/webgl2/graphshell_web_bg.wasm",
-        "dc316752eadf8ceb0ea5a6594796191df5d17ddb124a187b51cc4b3c0b91a4b4",
+        "56d96090e1038e8d7c39cbe7ee1e78e18b1899946992ebb1bde9e893eede3c6f",
     ),
     (
         "pkg/physics/graphshell_physics_bg.wasm",
-        "cd1b0bb4b459a678da366d056c75d1ed7a97f1063fd5311deead1872bff0eb61",
+        "82cc4a7675ceba48d6b912f1707ae545b4f1eb6590f1e53e1a3c59eb6ea9b2df",
     ),
 ];
 pub const FILES: &[(&str, &[u8])] = &[

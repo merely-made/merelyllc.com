@@ -13,10 +13,10 @@ PHYSICS_WASM = 'pkg/physics/graphshell_physics_bg.wasm'
 GLUE = ('pkg/webgl2/graphshell_web.js', 'pkg/physics/graphshell_physics.js', 'pkg/physics/worker.js')
 MOUNTING = ('viewer.js', 'mount.js', 'styles.css')
 files = provenance['files']
-assert provenance['runtime_source'] == '128eb4711e5dbce8463352884b54bcaa53e3cad4'
-assert provenance['graphshell_source'] == '669a663c0c6bef5a9d76e6e8e972a6a31f8b2c69'
-assert files[WEBGL2_WASM] == 'dc316752eadf8ceb0ea5a6594796191df5d17ddb124a187b51cc4b3c0b91a4b4'
-assert files[PHYSICS_WASM] == 'cd1b0bb4b459a678da366d056c75d1ed7a97f1063fd5311deead1872bff0eb61'
+assert provenance['runtime_source'] == '7fdccbc37fdf2c7252831d7f2ec525516caae0e4'
+assert provenance['graphshell_source'] == 'd3ca8bcc6de31cddee0aa6124a626bd33340eb66'
+assert files[WEBGL2_WASM] == '56d96090e1038e8d7c39cbe7ee1e78e18b1899946992ebb1bde9e893eede3c6f'
+assert files[PHYSICS_WASM] == '82cc4a7675ceba48d6b912f1707ae545b4f1eb6590f1e53e1a3c59eb6ea9b2df'
 for name, expected in files.items():
     assert hashlib.sha256((assets / name).read_bytes()).hexdigest() == expected, name
 published = {p.relative_to(assets).as_posix() for p in assets.rglob('*') if p.is_file()}

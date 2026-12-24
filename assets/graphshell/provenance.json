@@ -1,37 +1,37 @@
 {
-  "runtime_source": "128eb4711e5dbce8463352884b54bcaa53e3cad4",
+  "runtime_source": "7fdccbc37fdf2c7252831d7f2ec525516caae0e4",
   "runtime_repository": "turnstone ports/graphshell/web",
-  "graphshell_source": "669a663c0c6bef5a9d76e6e8e972a6a31f8b2c69",
+  "graphshell_source": "d3ca8bcc6de31cddee0aa6124a626bd33340eb66",
   "dependency_sources": {
-    "armillary": "fcff9f95e4c3b195e271e999f3395213b9949a32",
-    "cambium": "fe4e79340aa8237c29de344e6fdbf2428bf7efab",
-    "distillery": "a9661a78eef336b2d311cfc9b3bfc6ec8b92182b",
-    "dramatis": "d0375972307733f4a62381eebb6eab2cf9ac815b",
-    "eidetic": "251673d606d9410f8ab53b3107a1121538d573f6",
-    "emblem": "aad219bd88009ccf43a573c0b6eafca2ab966be0",
-    "errand": "cbb59fb1d638fd4ecdc68ec8d096213c3a49a205",
-    "gemot": "efc60aa4350db6a5e192cee77f867a0b2aacbbf7",
-    "genet": "44ae1711d4891276e22e26afc30288f4ab64eda7",
-    "graphshell": "669a663c0c6bef5a9d76e6e8e972a6a31f8b2c69",
-    "inker": "d9b55a4a669d6b1106c6ca4f4466ad7b785aacfa",
-    "knot-editor": "ee89d1053138fba746e2213d74c541290457438b",
-    "mere": "71580babf4a57df4c03da5dd5792b2acd5a5ff18",
-    "murm": "7a4158ae7bf5f5638c7072476b016c1450f6ba21",
-    "netrender": "903d0baadc78292d1ecf660ab209b87afd3535a5",
+    "armillary": "bfc1742899609b13a32ecad2c94537964e3bb5f8",
+    "cambium": "6bd44d7c4f40bbdffefa17a12b56313fb9856ec7",
+    "distillery": "ac319f59b9848913a74b0e2dcdfd885fbeb79d3f",
+    "dramatis": "ab529e7478816fead0fb1ca5c2716b4b9d74eb43",
+    "eidetic": "de11966fae2ff5b2e92152385ca18a5490295abc",
+    "emblem": "533868c2ea30fddda5a1174738168c8394faf2cd",
+    "errand": "be0ace147283eff8cad67cdfd8b860f3447eefb4",
+    "gemot": "a4a9956719a4c90ef1690428c0ce8d9d4a2a5c0d",
+    "genet": "7015382aaeb94d9dc4b1d96b97e6baf57cf8d0cc",
+    "graphshell": "d3ca8bcc6de31cddee0aa6124a626bd33340eb66",
+    "inker": "78b2a6bf6bdf0df226b2aa92a1d10b8e2883dec2",
+    "knot-editor": "bb11690fb6cc8e4617b2e7a7387e7144806249d5",
+    "mere": "0d5a5e90a900e23a12678c64170c6e7abdcb5424",
+    "murm": "f6d639d40695a0e521acd4d2badb5f7e4d1ca26f",
+    "netrender": "64cc83d9b4e1f5de09f8008731dcd835e02c6581",
     "scenograph": "6d29716aeb167d8f94237dd5fa1d239315cc7867",
-    "seiche": "fb32960e043612878c30695aa2d927ef93b237c4",
+    "seiche": "e63d3ed7ac45e6bbbc36ba1c543b293b793ae4c1",
     "wgpu-cue": "bcb6b815b3cd82f6f3d90ad7df3ad2c58a0df936",
-    "woodshed": "45f9bb8c54b2f43f0394423f3bca32e3f51efd5d"
+    "woodshed": "c5b302ceb953fed1e19100f653e5819afbcd18f8"
   },
-  "resolved_lock_sha256": "bf93119d9302c37a45067b166a88148d6cb276e59f5795de7cf8523581bea990",
+  "resolved_lock_sha256": "7f28e488646bedcc37ed185b8cb2d6067e482ef8e4a4e000d83964ba170d9fbd",
   "files": {
     "viewer.js": "c23ad0a6f6066c8efd383125e9bcdc8c34da368a5a82ff95ed7032fd6e4a156d",
     "mount.js": "5401b74969a7e2307c27467d1d33f4fe9e522d7f4cb7f77df153052bc7bfbdf6",
     "styles.css": "b920e0d8f55bfc0ff768c1e482df7649409a54804fe776b06efff9b92a7542ac",
-    "pkg/webgl2/graphshell_web.js": "11f7dd84cd76aa70edeccda1bfbd3acd5ed03d35a14ede95e071365b6aa642c1",
-    "pkg/webgl2/graphshell_web_bg.wasm": "dc316752eadf8ceb0ea5a6594796191df5d17ddb124a187b51cc4b3c0b91a4b4",
+    "pkg/webgl2/graphshell_web.js": "18a5461b37c85802ffb15164c73906d2a834dbb4257e723543677d06811f20bb",
+    "pkg/webgl2/graphshell_web_bg.wasm": "56d96090e1038e8d7c39cbe7ee1e78e18b1899946992ebb1bde9e893eede3c6f",
     "pkg/physics/graphshell_physics.js": "afb02aed2587907d2e872c30f88bd4aca3b7ae3ddd043a18983499c00b492153",
-    "pkg/physics/graphshell_physics_bg.wasm": "cd1b0bb4b459a678da366d056c75d1ed7a97f1063fd5311deead1872bff0eb61",
+    "pkg/physics/graphshell_physics_bg.wasm": "82cc4a7675ceba48d6b912f1707ae545b4f1eb6590f1e53e1a3c59eb6ea9b2df",
     "pkg/physics/worker.js": "849d0282902c22e2cd0a9bd1c254712ab8ac0831d5736e6a32f799aecc2542ed",
     "pkg/webgl2/snippets/genet-presenter-9a7abb8b8cde2108/inline0.js": "6b6e0a83cb8c25ad3aa36935ee4925cdfaf13764c3ef308f3c4a241b7b9a28ee"
   },
@@ -39,7 +39,9 @@
     "webgl2": [
       "presentation-webgl2",
       "without-table-layout",
-      "physics-worker-default"
+      "physics-worker-default",
+      "page-controls",
+      "without-scenarios"
     ]
   },
   "toolchain": "rustc 1.99.1; wasm-bindgen 0.2.129; terser 5.51.2; wasm-opt version 132 (version_132) -Oz --converge; viewer profile; no default features; engine-free",
@@ -56,18 +58,18 @@
   ],
   "sizes": {
     "wasm:webgl2": {
-      "gzip6": 3669620,
-      "gzip9": 3636258,
+      "gzip6": 3503879,
+      "gzip9": 3471635,
       "cap": 3670016
     },
     "glue:webgl2": {
-      "gzip6": 12829,
-      "gzip9": 13085,
+      "gzip6": 12438,
+      "gzip9": 12668,
       "cap": 20480
     },
     "physics:wasm": {
-      "gzip6": 486953,
-      "gzip9": 484453,
+      "gzip6": 491127,
+      "gzip9": 488885,
       "cap": 655360
     },
     "glue:physics": {
@@ -92,6 +94,6 @@
     }
   },
   "build_adjustment": "Built on a Linux host (T-PC) with build-viewer.py directly (no build-storage wrapper, -j6); the lock is the one that build left.",
-  "previous_published_runtime_source": "71a8267792b0adf1e3e8a34cb6b86c3142795e66",
+  "previous_published_runtime_source": "128eb4711e5dbce8463352884b54bcaa53e3cad4",
   "previous_layout": "Mere ports/graphshell/web, one pkg/graphshell_web wasm; the viewer source left Mere in the engine split (U4)."
 }
