@@ -87,13 +87,6 @@ export async function checkQualifiedViewer(browser, baseUrl, receiptRoot) {
     const graph = viewer.getByRole('group', {name: /^\d+ of \d+ shown$/});
     const graphBox = await graph.boundingBox();
     assert.ok(panelBox && graphBox && panelBox.x >= graphBox.x + graphBox.width - 2, 'details beside graph');
-    // The current viewer keeps the browse menu behind its "View controls" disclosure.
-    const graphMenu = viewer.getByRole('button', {name: 'Graph menu', exact: true});
-    if (!await graphMenu.count()) await viewer.getByRole('button', {name: /^View controls/}).press('Enter');
-    await graphMenu.press('Enter');
-    await viewer.getByRole('dialog', {name: 'Graph commands', exact: true}).waitFor();
-    await viewer.getByRole('button', {name: 'Close commands', exact: true}).press('Enter');
-    await viewer.getByRole('dialog', {name: 'Graph commands', exact: true}).waitFor({state: 'detached'});
     const y = await page.evaluate(() => scrollY);
     await page.mouse.move(graphBox.x + graphBox.width / 2, graphBox.y + graphBox.height / 2);
     await page.mouse.wheel(0, -100);

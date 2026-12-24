@@ -135,7 +135,7 @@ fn graph_viewer(frozen: &FrozenFirstView) -> SiteView {
                 "p",
                 &[],
                 vec![txt(
-                    "Select a project to inspect it. Drag the canvas to pan, scroll to zoom, or use the graph’s commands. The static graph, matrix and source history remain available below.",
+                    "Select a project to inspect it. Drag the canvas to pan, scroll to zoom, or use the options above the graph. The static graph, matrix and source history remain available below.",
                 )],
             ),
             element(

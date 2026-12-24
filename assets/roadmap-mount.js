@@ -30,6 +30,7 @@ if (root) {
     for (const [file, attributes] of [
       ['mount.js', {rel: 'modulepreload'}],
       ['pkg/webgl2/graphshell_web.js', {rel: 'modulepreload'}],
+      [root.dataset.viewerPanel, {rel: 'modulepreload'}],
       ['pkg/webgl2/graphshell_web_bg.wasm', {rel: 'preload', as: 'fetch', type: 'application/wasm', crossorigin: 'anonymous'}],
     ]) {
       const link = document.createElement('link');
@@ -70,7 +71,9 @@ if (root) {
         if (!response.ok) throw new Error(`dataset HTTP ${response.status}`);
         return response.text();
       });
-      const [dataset] = await Promise.all([data, styled, import(root.dataset.viewerRuntime)]);
+      const [dataset, , , {graphFrame}] = await Promise.all([
+        data, styled, import(root.dataset.viewerRuntime), import(root.dataset.viewerPanel),
+      ]);
       const viewer = document.createElement('graphshell-tree');
       viewer.className = 'site-graphshell-viewer';
       viewer.setAttribute('data-presenter', 'browse');
@@ -79,7 +82,14 @@ if (root) {
       viewer.setAttribute('data-dataset', dataset);
       surface.hidden = false;
       const ready = drawn(viewer);
-      surface.append(viewer);
+      surface.append(graphFrame(viewer, dataset, {
+        areas: true,
+        labels: false,
+        noun: 'items',
+        links: [['Read more', 'detail_url'], ['Registry entry', 'source_url']],
+        headings: ['Points to', 'Pointed to by'],
+        classes: {product: 'Feature', foundation: 'Specification', platform: 'Repository'},
+      }));
       await ready;
       open.hidden = true;
       say('');

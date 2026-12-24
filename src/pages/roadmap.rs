@@ -129,6 +129,7 @@ fn view(roadmap: &Roadmap) -> SiteView {
 fn map_section() -> SiteView {
     let runtime = crate::viewer::href("viewer.js");
     let style = crate::viewer::href("styles.css");
+    let panel = super::repositories::graph_panel_href();
     let dataset = format!("/{ROADMAP_DATASET_FILE}");
     element(
         "section",
@@ -138,6 +139,7 @@ fn map_section() -> SiteView {
             ("data-roadmap-map", ""),
             ("data-viewer-runtime", &runtime),
             ("data-viewer-style", &style),
+            ("data-viewer-panel", &panel),
             ("data-dataset-src", &dataset),
         ],
         vec![

@@ -1,10 +1,10 @@
-// The live graph's inspector, drawn by the page (site canvas plan,
-// 2026-12-12). The viewer draws only the graph (`data-panel="host"`); this
-// panel lists the projects, shows the selected one and its relations, and
-// talks to the viewer through its element: it reads `data-selected` and
-// `data-inspected` on each `graphshell-selection` event and asks for changes
-// through `data-host-request`. Everything here is ordinary HTML, styled by
-// site.css, built from the same published history the viewer draws.
+// The live graph's toolbar and inspector, drawn by the page (site canvas plan,
+// 2026-12-12). The viewer draws only the graph (`data-panel="host"`). The
+// toolbar holds every option; the panel lists the nodes and shows the selected
+// one with its relations. Both talk to the viewer through its element: they
+// read `data-selected`, `data-inspected`, `data-layout` and `data-paused`, and
+// ask for changes through `data-host-request`. Everything here is ordinary
+// HTML, styled by site.css, built from the same dataset the viewer draws.
 const text = (occurrence, field) => occurrence?.values?.[field]?.value ?? '';
 const words = (kind) => kind.replace(/_/g, ' ');
 
@@ -15,8 +15,66 @@ function element(tag, attributes = {}, ...children) {
   return node;
 }
 
-export function attachPanel(viewer, datasetText) {
-  const latest = JSON.parse(datasetText).revisions.at(-1);
+const LAYOUTS = [
+  ['phyllotaxis.default', 'Spiral'],
+  ['grid.default', 'Grid'],
+  ['kanban.community', 'Columns by cluster'],
+  ['free', 'Pulled by links'],
+];
+
+// One frame: the toolbar over the graph, the panel beside it.
+export function graphFrame(viewer, datasetText, {areas = false, labels = true, ...options} = {}) {
+  viewer.setAttribute('data-panel', 'host');
+  viewer.setAttribute('data-labels', labels ? 'rest' : 'hover');
+  viewer.setAttribute('data-territory', areas ? 'on' : 'off');
+  return element('div', {class: 'graph-frame'},
+    attachTools(viewer), viewer, attachPanel(viewer, datasetText, options));
+}
+
+function attachTools(viewer) {
+  const request = value => viewer.setAttribute('data-host-request', value);
+  const button = (label, act, attributes = {}) => {
+    const node = element('button', {type: 'button', ...attributes}, label);
+    node.addEventListener('click', () => act(node));
+    return node;
+  };
+  const toggle = (label, attribute, on, off) => button(label, node => {
+    const pressed = node.getAttribute('aria-pressed') !== 'true';
+    node.setAttribute('aria-pressed', pressed);
+    viewer.setAttribute(attribute, pressed ? on : off);
+  }, {'aria-pressed': viewer.getAttribute(attribute) === on});
+
+  const layout = element('select', {}, ...LAYOUTS.map(([value, label]) => element('option', {value}, label)));
+  layout.addEventListener('change', () => request(`layout ${layout.value}`));
+  const motion = button('Pause', () => request(viewer.dataset.paused === 'true' ? 'play' : 'pause'));
+  const follow = () => {
+    if (viewer.dataset.layout) layout.value = viewer.dataset.layout;
+    // Only this layout keeps moving; the others arrive and hold still.
+    motion.hidden = viewer.dataset.layout !== 'free';
+    motion.textContent = viewer.dataset.paused === 'true' ? 'Resume' : 'Pause';
+  };
+  new MutationObserver(follow).observe(viewer, {attributes: true, attributeFilter: ['data-layout', 'data-paused']});
+  follow();
+  return element('div', {class: 'graph-tools', role: 'group', 'aria-label': 'Graph options'},
+    element('label', {}, 'Layout ', layout),
+    toggle('Labels', 'data-labels', 'rest', 'hover'),
+    toggle('Color areas', 'data-territory', 'on', 'off'),
+    motion,
+    element('span', {class: 'graph-tools-zoom'},
+      button('−', () => request('zoom-out'), {'aria-label': 'Zoom out'}),
+      button('+', () => request('zoom-in'), {'aria-label': 'Zoom in'}),
+      button('Fit', () => request('fit'))));
+}
+
+export function attachPanel(viewer, datasetText, {
+  noun = 'projects',
+  links: linkFields = [['Project page', 'project_url'], ['Source', 'github_url']],
+  headings: [outgoing, incoming] = ['Uses', 'Used by'],
+  classes = {},
+} = {}) {
+  const data = JSON.parse(datasetText);
+  const last = data.revisions?.at(-1);
+  const latest = last?.dataset ? last : data;
   const occurrences = latest.dataset.occurrences;
   const relations = latest.relationships ?? [];
   const byId = new Map(occurrences.map(item => [item.occurrence_id, item]));
@@ -24,7 +82,7 @@ export function attachPanel(viewer, datasetText) {
   const linkCount = id => relations.filter(r => r.from_occurrence === id || r.to_occurrence === id).length;
   const request = value => viewer.setAttribute('data-host-request', value);
 
-  const panel = element('aside', {class: 'graph-panel', 'aria-label': 'Project details'});
+  const panel = element('aside', {class: 'graph-panel', 'aria-label': noun === 'projects' ? 'Project details' : 'Details'});
   let filter = '';
 
   function projectButton(id) {
@@ -35,8 +93,8 @@ export function attachPanel(viewer, datasetText) {
 
   function list() {
     const input = element('input', {
-      type: 'search', class: 'graph-panel-filter', placeholder: 'Filter projects',
-      'aria-label': 'Filter projects', value: filter,
+      type: 'search', class: 'graph-panel-filter', placeholder: `Filter ${noun}`,
+      'aria-label': `Filter ${noun}`, value: filter,
     });
     const rows = element('ul', {class: 'graph-panel-list'});
     const fill = () => {
@@ -53,7 +111,7 @@ export function attachPanel(viewer, datasetText) {
     input.addEventListener('input', () => { filter = input.value; fill(); });
     fill();
     return [
-      element('p', {class: 'graph-panel-eyebrow'}, `${occurrences.length} projects · ${relations.length} links`),
+      element('p', {class: 'graph-panel-eyebrow'}, `${occurrences.length} ${noun} · ${relations.length} links`),
       input, rows,
     ];
   }
@@ -70,7 +128,7 @@ export function attachPanel(viewer, datasetText) {
     const uses = relations.filter(r => r.from_occurrence === id);
     const usedBy = relations.filter(r => r.to_occurrence === id);
     const links = element('p', {class: 'graph-panel-links'});
-    for (const [label, field] of [['Project page', 'project_url'], ['Source', 'github_url']]) {
+    for (const [label, field] of linkFields) {
       const href = text(occurrence, field);
       if (href) links.append(element('a', {href: href.replace(/^https:\/\/merelyllc\.com\//, '/')}, label));
     }
@@ -78,13 +136,13 @@ export function attachPanel(viewer, datasetText) {
     clear.addEventListener('click', () => request('clear'));
     links.append(clear);
     return [
-      element('p', {class: 'graph-panel-eyebrow'}, [text(occurrence, 'class'), text(occurrence, 'status')].filter(Boolean).join(' · ')),
+      element('p', {class: 'graph-panel-eyebrow'}, [classes[text(occurrence, 'class')] ?? text(occurrence, 'class'), text(occurrence, 'status')].filter(Boolean).join(' · ')),
       element('h4', {}, name(id)),
       element('p', {class: 'graph-panel-summary'}, text(occurrence, 'summary')),
       links,
-      element('h5', {}, `Uses · ${uses.length}`),
+      element('h5', {}, `${outgoing} · ${uses.length}`),
       element('ul', {class: 'graph-panel-relations'}, ...relationRows(uses, r => r.to_occurrence)),
-      element('h5', {}, `Used by · ${usedBy.length}`),
+      element('h5', {}, `${incoming} · ${usedBy.length}`),
       element('ul', {class: 'graph-panel-relations'}, ...relationRows(usedBy, r => r.from_occurrence)),
     ];
   }

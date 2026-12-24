@@ -4077,6 +4077,13 @@ tbody tr:last-child td {
 /* The live graph's page-drawn inspector (assets/graph-panel.js). */
 .graph-frame { display: grid; grid-template-columns: minmax(0, 1fr) 320px; border: 1px solid var(--line); background: var(--paper); }
 .graph-frame .site-graphshell-viewer { min-width: 0; }
+.graph-tools { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 0.85rem; color: var(--ink); }
+.graph-tools button, .graph-tools select { min-height: 32px; padding: 4px 10px; font: inherit; color: var(--ink); background: var(--cream); border: 1px solid var(--line); border-radius: 2px; cursor: pointer; }
+.graph-tools [hidden] { display: none; }
+.graph-tools button:hover, .graph-tools select:hover { border-color: var(--oxblood); }
+.graph-tools button[aria-pressed="true"] { color: var(--on-accent); background: var(--oxblood-fill); border-color: var(--oxblood-fill); }
+.graph-tools-zoom { display: inline-flex; gap: 4px; margin-left: auto; }
+@media (pointer: coarse) { .graph-tools button, .graph-tools select { min-height: 44px; } }
 .graph-panel { border-left: 1px solid var(--line); padding: 14px 16px; overflow-y: auto; max-height: min(720px, 85vh); font-size: 0.9rem; color: var(--ink); }
 .graph-panel-eyebrow { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
 .graph-panel h4 { margin: 0 0 6px; font-size: 1.25rem; }

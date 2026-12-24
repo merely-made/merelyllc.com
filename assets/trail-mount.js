@@ -31,15 +31,23 @@ if (root) {
         style.onerror = () => reject(new Error('viewer stylesheet unavailable'));
       });
       document.head.append(style);
-      await Promise.all([styled, import(root.dataset.viewerRuntime)]);
+      const data = fetch(root.dataset.datasetSrc).then((response) => {
+        if (!response.ok) throw new Error(`dataset HTTP ${response.status}`);
+        return response.text();
+      });
+      const [dataset, , , {graphFrame}] = await Promise.all([
+        data, styled, import(root.dataset.viewerRuntime), import(root.dataset.viewerPanel),
+      ]);
       const viewer = document.createElement('graphshell-tree');
       viewer.className = 'site-graphshell-viewer';
       viewer.setAttribute('data-presenter', 'browse');
       viewer.setAttribute('data-caption', 'Browsing trail');
       viewer.setAttribute('data-project-link-field', 'page_url');
-      viewer.setAttribute('data-dataset-src', root.dataset.datasetSrc);
+      viewer.setAttribute('data-dataset', dataset);
       surface.hidden = false;
-      surface.append(viewer);
+      surface.append(graphFrame(viewer, dataset, {
+        noun: 'pages', links: [['Open the page', 'page_url']], headings: ['Led to', 'Reached from'],
+      }));
       open.hidden = true;
       say('');
     } catch (error) {
