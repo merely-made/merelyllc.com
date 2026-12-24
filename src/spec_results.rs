@@ -9,14 +9,16 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
 
+use paredros::results::Results;
 use serde::{Deserialize, Serialize};
 
 use crate::repositories::Authority;
-use crate::specs::{ClaimRecord, Measured, ResultFormat, SpecRegistry, check_measured};
+use crate::specs::{
+    ClaimRecord, Measured, MeasuredFrom, ResultFormat, SpecRegistry, check_measured,
+};
 
 pub const RESULTS_DIR: &str = "content/spec-results";
 pub const SOURCES_FILE: &str = "content/spec-results/sources.json";
-pub const RESULTS_SCHEMA: &str = "merely.spec-results/v1";
 
 /// One file to fetch: `authority spec-sources` prints these as JSON lines.
 #[derive(Clone, Debug, Deserialize, Eq, Ord, PartialEq, PartialOrd, Serialize)]
@@ -42,21 +44,6 @@ pub struct Fetched {
 pub struct SourcesManifest {
     pub fetched_on: String,
     pub source: Vec<Fetched>,
-}
-
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct ResultsFile {
-    schema: String,
-    #[serde(default)]
-    result: Vec<ResultRecord>,
-}
-
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct ResultRecord {
-    spec: String,
-    measured: Measured,
 }
 
 #[derive(Deserialize)]
@@ -197,7 +184,7 @@ pub fn apply(
             &entry.commit[..entry.commit.len().min(10)]
         );
         let measured = match from.format {
-            ResultFormat::SpecResults => read_spec_results(&text, &claim.spec, &stamp),
+            ResultFormat::SpecResults => read_spec_results(&text, &claim.spec, &from, &stamp),
             ResultFormat::Test262Metrics => read_test262(
                 &text,
                 from.key.as_deref(),
@@ -221,22 +208,29 @@ pub fn apply(
     }
 }
 
-fn read_spec_results(text: &str, spec: &str, stamp: &str) -> Result<Measured, String> {
-    let file: ResultsFile =
-        toml::from_str(text).map_err(|error| format!("parse results file: {error}"))?;
-    if file.schema != RESULTS_SCHEMA {
-        return Err(format!(
-            "results file schema must be {RESULTS_SCHEMA}, got {}",
-            file.schema
-        ));
-    }
-    let mut record = file
-        .result
+fn read_spec_results(
+    text: &str,
+    spec: &str,
+    from: &MeasuredFrom,
+    stamp: &str,
+) -> Result<Measured, String> {
+    let row = |file: &Results| {
+        let row = file.row(spec, from.engine.as_deref(), from.graphics.as_deref())?;
+        Ok(row.measured.clone())
+    };
+    let mut measured = Results::read(text)
+        .and_then(|file| row(&file))
+        .map_err(|error| format!("results file: {error}"))?;
+    let suite = measured.suite.as_deref().zip(measured.commit.as_deref());
+    let suite =
+        suite.map(|(suite, commit)| format!("{suite} at {}", &commit[..commit.len().min(10)]));
+    let facts: Vec<_> = [suite, measured.system.clone(), measured.graphics.clone()]
         .into_iter()
-        .find(|record| record.spec == spec)
-        .ok_or_else(|| format!("results file has no entry for {spec}"))?;
-    record.measured.scope = format!("{} ({stamp})", record.measured.scope);
-    Ok(record.measured)
+        .flatten()
+        .chain([stamp.to_owned()])
+        .collect();
+    measured.scope = format!("{} ({})", measured.scope, facts.join("; "));
+    Ok(measured)
 }
 
 fn read_test262(
@@ -266,14 +260,6 @@ fn read_test262(
         engine: Some(repo.to_owned()),
         wpt_pass: Some(metrics.results.pass),
         wpt_total: Some(metrics.total),
-        files_all_pass: None,
-        files: None,
-        reftests_pass: None,
-        reftests_run: None,
-        reftests_skipped: None,
-        idl_named: None,
-        idl_total: None,
-        css_props_named: None,
-        css_props_total: None,
+        ..Measured::default()
     })
 }

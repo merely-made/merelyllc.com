@@ -6,6 +6,7 @@ use std::collections::BTreeSet;
 use std::fs;
 use std::path::Path;
 
+pub use paredros::results::Measured;
 use serde::{Deserialize, Serialize};
 
 use crate::repositories::{Authority, AuthorityError};
@@ -98,6 +99,12 @@ pub struct MeasuredFrom {
     /// Section of the file, for formats that hold several suites.
     #[serde(default)]
     pub key: Option<String>,
+    /// Which row of the standard, when the file has one for each engine or
+    /// graphics driver.
+    #[serde(default)]
+    pub engine: Option<String>,
+    #[serde(default)]
+    pub graphics: Option<String>,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -117,41 +124,6 @@ pub enum ResultFormat {
 pub struct Unlock {
     pub feature: String,
     pub consumer: String,
-}
-
-/// Counts copied from a measurement, never estimated; each block carries its date
-/// and scope, and its engine where one ran.
-#[derive(Clone, Debug, Deserialize, Serialize)]
-#[serde(deny_unknown_fields)]
-pub struct Measured {
-    pub on: String,
-    pub scope: String,
-    #[serde(default)]
-    pub engine: Option<String>,
-    #[serde(default)]
-    pub wpt_pass: Option<u64>,
-    #[serde(default)]
-    pub wpt_total: Option<u64>,
-    #[serde(default)]
-    pub files_all_pass: Option<u64>,
-    #[serde(default)]
-    pub files: Option<u64>,
-    /// Screenshot tests that matched a verified reference, of those that ran.
-    #[serde(default)]
-    pub reftests_pass: Option<u64>,
-    #[serde(default)]
-    pub reftests_run: Option<u64>,
-    /// Screenshot tests the runner could not attempt, outside `reftests_run`.
-    #[serde(default)]
-    pub reftests_skipped: Option<u64>,
-    #[serde(default)]
-    pub idl_named: Option<u64>,
-    #[serde(default)]
-    pub idl_total: Option<u64>,
-    #[serde(default)]
-    pub css_props_named: Option<u64>,
-    #[serde(default)]
-    pub css_props_total: Option<u64>,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, Eq, Ord, PartialEq, PartialOrd, Serialize)]
@@ -430,44 +402,8 @@ impl SpecRegistry {
 }
 
 pub(crate) fn check_measured(label: &str, measured: &Measured, errors: &mut Vec<String>) {
-    check_date(&format!("{label} measured.on"), &measured.on, errors);
-    if measured.scope.trim().is_empty() {
-        errors.push(format!("{label} measured block has no scope"));
-    }
-    let pairs = [
-        ("wpt_pass", measured.wpt_pass, measured.wpt_total),
-        ("files_all_pass", measured.files_all_pass, measured.files),
-        (
-            "reftests_pass",
-            measured.reftests_pass,
-            measured.reftests_run,
-        ),
-        ("idl_named", measured.idl_named, measured.idl_total),
-        (
-            "css_props_named",
-            measured.css_props_named,
-            measured.css_props_total,
-        ),
-    ];
-    let mut any = false;
-    for (name, part, total) in pairs {
-        match (part, total) {
-            (Some(part), Some(total)) => {
-                any = true;
-                if part > total {
-                    errors.push(format!("{label} {name} {part} exceeds its total {total}"));
-                }
-            }
-            (None, None) => {}
-            _ => errors.push(format!("{label} {name} needs both its count and its total")),
-        }
-    }
-    if measured.reftests_skipped.is_some() && measured.reftests_run.is_none() {
-        errors.push(format!("{label} reftests_skipped needs reftests_run"));
-    }
-    if !any {
-        errors.push(format!("{label} measured block has no counts"));
-    }
+    let found = measured.check().into_iter();
+    errors.extend(found.map(|why| format!("{label} measured: {why}")));
 }
 
 fn is_rfc_id(id: &str) -> bool {

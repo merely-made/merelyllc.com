@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Join a genet WPT census to the spec registry's `measured` counts.
+"""Join a genet WPT census to the standards, in genet's results file.
 
-    python3 scripts/wpt-spec-counts.py CENSUS...                  compare with the registry
+    python3 scripts/wpt-spec-counts.py CENSUS...                  compare with the file
     python3 scripts/wpt-spec-counts.py CENSUS... --write \\
         --on 2026-12-01 --scope "2026-12-01 disk-mode census"     replace the counts
 
+The file is spec-results.toml in genet, cloned beside this repository, or the one
+that --results names. The registry reads it through each claim's `measured_from`.
+
 Each CENSUS is a folder of genet-wpt expectation maps (*.json or *.json.gz), or a
 compact `genet-wpt-compact-outcomes-v1` file. Scripted maps must share one engine,
-and all maps one runner and manifest.
+and all maps one runner, manifest, copy of the tests and system. Screenshot maps
+must share their graphics, which the rows with screenshot tests name.
 
 A test file counts for every spec whose browser-specs `test_paths` contain it and
 whose `exclude_paths` do not. FOLDERS adds folders browser-specs lists for no spec.
@@ -15,8 +19,9 @@ Specs that share a folder share its counts, and the row's scope says so.
 
 Each file is counted once. Screenshot tests go to `reftests_run` (passed or failed)
 or `reftests_skipped`; only a match against a verified reference is a pass. Every
-other record goes to `files`, skips included. A row is written when it already has
-WPT counts or the census passes something for it. Rows the census does not reach
+other record goes to `files`, skips included. A test that varies between runs is in
+its total and in the `_vary` count, and is no pass. A row is written when it already
+has WPT counts or the census passes something for it. Rows the census does not reach
 are left alone. Compare mode exits 1 when any count differs.
 """
 
@@ -24,17 +29,23 @@ import argparse
 import gzip
 import json
 import pathlib
-import re
 import sys
 import tomllib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REGISTRY = ROOT / "content" / "specs.toml"
+RESULTS = ROOT.parent / "genet" / "spec-results.toml"
 CATALOG = ROOT / "content" / "spec-catalogs" / "browser-specs.json"
 ENGINES = {"nova": "vano", "boa": "bole"}
-WPT = ("wpt_pass", "wpt_total", "files_all_pass", "files")
-REFTESTS = ("reftests_pass", "reftests_run", "reftests_skipped")
+WPT = ("wpt_pass", "wpt_vary", "wpt_total", "files_all_pass", "files_vary", "files")
+REFTESTS = ("reftests_pass", "reftests_vary", "reftests_run", "reftests_skipped")
 COUNTS = WPT + REFTESTS
+FACTS = ("on", "scope", "engine", "suite", "commit", "tree", "system", "graphics")
+HEAD = """# How many web platform tests Genet passes for each standard, for the public list of
+# standards (merelyllc.com content/specs.toml, measured_from).
+# merelyllc.com's scripts/wpt-spec-counts.py writes this file from a census.
+schema = "merely.spec-results/v1"
+"""
 # Each folder's tests name these specs in their rel=help links (checked 2026-12-21).
 FOLDERS = {
     "css/compositing": ["compositing-1", "compositing-2"],
@@ -63,9 +74,17 @@ def load_census(paths):
     scripted = [m for m in maps if m["command"] == "testharness"]
     if not scripted:
         sys.exit("no scripted result maps")
-    for key, group in (("engine", scripted), ("manifest_sha256", maps), ("runner_sha256", maps)):
-        if len({m[key] for m in group}) != 1:
+    screenshots = [m for m in maps if m["command"] == "reftest"]
+    shared = {}
+    for key, group in (("engine", scripted), ("manifest_sha256", maps), ("runner_sha256", maps),
+                       ("suite", maps), ("system", maps), ("graphics", screenshots)):
+        values = {json.dumps(m.get(key), sort_keys=True) for m in group}
+        if len(values) > 1:
             sys.exit(f"the census mixes results with different {key}")
+        shared[key] = json.loads(values.pop()) if values else None
+    suite = shared["suite"] or {}
+    facts = {"engine": ENGINES[shared["engine"]], "suite": suite.get("path"), "commit": suite.get("commit"),
+             "tree": suite.get("tree"), "system": shared["system"], "graphics": shared["graphics"]}
     tests, shots = {}, {}
     for m in maps:
         target = tests if m["command"] == "testharness" else shots
@@ -78,7 +97,29 @@ def load_census(paths):
     for name in shots.keys() & tests.keys():
         if tests.pop(name).get("reason") != "non-testharness":
             sys.exit(f"{name} ran as both a scripted and a screenshot test")
-    return ENGINES[scripted[0]["engine"]], len(maps), tests, shots
+    return facts, len(maps), tests, shots
+
+
+def subtests(record):
+    """Passed in every run, varying, and all."""
+    if "varies" not in record:
+        return record.get("subtests_passed", 0), 0, record.get("subtests_total", 0)
+    runs = []
+    for outcome in record["varies"]:
+        named = {}
+        for row in outcome.get("subtests", []) if isinstance(outcome, dict) else []:
+            named.setdefault(row["name"], []).append(row["status"])
+        runs.append({name: sorted(statuses) for name, statuses in named.items()})
+    passed = varying = total = 0
+    for name in set().union(*runs):
+        each = [run.get(name, []) for run in runs]
+        most = max(map(len, each))
+        total += most
+        if all(statuses == each[0] for statuses in each):
+            passed += each[0].count("pass")
+        else:
+            varying += most
+    return passed, varying, total
 
 
 def join(tests, shots):
@@ -102,17 +143,20 @@ def join(tests, shots):
 
     for name, record in tests.items():
         for row in rows(name):
-            row["wpt_pass"] += record.get("subtests_passed", 0)
-            row["wpt_total"] += record.get("subtests_total", 0)
-            row["files_all_pass"] += record["status"] == "pass"
+            for key, count in zip(("wpt_pass", "wpt_vary", "wpt_total"), subtests(record)):
+                row[key] += count
+            row["files_all_pass"] += record.get("status") == "pass"
+            row["files_vary"] += "varies" in record
             row["files"] += 1
     for name, record in shots.items():
         for row in rows(name):
-            row["reftests_skipped"] += record["status"] == "skip"
-            row["reftests_run"] += record["status"] != "skip"
-            row["reftests_pass"] += record["status"] == "pass" and "reason" not in record
+            status = record.get("status")
+            row["reftests_skipped"] += status == "skip"
+            row["reftests_run"] += status != "skip"
+            row["reftests_vary"] += "varies" in record
+            row["reftests_pass"] += status == "pass" and "reason" not in record
     for spec, row in counts.items():
-        unused = set()
+        unused = {key for key in COUNTS if key.endswith("_vary") and not row[key]}
         if not row["wpt_total"]:
             unused |= {"wpt_pass", "wpt_total"}
         if not row["files"]:
@@ -124,14 +168,22 @@ def join(tests, shots):
 
 
 def inline(measured):
-    body = ", ".join(f"{k} = {json.dumps(v, ensure_ascii=False)}" for k, v in measured.items())
+    order = FACTS + COUNTS
+    keys = [k for k in order if measured.get(k) is not None] + [k for k in measured if k not in order]
+    body = ", ".join(f"{k} = {json.dumps(measured[k], ensure_ascii=False)}" for k in keys)
     return f"measured = {{ {body} }}"
+
+
+def write(path, rows):
+    blocks = [f'[[result]]\nspec = "{spec}"\n{inline(rows[spec])}\n' for spec in sorted(rows)]
+    path.write_text("\n".join([HEAD, *blocks]), encoding="utf-8", newline="\n")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("census", type=pathlib.Path, nargs="+")
     parser.add_argument("--repo", default="genet")
+    parser.add_argument("--results", type=pathlib.Path, default=RESULTS)
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--on")
     parser.add_argument("--scope")
@@ -139,54 +191,43 @@ def main():
     if args.write and not (args.on and args.scope):
         parser.error("--write needs --on and --scope")
 
-    engine, maps, tests, shots = load_census(args.census)
+    facts, maps, tests, shots = load_census(args.census)
     counts, reached = join(tests, shots)
-    raw = REGISTRY.read_bytes().decode("utf-8")
-    newline = "\r\n" if "\r\n" in raw else "\n"
-    blocks = re.split(r"(?m)^(?=\[\[)", raw.replace("\r\n", "\n"))
+    rows = {r["spec"]: r["measured"] for r in tomllib.loads(args.results.read_text(encoding="utf-8"))["result"]}
+    claims = {c["spec"]: c for c in tomllib.loads(REGISTRY.read_text(encoding="utf-8"))["claim"]
+              if c["repo"] == args.repo}
     same, changed, unreached = 0, [], []
-    claimed = {c["spec"] for c in tomllib.loads(raw)["claim"] if c["repo"] == args.repo}
-    for index, block in enumerate(blocks):
-        if not block.startswith("[[claim]]"):
-            continue
-        claim = tomllib.loads(block)["claim"][0]
-        old = claim.get("measured", {})
-        new = counts.get(claim["spec"])
+    for spec in claims:
+        old, new = rows.get(spec, {}), counts.get(spec)
         had = {k: v for k, v in old.items() if k in COUNTS}
-        if claim["repo"] != args.repo or not (new or had):
-            continue
         if not new:
-            unreached.append(claim["spec"])
+            unreached += [spec] if had else []
             continue
         if not had and not (new.get("wpt_pass") or new.get("reftests_pass")):
             continue
         if had == new and not args.write:
             same += 1
             continue
-        changed.append((claim["spec"], had, new))
-        rest = {k: v for k, v in old.items() if k not in COUNTS + ("on", "engine", "scope")}
+        changed.append((spec, had, new))
+        rest = {k: v for k, v in old.items() if k not in COUNTS + FACTS}
         scope = args.scope or ""
-        twins = sorted(s for s in claimed - {claim["spec"]} if reached.get(s) == reached[claim["spec"]])
+        twins = sorted(s for s in claims.keys() - {spec} if reached.get(s) == reached[spec])
         if twins:
             scope += SHARED + ", ".join(twins)
         if rest:
             scope += NAMES + old["scope"].split(NAMES)[-1].removeprefix("names in ")
-        measured = {"on": args.on, "engine": engine, "scope": scope, **new, **rest}
-        line = inline(measured)
-        if old:
-            block, n = re.subn(r"(?m)^measured = .*$", lambda _: line, block)
-        else:
-            block, n = re.subn(r"(?m)^(?=source = )", lambda _: line + "\n", block)
-        assert n == 1, claim["spec"]
-        blocks[index] = block
+        drawn = facts["graphics"] if "reftests_run" in new else None
+        rows[spec] = {**facts, "graphics": drawn, "on": args.on, "scope": scope, **new, **rest}
     print(
-        f"{engine}: {len(tests)} files and {len(shots)} screenshot tests in {maps} maps; "
+        f"{facts['engine']}: {len(tests)} files and {len(shots)} screenshot tests in {maps} maps; "
         f"{same} rows match, {len(changed)} differ, {len(unreached)} not reached"
     )
     for spec, old, new in changed:
         print(f"  {spec}: {list(old.values())} -> {new}")
+    for spec in sorted(s for s in rows if "measured_from" not in claims.get(s, {})):
+        print(f"  {spec}: no claim of {args.repo} reads this row through measured_from")
     if args.write:
-        REGISTRY.write_bytes("".join(blocks).replace("\n", newline).encode("utf-8"))
+        write(args.results, rows)
     elif changed:
         sys.exit(1)
 

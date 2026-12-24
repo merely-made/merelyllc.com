@@ -122,21 +122,24 @@ fn enum_outside_the_grammar_is_rejected() {
 #[test]
 fn measured_block_needs_a_date() {
     let text = VALID.replace(r#"on = "2026-09-29", "#, "");
-    assert_rejected(&text, "missing field `on`");
+    assert_rejected(
+        &text,
+        "claim fetch / genet / netfetcher measured: `on` must be a date",
+    );
     assert_rejected(
         &VALID.replace("wpt_pass = 2016", "wpt_pass = 9999"),
-        "claim fetch / genet / netfetcher wpt_pass 9999 exceeds its total 5901",
+        "claim fetch / genet / netfetcher measured: wpt_pass and what varies are 9999 of 5901",
     );
     assert_rejected(
         &VALID.replace("wpt_pass = 2016", "reftests_skipped = 3, wpt_pass = 2016"),
-        "claim fetch / genet / netfetcher reftests_skipped needs reftests_run",
+        "claim fetch / genet / netfetcher measured: reftests_skipped needs reftests_run",
     );
     assert_rejected(
         &VALID.replace(
             "wpt_pass = 2016",
             "reftests_pass = 5, reftests_run = 4, wpt_pass = 2016",
         ),
-        "claim fetch / genet / netfetcher reftests_pass 5 exceeds its total 4",
+        "claim fetch / genet / netfetcher measured: reftests_pass and what varies are 5 of 4",
     );
 }
 

@@ -34,6 +34,7 @@ graphshell-client = { git = "https://github.com/merely-made/graphshell.git", bra
 layout-dom-api = ">=0.1.1"
 mer3ly-radio-mirror = { path = "crates/radio-mirror" }
 mer3ly-repo-graph = { path = "crates/repo-graph" }
+paredros = ">=0.1.0"
 regex = "1"
 sceno = { git = "https://github.com/merely-made/scenograph.git", branch = "main" }
 scenograph = { git = "https://github.com/merely-made/scenograph.git", branch = "main" }

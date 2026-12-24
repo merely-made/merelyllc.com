@@ -141,6 +141,35 @@ fn fetched_files_fill_the_claims_with_their_source_commit() {
 }
 
 #[test]
+fn a_claim_picks_the_row_of_its_graphics() {
+    let root = scratch("rows", &BOTH);
+    let row = |graphics: &str, pass: u64| {
+        format!(
+            "[[result]]\nspec = \"lua-5.4\"\nmeasured = {{ on = \"2026-12-24\", scope = \"suite\", suite = \"lua\", commit = \"fedcba9876543210\", system = \"Linux\", graphics = \"{graphics}\", wpt_pass = {pass}, wpt_vary = 2, wpt_total = 32 }}\n"
+        )
+    };
+    let file = root
+        .join(spec_results::RESULTS_DIR)
+        .join("piccolo-fork/spec-results.toml");
+    let rows = [row("Vulkan", 20), row("DX12", 21)].concat();
+    fs::write(file, format!("schema = \"merely.spec-results/v1\"\n{rows}")).unwrap();
+
+    let mut registry = SpecRegistry::parse(REGISTRY).unwrap();
+    let errors = spec_results::apply(&mut registry, &authority(), &root).unwrap_err();
+    assert!(errors[0].contains("lua-5.4 has several rows"), "{errors:?}");
+
+    let chosen = "format = \"spec-results\", graphics = \"DX12\"";
+    let text = REGISTRY.replacen("format = \"spec-results\"", chosen, 1);
+    let mut registry = SpecRegistry::parse(&text).unwrap();
+    spec_results::apply(&mut registry, &authority(), &root).expect("applies");
+    let lua = registry.claim[1].measured.as_ref().unwrap();
+    assert_eq!((lua.wpt_pass, lua.wpt_vary), (Some(21), Some(2)));
+    let facts = "suite (lua at fedcba9876; Linux; DX12; merely-made/didgeridoo spec-results.toml";
+    assert!(lua.scope.starts_with(facts), "{}", lua.scope);
+    let _ = fs::remove_dir_all(root);
+}
+
+#[test]
 fn a_source_missing_from_the_fetch_is_an_error() {
     let root = scratch("missing", &BOTH[..1]);
     let mut registry = SpecRegistry::parse(REGISTRY).unwrap();
