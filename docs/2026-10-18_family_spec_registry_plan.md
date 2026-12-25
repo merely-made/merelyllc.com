@@ -265,7 +265,7 @@ assigning lanes or an order:
 - the WebGL CTS for netrender's WebGL2 route;
 - Djot reference tests for knot and nematic;
 - the Web Annotation tests for fleece;
-- the W3C RDF test suites for mere-linked-data;
+- the W3C RDF test suites for mere-linked-data (done 2026-12-24, see "Counts that arrive by themselves");
 - a fresh CSS reftest census for genet.
 
 A suite wired into its owning repo's test gate, with a copied count in the
@@ -472,15 +472,29 @@ would improve, and `requires` connects gaps to the features they hold back.
   prerequisites of its features, which would otherwise put CSP and Mixed
   Content behind HTML workers. Hand-written `requires` always count.
 
+## The linked-data rows (2026-12-25)
+
+Mere's [standards stance](https://github.com/merely-made/mere/blob/main/design_docs/mere_docs/technical_architecture/2026-11-12_standards_stance.md)
+rules on each linked-data standard: the engine has it, a pack or a host does, or it is out. The registry now has
+a row for every one of them (R1 of Mere's standards and scale plan).
+
+- 31 new specs, 42 new claims, and six claims corrected against Mere's conformance ledger and its code, after the
+  19 that came with Mere's counts. `n-quads` and `trig` are gone, since `rdf12-n-quads` and `rdf12-trig`, the names
+  that W3C uses, are the same two standards.
+- A standard that was ruled out has a claim with depth `none` and verdict `SKIP` that gives the reason, as
+  `cbor-ld` had. The work of a host and a pack that waits for a consumer are `WATCH`.
+
 ## Counts that arrive by themselves (2026-10-22)
 
 Mark asked for a roadmap that "automatically and predictably updates and
 shows the progress as we make commits", and chose to begin with the counts.
 
 - A claim's `measured_from` names a results file in the repository that runs
-  the suite: `{ path, format, ref?, key?, repo? }`. Two formats are read.
-  `spec-results` (`merely.spec-results/v1`) is one `[[result]]` per spec, with
-  a `measured` block in the registry's shape. `test262-metrics` is the test262
+  the suite: `{ path, format, ref?, key?, repo?, engine?, graphics? }`. Two formats
+  are read. `spec-results` (`merely.spec-results/v1`) is one `[[result]]` per spec,
+  with a `measured` block in the registry's shape. A spec may have several rows that
+  differ in engine or graphics, and `engine` and `graphics` say which one to read.
+  The crate `paredros` (Eidetic) defines the format. `test262-metrics` is the test262
   runner's `{ results: { pass }, total }`. A claim with `measured_from` may not
   also carry `measured`.
 - `authority spec-sources` lists the files, resolving slug and branch through
@@ -501,9 +515,12 @@ shows the progress as we make commits", and chose to begin with the counts.
 - didgeridoo's suite test fails when its file disagrees with a run, and
   `LUA_SUITE_RECORD=1` rewrites it. So its published count follows every tested
   commit, not someone's memory to copy it.
-- Still by hand: genet's WPT counts, joined from a census by
-  `scripts/wpt-spec-counts.py` since 2026-12-21, and its name counts. They have
-  no small results file yet.
+- 2026-12-24: mere's 26 standards read this way from its `spec-results.toml`. 19 of
+  them were new to the registry. A row may also name its suite, the suite's upstream
+  commit, the operating system and the graphics, and may count tests whose result
+  varies between runs, which are neither passes nor failures.
+- Genet's counts are in a results file too, which `scripts/wpt-spec-counts.py` writes
+  from a census. Its rows name the tests and the system.
 - `tests/m14_spec_results.rs` has five tests: the committed cache applies, a
   fixture overlay carries its source commit, a missing source fails, sources
   resolve through the ledger, and `measured` with `measured_from` is rejected.

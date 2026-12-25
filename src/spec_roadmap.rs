@@ -129,9 +129,18 @@ fn count_text(claim: &ClaimRecord) -> Option<String> {
             .filter(|(_, b)| *b > 0)
             .map(|(a, b)| format!("{a} / {b} {unit}"))
     };
-    let scripted = pair(m.wpt_pass, m.wpt_total, "passing")
-        .or_else(|| pair(m.files_all_pass, m.files, "files passing"));
+    let vary = |counted: Option<String>, vary: Option<u64>| match vary {
+        Some(n) if n > 0 => counted.map(|text| format!("{text}, {n} varying between runs")),
+        _ => counted,
+    };
+    let scripted = vary(pair(m.wpt_pass, m.wpt_total, "passing"), m.wpt_vary).or_else(|| {
+        vary(
+            pair(m.files_all_pass, m.files, "files passing"),
+            m.files_vary,
+        )
+    });
     let screenshots = pair(m.reftests_pass, m.reftests_run, "screenshot tests passing");
+    let screenshots = vary(screenshots, m.reftests_vary);
     let tests: Vec<String> = scripted.into_iter().chain(screenshots).collect();
     (!tests.is_empty())
         .then(|| tests.join("; "))

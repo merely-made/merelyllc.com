@@ -1,5 +1,5 @@
 {
- "fetched_on": "2026-11-19",
+ "fetched_on": "2026-12-24",
  "source": [
   {
    "repo": "boa-fork",
@@ -8,6 +8,14 @@
    "path": "spec-results.toml",
    "commit": "ab4c8634cdf663a78a05adad2ed9ca54f20884c2",
    "committed_on": "2026-10-22"
+  },
+  {
+   "repo": "mere",
+   "slug": "merely-made/mere",
+   "ref": "main",
+   "path": "spec-results.toml",
+   "commit": "30f75a3c0d5dc351e2be85034866efec575a40e8",
+   "committed_on": "2026-12-24"
   },
   {
    "repo": "piccolo-fork",
@@ -22,16 +30,16 @@
    "slug": "merely-made/vano",
    "ref": "main",
    "path": "tests/metrics-skipped.json",
-   "commit": "94d0ae81e820fcdbd0ae9083983252c779f3128a",
-   "committed_on": "2026-10-18"
+   "commit": "53e0036b0cd7a319db23fdbfa4a58a67c3d6746e",
+   "committed_on": "2026-12-24"
   },
   {
    "repo": "vano",
    "slug": "merely-made/vano",
    "ref": "main",
    "path": "tests/metrics.json",
-   "commit": "8c107e3bdb74f7cbd30e1ecb85ba9834ad562627",
-   "committed_on": "2026-10-17"
+   "commit": "53e0036b0cd7a319db23fdbfa4a58a67c3d6746e",
+   "committed_on": "2026-12-24"
   }
  ]
 }

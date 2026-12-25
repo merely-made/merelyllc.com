@@ -1,0 +1,108 @@
+# How many of W3C's tests Mere passes, for the public list of standards
+# (merelyllc.com content/specs.toml, measured_from).
+# scripts/spec_results.py runs the suites and writes this file.
+schema = "merely.spec-results/v1"
+
+[[result]]
+spec = "rdf12-n-triples"
+measured = { on = "2026-12-24", scope = "rdf-tests 3cbb83bd6d32: RDF 1.1 and 1.2, syntax and canonical form", engine = "mere", wpt_pass = 145, wpt_total = 145 }
+
+[[result]]
+spec = "rdf12-n-quads"
+measured = { on = "2026-12-24", scope = "rdf-tests 3cbb83bd6d32: RDF 1.1 and 1.2, syntax and canonical form", engine = "mere", wpt_pass = 159, wpt_total = 159 }
+
+[[result]]
+spec = "rdf12-turtle"
+measured = { on = "2026-12-24", scope = "rdf-tests 3cbb83bd6d32: RDF 1.1 and 1.2, syntax and evaluation", engine = "mere", wpt_pass = 422, wpt_total = 422 }
+
+[[result]]
+spec = "rdf12-trig"
+measured = { on = "2026-12-24", scope = "rdf-tests 3cbb83bd6d32: RDF 1.1 and 1.2, syntax and evaluation", engine = "mere", wpt_pass = 421, wpt_total = 421 }
+
+[[result]]
+spec = "rdf12-xml"
+measured = { on = "2026-12-24", scope = "rdf-tests 3cbb83bd6d32: RDF 1.1 and 1.2, syntax and evaluation", engine = "mere", wpt_pass = 197, wpt_total = 197 }
+
+[[result]]
+spec = "rdf12-semantics"
+measured = { on = "2026-12-24", scope = "rdf-tests 3cbb83bd6d32: RDF 1.1 and 1.2, entailment and consistency", engine = "mere", wpt_pass = 77, wpt_total = 77 }
+
+[[result]]
+spec = "sparql12-query"
+measured = { on = "2026-12-24", scope = "rdf-tests 3cbb83bd6d32: SPARQL 1.1 and 1.2, syntax and query evaluation", engine = "mere", wpt_pass = 621, wpt_total = 621 }
+
+[[result]]
+spec = "sparql12-update"
+measured = { on = "2026-12-24", scope = "rdf-tests 3cbb83bd6d32: SPARQL 1.1 and 1.2, syntax and update evaluation", engine = "mere", wpt_pass = 160, wpt_total = 160 }
+
+[[result]]
+spec = "sparql12-federated-query"
+measured = { on = "2026-12-24", scope = "rdf-tests 3cbb83bd6d32: SPARQL 1.1", engine = "mere", wpt_pass = 7, wpt_total = 7 }
+
+[[result]]
+spec = "sparql12-results-json"
+measured = { on = "2026-12-24", scope = "rdf-tests 3cbb83bd6d32: SPARQL 1.1", engine = "mere", wpt_pass = 4, wpt_total = 4 }
+
+[[result]]
+spec = "sparql12-results-csv-tsv"
+measured = { on = "2026-12-24", scope = "rdf-tests 3cbb83bd6d32: SPARQL 1.1", engine = "mere", wpt_pass = 7, wpt_total = 7 }
+
+[[result]]
+spec = "json-ld11"
+measured = { on = "2026-12-24", scope = "json-ld-api fd4f7eb41f67: toRdf", engine = "mere", wpt_pass = 455, wpt_total = 457 }
+
+[[result]]
+spec = "json-ld11-api"
+measured = { on = "2026-12-24", scope = "json-ld-api fd4f7eb41f67: expand, compact, flatten, toRdf, fromRdf, HTML, and the remote documents that a host fetches", engine = "mere", wpt_pass = 1238, wpt_total = 1258 }
+
+[[result]]
+spec = "json-ld11-framing"
+measured = { on = "2026-12-24", scope = "json-ld-framing 3bf782ba9a40: the tests for JSON-LD 1.1", engine = "mere", wpt_pass = 90, wpt_total = 90 }
+
+[[result]]
+spec = "rdf-canon"
+measured = { on = "2026-12-24", scope = "rdf-canon 5ffaaa13c0e1: evaluation, issued identifiers and refusal", engine = "mere", wpt_pass = 86, wpt_total = 86 }
+
+[[result]]
+spec = "rdfa-core"
+measured = { on = "2026-12-24", scope = "rdfa.github.io b388107da890: RDFa 1.1 in HTML, XHTML, SVG and XML", engine = "mere", wpt_pass = 1222, wpt_total = 1222 }
+
+[[result]]
+spec = "rdfa-lite"
+measured = { on = "2026-12-24", scope = "rdfa.github.io b388107da890: RDFa 1.1 Lite", engine = "mere", wpt_pass = 225, wpt_total = 225 }
+
+[[result]]
+spec = "html-rdfa"
+measured = { on = "2026-12-24", scope = "rdfa.github.io b388107da890: RDFa 1.1 in HTML 4 and 5", engine = "mere", wpt_pass = 485, wpt_total = 485 }
+
+[[result]]
+spec = "xhtml-rdfa"
+measured = { on = "2026-12-24", scope = "rdfa.github.io b388107da890: RDFa 1.1 in XHTML 1 and 5", engine = "mere", wpt_pass = 510, wpt_total = 510 }
+
+[[result]]
+spec = "microdata-rdf"
+measured = { on = "2026-12-24", scope = "microdata-rdf f4162846153d: evaluation and negative syntax", engine = "mere", wpt_pass = 84, wpt_total = 84 }
+
+[[result]]
+spec = "shacl"
+measured = { on = "2026-12-24", scope = "data-shapes e79670afeeff: SHACL 1.0 Core and SPARQL, verdicts and reports", engine = "mere", wpt_pass = 120, wpt_total = 120 }
+
+[[result]]
+spec = "shacl12-core"
+measured = { on = "2026-12-24", scope = "data-shapes e79670afeeff: the approved tests, verdicts and reports", engine = "mere", wpt_pass = 162, wpt_total = 162 }
+
+[[result]]
+spec = "shacl12-sparql"
+measured = { on = "2026-12-24", scope = "data-shapes e79670afeeff: the approved tests, verdicts and reports", engine = "mere", wpt_pass = 98, wpt_total = 98 }
+
+[[result]]
+spec = "shacl12-inference-rules"
+measured = { on = "2026-12-24", scope = "data-shapes e79670afeeff: the rest is refused with a reason", engine = "mere", wpt_pass = 41, wpt_total = 48 }
+
+[[result]]
+spec = "sparql12-rl"
+measured = { on = "2026-12-24", scope = "data-shapes e79670afeeff: syntax, well-formedness, stratification and evaluation", engine = "mere", wpt_pass = 367, wpt_total = 367 }
+
+[[result]]
+spec = "owl2-profiles"
+measured = { on = "2026-12-24", scope = "owl-test: OWL 2 RL, entailment and consistency cases of profile-RL.rdf", engine = "mere", wpt_pass = 101, wpt_total = 126 }
