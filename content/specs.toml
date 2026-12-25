@@ -194,26 +194,6 @@ url = "https://developer.apple.com/documentation/iosurface"
 suite = "none"
 
 [[spec]]
-id = "n-quads"
-name = "RDF 1.2 N-Quads"
-body = "W3C"
-designator = "rdf12-n-quads"
-catalog = "none"
-url = "https://www.w3.org/TR/rdf12-n-quads/"
-suite = "w3c:rdf-tests"
-requires = ["rdf12-concepts"]
-
-[[spec]]
-id = "trig"
-name = "RDF 1.2 TriG"
-body = "W3C"
-designator = "rdf12-trig"
-catalog = "none"
-url = "https://www.w3.org/TR/rdf12-trig/"
-suite = "w3c:rdf-tests"
-requires = ["rdf12-concepts"]
-
-[[spec]]
 id = "owl2"
 name = "OWL 2 Web Ontology Language"
 body = "W3C"
@@ -1501,6 +1481,97 @@ body = "W3C"
 catalog = "w3c-tr"
 url = "https://www.w3.org/TR/skos-reference/"
 suite = "none"
+
+[[spec]]
+id = "vocab-dcat-3"
+name = "Data Catalog Vocabulary (DCAT) - Version 3"
+body = "W3C"
+catalog = "w3c-tr"
+url = "https://www.w3.org/TR/vocab-dcat-3/"
+suite = "none"
+requires = ["rdf12-concepts"]
+
+[[spec]]
+id = "void"
+name = "Describing Linked Datasets with the VoID Vocabulary"
+body = "W3C"
+catalog = "w3c-tr"
+url = "https://www.w3.org/TR/void/"
+suite = "none"
+requires = ["rdf12-concepts"]
+
+[[spec]]
+id = "foaf"
+name = "FOAF Vocabulary Specification"
+body = "community"
+catalog = "none"
+url = "https://xmlns.com/foaf/spec/"
+suite = "none"
+requires = ["rdf12-concepts"]
+
+[[spec]]
+id = "activitystreams-vocabulary"
+name = "Activity Vocabulary"
+body = "W3C"
+catalog = "w3c-tr"
+url = "https://www.w3.org/TR/activitystreams-vocabulary/"
+suite = "none"
+requires = ["activitystreams-core"]
+
+[[spec]]
+id = "annotation-vocab"
+name = "Web Annotation Vocabulary"
+body = "W3C"
+catalog = "w3c-tr"
+url = "https://www.w3.org/TR/annotation-vocab/"
+suite = "none"
+requires = ["annotation-model"]
+
+[[spec]]
+id = "odrl-vocab"
+name = "ODRL Vocabulary and Expression 2.2"
+body = "W3C"
+catalog = "w3c-tr"
+url = "https://www.w3.org/TR/odrl-vocab/"
+suite = "none"
+requires = ["rdf12-concepts"]
+
+[[spec]]
+id = "vocab-org"
+name = "The Organization Ontology"
+body = "W3C"
+catalog = "w3c-tr"
+url = "https://www.w3.org/TR/vocab-org/"
+suite = "none"
+requires = ["rdf12-concepts"]
+
+[[spec]]
+id = "owl-time"
+name = "Time Ontology in OWL"
+body = "W3C"
+catalog = "w3c-tr"
+url = "https://www.w3.org/TR/owl-time/"
+suite = "none"
+requires = ["rdf12-concepts"]
+
+[[spec]]
+id = "vocab-ssn"
+name = "Semantic Sensor Network Ontology"
+body = "W3C"
+catalog = "w3c-tr"
+url = "https://www.w3.org/TR/vocab-ssn/"
+suite = "none"
+requires = ["rdf12-concepts"]
+
+[[spec]]
+id = "geosparql"
+name = "OGC GeoSPARQL"
+body = "community"
+designator = "OGC 22-047r1"
+catalog = "none"
+url = "https://docs.ogc.org/is/22-047r1/22-047r1.html"
+suite = "none"
+requires = ["rdf12-concepts"]
 
 [[spec]]
 id = "rdf-canon"
@@ -2964,19 +3035,19 @@ suite = "wpt:scroll-to-text-fragment"
 id = "rdfa-core"
 name = "RDFa Core 1.1 - Third Edition"
 body = "W3C"
-designator = "RDFa Core 1.1 – Third Edition, W3C Recommendation, 17 March 2015"
 catalog = "w3c-tr"
 url = "https://www.w3.org/TR/rdfa-core/"
 suite = "w3c:rdfa.github.io"
+requires = ["rdf12-concepts"]
 
 [[spec]]
 id = "rdfa-lite"
 name = "RDFa Lite 1.1 - Second Edition"
 body = "W3C"
-designator = "RDFa Core 1.1 – Third Edition, W3C Recommendation, 17 March 2015"
 catalog = "w3c-tr"
 url = "https://www.w3.org/TR/rdfa-lite/"
 suite = "w3c:rdfa.github.io"
+requires = ["rdfa-core"]
 
 [[spec]]
 id = "microformats2"
@@ -3010,6 +3081,24 @@ designator = "Model for Tabular Data and Metadata on the Web, W3C Recommendation
 catalog = "w3c-tr"
 url = "https://www.w3.org/TR/tabular-data-model/"
 suite = "none"
+
+[[spec]]
+id = "r2rml"
+name = "R2RML: RDB to RDF Mapping Language"
+body = "W3C"
+catalog = "w3c-tr"
+url = "https://www.w3.org/TR/r2rml/"
+suite = "none"
+requires = ["rdf12-concepts"]
+
+[[spec]]
+id = "rml"
+name = "RDF Mapping Language (RML)"
+body = "community"
+catalog = "none"
+url = "https://rml.io/specs/rml/"
+suite = "none"
+requires = ["r2rml"]
 
 [[spec]]
 id = "rfc5023"
@@ -4296,6 +4385,33 @@ url = "https://www.w3.org/TR/vc-data-integrity/"
 suite = "none"
 
 [[spec]]
+id = "vc-di-eddsa"
+name = "Data Integrity EdDSA Cryptosuites v1.0"
+body = "W3C"
+catalog = "w3c-tr"
+url = "https://www.w3.org/TR/vc-di-eddsa/"
+suite = "w3c:vc-di-eddsa"
+requires = ["vc-data-integrity"]
+
+[[spec]]
+id = "vc-di-ecdsa"
+name = "Data Integrity ECDSA Cryptosuites v1.0"
+body = "W3C"
+catalog = "w3c-tr"
+url = "https://www.w3.org/TR/vc-di-ecdsa/"
+suite = "w3c:vc-di-ecdsa"
+requires = ["vc-data-integrity"]
+
+[[spec]]
+id = "vc-jose-cose"
+name = "Securing Verifiable Credentials using JOSE and COSE"
+body = "W3C"
+catalog = "w3c-tr"
+url = "https://www.w3.org/TR/vc-jose-cose/"
+suite = "none"
+requires = ["vc-data-model-2.0"]
+
+[[spec]]
 id = "cid-1.0"
 name = "Controlled Identifiers 1.0"
 body = "W3C"
@@ -4334,6 +4450,7 @@ body = "W3C"
 catalog = "w3c-tr"
 url = "https://www.w3.org/TR/shacl12-core/"
 suite = "w3c:data-shapes"
+requires = ["rdf12-concepts"]
 
 [[spec]]
 id = "rfc9901"
@@ -4433,6 +4550,24 @@ body = "W3C"
 catalog = "none"
 url = "https://solidproject.org/TR/protocol"
 suite = "none"
+
+[[spec]]
+id = "ldp"
+name = "Linked Data Platform 1.0"
+body = "W3C"
+catalog = "w3c-tr"
+url = "https://www.w3.org/TR/ldp/"
+suite = "none"
+requires = ["rdf12-concepts"]
+
+[[spec]]
+id = "ldn"
+name = "Linked Data Notifications"
+body = "W3C"
+catalog = "w3c-tr"
+url = "https://www.w3.org/TR/ldn/"
+suite = "none"
+requires = ["json-ld11"]
 
 [[spec]]
 id = "rfc8305"
@@ -4972,6 +5107,26 @@ suite = "w3c:rdf-tests"
 requires = ["rdf12-turtle"]
 
 [[spec]]
+id = "n3"
+name = "Notation3 Language"
+body = "W3C"
+designator = "W3C Notation 3 Community Group"
+catalog = "none"
+url = "https://w3c-cg.github.io/N3/spec/"
+suite = "none"
+requires = ["rdf12-concepts"]
+
+[[spec]]
+id = "hdt"
+name = "Binary RDF Representation for Publication and Exchange (HDT)"
+body = "W3C"
+designator = "W3C Member Submission"
+catalog = "none"
+url = "https://www.w3.org/submissions/HDT/"
+suite = "none"
+requires = ["rdf12-concepts"]
+
+[[spec]]
 id = "rdf12-xml"
 name = "RDF 1.2 XML Syntax"
 body = "W3C"
@@ -4981,12 +5136,29 @@ suite = "w3c:rdf-tests"
 requires = ["rdf12-concepts"]
 
 [[spec]]
+id = "xmlschema11-2"
+name = "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes"
+body = "W3C"
+catalog = "w3c-tr"
+url = "https://www.w3.org/TR/xmlschema11-2/"
+suite = "none"
+
+[[spec]]
 id = "rdf12-semantics"
 name = "RDF 1.2 Semantics"
 body = "W3C"
 catalog = "w3c-tr"
 url = "https://www.w3.org/TR/rdf12-semantics/"
 suite = "w3c:rdf-tests"
+requires = ["rdf12-concepts"]
+
+[[spec]]
+id = "rdf12-schema"
+name = "RDF 1.2 Schema"
+body = "W3C"
+catalog = "w3c-tr"
+url = "https://www.w3.org/TR/rdf12-schema/"
+suite = "none"
 requires = ["rdf12-concepts"]
 
 [[spec]]
@@ -5008,12 +5180,66 @@ suite = "w3c:rdf-tests"
 requires = ["sparql12-query"]
 
 [[spec]]
+id = "sparql12-protocol"
+name = "SPARQL 1.2 Protocol"
+body = "W3C"
+catalog = "w3c-tr"
+url = "https://www.w3.org/TR/sparql12-protocol/"
+suite = "none"
+requires = ["sparql12-query"]
+
+[[spec]]
+id = "sparql12-graph-store-protocol"
+name = "SPARQL 1.2 Graph Store Protocol"
+body = "W3C"
+catalog = "w3c-tr"
+url = "https://www.w3.org/TR/sparql12-graph-store-protocol/"
+suite = "none"
+requires = ["rdf12-concepts"]
+
+[[spec]]
+id = "sparql12-service-description"
+name = "SPARQL 1.2 Service Description"
+body = "W3C"
+catalog = "w3c-tr"
+url = "https://www.w3.org/TR/sparql12-service-description/"
+suite = "none"
+requires = ["sparql12-protocol"]
+
+[[spec]]
+id = "sparql12-entailment"
+name = "SPARQL 1.2 Entailment Regimes"
+body = "W3C"
+catalog = "w3c-tr"
+url = "https://www.w3.org/TR/sparql12-entailment/"
+suite = "none"
+requires = ["sparql12-query", "rdf12-semantics"]
+
+[[spec]]
+id = "triple-pattern-fragments"
+name = "Triple Pattern Fragments"
+body = "community"
+catalog = "none"
+url = "https://linkeddatafragments.org/specification/triple-pattern-fragments/"
+suite = "none"
+requires = ["rdf12-concepts"]
+
+[[spec]]
 id = "sparql12-results-json"
 name = "SPARQL 1.2 Query Results JSON Format"
 body = "W3C"
 catalog = "w3c-tr"
 url = "https://www.w3.org/TR/sparql12-results-json/"
 suite = "w3c:rdf-tests"
+requires = ["sparql12-query"]
+
+[[spec]]
+id = "sparql12-results-xml"
+name = "SPARQL 1.2 Query Results XML Format"
+body = "W3C"
+catalog = "w3c-tr"
+url = "https://www.w3.org/TR/sparql12-results-xml/"
+suite = "none"
 requires = ["sparql12-query"]
 
 [[spec]]
@@ -5089,6 +5315,25 @@ suite = "w3c:data-shapes"
 requires = ["shacl12-core", "sparql12-rl"]
 
 [[spec]]
+id = "shacl-af"
+name = "SHACL Advanced Features"
+body = "W3C"
+catalog = "w3c-tr"
+url = "https://www.w3.org/TR/shacl-af/"
+suite = "none"
+requires = ["shacl", "sparql12-query"]
+
+[[spec]]
+id = "shex"
+name = "Shape Expressions Language 2.1"
+body = "W3C"
+designator = "W3C Shape Expressions Community Group"
+catalog = "none"
+url = "https://shex.io/shex-semantics/"
+suite = "shextest"
+requires = ["rdf12-concepts"]
+
+[[spec]]
 id = "sparql12-rl"
 name = "SPARQL 1.2 RL"
 body = "W3C"
@@ -5104,6 +5349,24 @@ body = "W3C"
 catalog = "w3c-tr"
 url = "https://www.w3.org/TR/owl2-profiles/"
 suite = "w3c:owl-test"
+requires = ["owl2"]
+
+[[spec]]
+id = "rif-core"
+name = "RIF Core Dialect (Second Edition)"
+body = "W3C"
+catalog = "w3c-tr"
+url = "https://www.w3.org/TR/rif-core/"
+suite = "none"
+
+[[spec]]
+id = "swrl"
+name = "SWRL: A Semantic Web Rule Language Combining OWL and RuleML"
+body = "W3C"
+designator = "W3C Member Submission"
+catalog = "none"
+url = "https://www.w3.org/submissions/SWRL/"
+suite = "none"
 requires = ["owl2"]
 
 [[claim]]
@@ -5288,6 +5551,16 @@ verdict = "ADOPT"
 evidence = "components/netfetcher/src/fetch/redirect.rs:187 redirect_method, src/decode.rs:5 Content-Encoding gzip/deflate/br/zstd, src/fetch/request_headers.rs:73 Range handling, cache.rs, hyper"
 source = "atlas-2026-10-18 mere-survey-2026-08-24#11"
 verified_on = "2026-12-21"
+
+[[claim]]
+spec = "rfc9110"
+repo = "mere"
+relation = "implements"
+depth = "partial"
+verdict = "ADOPT"
+evidence = "Content negotiation alone: an Accept value for the RDF formats, and the parser that a Content-Type asks for, crates/graph/engine/src/acquire/negotiate.rs. A host sends the request"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
 
 [[claim]]
 spec = "fetch-metadata"
@@ -5682,29 +5955,9 @@ repo = "mere"
 relation = "via-dep"
 depth = "full"
 verdict = "ADOPT"
-evidence = "oxrdf, oxttl"
-source = "atlas-2026-10-18 mere-survey-2026-08-24#11"
-verified_on = "2026-12-21"
-
-[[claim]]
-spec = "n-quads"
-repo = "mere"
-relation = "via-dep"
-depth = "full"
-verdict = "ADOPT"
-evidence = "oxrdf, oxttl"
-source = "atlas-2026-10-18 mere-survey-2026-08-24#11"
-verified_on = "2026-12-21"
-
-[[claim]]
-spec = "trig"
-repo = "mere"
-relation = "via-dep"
-depth = "full"
-verdict = "ADOPT"
-evidence = "oxrdf, oxttl"
-source = "atlas-2026-10-18 mere-survey-2026-08-24#11"
-verified_on = "2026-12-21"
+evidence = "Terms, triple terms and base directions from oxrdf; crates/graph/engine/src/dataset.rs holds them"
+source = "mere-ledger-2026-12-23"
+verified_on = "2026-12-23"
 
 [[claim]]
 spec = "sparql12-query"
@@ -5769,14 +6022,114 @@ source = "atlas-2026-10-18 mere-survey-2026-08-24#11"
 verified_on = "2026-12-21"
 
 [[claim]]
+spec = "vocab-dcat-3"
+repo = "mere"
+relation = "should"
+depth = "none"
+verdict = "WATCH"
+evidence = "Ruled a vocabulary pack (2026-11-12), which lands when a consumer loads it"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "void"
+repo = "mere"
+relation = "should"
+depth = "none"
+verdict = "WATCH"
+evidence = "Ruled a vocabulary pack (2026-11-12), which lands when a consumer loads it"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "foaf"
+repo = "mere"
+relation = "should"
+depth = "none"
+verdict = "WATCH"
+evidence = "Ruled a vocabulary pack (2026-11-12), which lands when a consumer loads it"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "activitystreams-vocabulary"
+repo = "mere"
+relation = "should"
+depth = "none"
+verdict = "WATCH"
+evidence = "Ruled a vocabulary pack (2026-11-12), which lands when a consumer loads it"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "annotation-vocab"
+repo = "mere"
+relation = "should"
+depth = "none"
+verdict = "WATCH"
+evidence = "Ruled a vocabulary pack (2026-11-12), which lands when a consumer loads it"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "odrl-vocab"
+repo = "mere"
+relation = "should"
+depth = "none"
+verdict = "WATCH"
+evidence = "Ruled a vocabulary pack (2026-11-12), which lands when a consumer loads it"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "vocab-org"
+repo = "mere"
+relation = "should"
+depth = "none"
+verdict = "WATCH"
+evidence = "Ruled a vocabulary pack (2026-11-12), which lands when a consumer loads it"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "owl-time"
+repo = "mere"
+relation = "should"
+depth = "none"
+verdict = "WATCH"
+evidence = "Ruled a vocabulary pack (2026-11-12), which lands when a consumer loads it"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "vocab-ssn"
+repo = "mere"
+relation = "should"
+depth = "none"
+verdict = "WATCH"
+evidence = "Ruled a vocabulary pack (2026-11-12), which lands when a consumer loads it"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "geosparql"
+repo = "mere"
+relation = "should"
+depth = "none"
+verdict = "WATCH"
+evidence = "Ruled a vocabulary pack (2026-11-12), which lands when a consumer loads it. Its query functions are out until there is one"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
 spec = "owl2"
 repo = "mere"
 relation = "implements"
 depth = "partial"
 verdict = "ADOPT"
-evidence = "vocabulary terms, not the model"
-source = "atlas-2026-10-18 mere-survey-2026-08-24#11"
-verified_on = "2026-12-21"
+evidence = "OWL 2 RL as a rule pack, see owl2-profiles. EL, QL and DL are ruled out (2026-11-12)"
+source = "mere-ledger-2026-12-23"
+verified_on = "2026-12-23"
 
 [[claim]]
 spec = "rdf-canon"
@@ -9737,9 +10090,9 @@ repo = "genet"
 relation = "adjacent"
 depth = "none"
 verdict = "SKIP"
-evidence = "None that justifies it. fleece already gets the only RDFa-shaped data that matters (Open Graph) via a property=\"og:*\" prefix strip that costs nothing."
-source = "mere-survey-2026-08-24#7.46"
-verified_on = "2026-12-21"
+evidence = "Genet parses the page and Mere reads the RDFa out of it. fleece takes Open Graph only"
+source = "mere-ledger-2026-12-23"
+verified_on = "2026-12-23"
 
 [[claim]]
 spec = "rdfa-lite"
@@ -9747,9 +10100,9 @@ repo = "genet"
 relation = "adjacent"
 depth = "none"
 verdict = "SKIP"
-evidence = "None that justifies it. fleece already gets the only RDFa-shaped data that matters (Open Graph) via a property=\"og:*\" prefix strip that costs nothing."
-source = "mere-survey-2026-08-24#7.46"
-verified_on = "2026-12-21"
+evidence = "Genet parses the page and Mere reads the RDFa out of it. fleece takes Open Graph only"
+source = "mere-ledger-2026-12-23"
+verified_on = "2026-12-23"
 
 [[claim]]
 spec = "open-graph"
@@ -9832,6 +10185,36 @@ source = "mere-survey-2026-08-24#7.51"
 verified_on = "2026-12-21"
 
 [[claim]]
+spec = "tabular-data-model"
+repo = "mere"
+relation = "adjacent"
+depth = "none"
+verdict = "SKIP"
+evidence = "Ruled out (2026-11-12): an import tool, not a stage of the engine"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "r2rml"
+repo = "mere"
+relation = "adjacent"
+depth = "none"
+verdict = "SKIP"
+evidence = "Ruled out (2026-11-12): an import tool, not a stage of the engine"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "rml"
+repo = "mere"
+relation = "adjacent"
+depth = "none"
+verdict = "SKIP"
+evidence = "Ruled out (2026-11-12): an import tool, not a stage of the engine"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
 spec = "html"
 repo = "knot-editor"
 relation = "implements"
@@ -9880,6 +10263,16 @@ verdict = "ADOPT"
 evidence = "components/fleece/src/metadata.rs:23-45 DocumentLink {rel, has_relation}, :87 canonical; test with rel=\"alternate canonical\" components/fleece/src/lib.rs:1889"
 source = "mere-survey-2026-08-24#7.58"
 verified_on = "2026-12-21"
+
+[[claim]]
+spec = "rfc8288"
+repo = "mere"
+relation = "implements"
+depth = "partial"
+verdict = "ADOPT"
+evidence = "Link headers of a response, for its other formats, its description and its JSON-LD context: crates/graph/engine/src/acquire/negotiate/link.rs"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
 
 [[claim]]
 spec = "iana-link-relations"
@@ -11948,9 +12341,59 @@ repo = "mere"
 relation = "implements"
 depth = "partial"
 verdict = "ADOPT"
-evidence = "Verifies eddsa-rdfc-2022. crates/graph/engine/src/identity/proof.rs:125"
-source = "mere-survey-2026-08-24#11"
-verified_on = "2026-12-21"
+evidence = "Verifies proofs, sets and chains of them: crates/graph/engine/src/identity/proof.rs. Issuing belongs to dramatis"
+source = "mere-ledger-2026-12-24"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "vc-di-eddsa"
+repo = "mere"
+relation = "implements"
+depth = "partial"
+verdict = "ADOPT"
+evidence = "Verifies eddsa-rdfc-2022 and eddsa-jcs-2022, with the vectors of the Recommendation: crates/graph/engine/tests/data_integrity"
+source = "mere-ledger-2026-12-24"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "vc-di-ecdsa"
+repo = "mere"
+relation = "implements"
+depth = "partial"
+verdict = "ADOPT"
+evidence = "Verifies ecdsa-rdfc-2019 and ecdsa-jcs-2019 with keys for P-256, with the vectors of the Recommendation: crates/graph/engine/tests/data_integrity. Keys for P-384 are refused"
+source = "mere-ledger-2026-12-24"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "vc-jose-cose"
+repo = "mere"
+relation = "should"
+depth = "planned"
+verdict = "PULL"
+evidence = "Ruled verify-only, in a later lane (2026-11-12)"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "vc-data-model-2.0"
+repo = "mere"
+relation = "implements"
+depth = "partial"
+verdict = "ADOPT"
+evidence = "Reads what a verifier needs: the required members, their forms and the validity dates. crates/graph/engine/src/identity/credential.rs"
+source = "mere-ledger-2026-12-24"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "rfc8785"
+repo = "mere"
+relation = "via-dep"
+depth = "full"
+verdict = "ADOPT"
+evidence = "For the two JCS cryptosuites, by serde_json_canonicalizer. crates/graph/engine/src/identity/proof"
+source = "mere-ledger-2026-12-24"
+verified_on = "2026-12-24"
 
 [[claim]]
 spec = "vc-data-integrity"
@@ -11975,6 +12418,16 @@ source = "mere-survey-2026-08-24#11"
 verified_on = "2026-12-21"
 
 [[claim]]
+spec = "cid-1.0"
+repo = "mere"
+relation = "implements"
+depth = "partial"
+verdict = "ADOPT"
+evidence = "A did:web controller document and a WebID profile that name each other: crates/graph/engine/src/identity/webid.rs"
+source = "mere-ledger-2026-12-23"
+verified_on = "2026-12-23"
+
+[[claim]]
 spec = "did-resolution"
 repo = "mere"
 relation = "implements"
@@ -11985,14 +12438,54 @@ source = "mere-survey-2026-08-24#11"
 verified_on = "2026-12-21"
 
 [[claim]]
+spec = "did-1.1"
+repo = "mere"
+relation = "implements"
+depth = "partial"
+verdict = "ADOPT"
+evidence = "Reads a DID document for a key and what the key may be used for: crates/graph/engine/src/identity/did.rs"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "did-key"
+repo = "mere"
+relation = "implements"
+depth = "full"
+verdict = "ADOPT"
+evidence = "resolve_did_key and did_key_document, crates/graph/engine/src/identity/did.rs, over the keys that dramatis knows"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "did-web"
+repo = "mere"
+relation = "implements"
+depth = "partial"
+verdict = "ADOPT"
+evidence = "did_web_document_url and validate_did_web_document, crates/graph/engine/src/identity/did.rs. A host fetches the document"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "did-webvh"
+repo = "mere"
+relation = "should"
+depth = "planned"
+verdict = "WATCH"
+evidence = "Ruled for the engine (2026-11-12), to resolve and verify. It waits for didwebvh-rs 1.0 or a second maintainer"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
 spec = "webid"
 repo = "mere"
 relation = "implements"
 depth = "partial"
 verdict = "ADOPT"
-evidence = "Ruled 2026-11-06; reciprocal check built. crates/graph/engine/src/identity/webid.rs:13"
-source = "mere-survey-2026-08-24#11"
-verified_on = "2026-12-21"
+evidence = "Ruled 2026-11-06; the check that a profile and its DID name each other: crates/graph/engine/src/identity/webid.rs"
+source = "mere-ledger-2026-12-23"
+verified_on = "2026-12-23"
 
 [[claim]]
 spec = "did-webvh"
@@ -12139,6 +12632,26 @@ source = "mere-survey-2026-08-24#11"
 verified_on = "2026-12-21"
 
 [[claim]]
+spec = "ldp"
+repo = "mere"
+relation = "adjacent"
+depth = "none"
+verdict = "WATCH"
+evidence = "Ruled the work of a host (2026-11-12): the engine reads a container like any other address"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "ldn"
+repo = "mere"
+relation = "adjacent"
+depth = "none"
+verdict = "WATCH"
+evidence = "Ruled the work of a host (2026-11-12): it is a protocol for delivery"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
 spec = "rdfa-core"
 repo = "mere"
 relation = "implements"
@@ -12205,6 +12718,36 @@ source = "mere-conformance-ledger-2026-11-09"
 verified_on = "2026-12-24"
 
 [[claim]]
+spec = "n3"
+repo = "mere"
+relation = "adjacent"
+depth = "none"
+verdict = "SKIP"
+evidence = "Ruled out (2026-11-12): N3 is a rule language, and pack rules are the one rule mechanism"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "hdt"
+repo = "mere"
+relation = "adjacent"
+depth = "none"
+verdict = "SKIP"
+evidence = "Ruled out (2026-11-12): no consumer. The data-formats rule covers binary inside the stack"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "rfc3987"
+repo = "mere"
+relation = "via-dep"
+depth = "full"
+verdict = "ADOPT"
+evidence = "Every IRI is parsed and resolved by oxiri"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
 spec = "rdf12-xml"
 repo = "mere"
 relation = "via-dep"
@@ -12213,6 +12756,16 @@ verdict = "ADOPT"
 evidence = "crates/graph/engine/src/formats/parse.rs parse_rdfxml, oxigraph's parser, fork mark-ik/oxigraph branch mark-ik/0.5"
 measured_from = { path = "spec-results.toml", format = "spec-results" }
 source = "mere-conformance-ledger-2026-11-09"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "xmlschema11-2"
+repo = "mere"
+relation = "via-dep"
+depth = "partial"
+verdict = "ADOPT"
+evidence = "The types that SPARQL calculates with (numbers, booleans, dates, times and durations), from oxsdatatypes (mark-ik/oxigraph)"
+source = "mere-standards-stance-2026-11-12"
 verified_on = "2026-12-24"
 
 [[claim]]
@@ -12225,6 +12778,16 @@ evidence = "crates/graph/engine/src/entailment.rs: simple, RDF and RDFS entailme
 measured_from = { path = "spec-results.toml", format = "spec-results" }
 source = "mere-conformance-ledger-2026-11-09"
 verified_on = "2026-12-24"
+
+[[claim]]
+spec = "rdf12-schema"
+repo = "mere"
+relation = "implements"
+depth = "partial"
+verdict = "ADOPT"
+evidence = "The RDFS rule pack, crates/graph/engine/src/profile/rdfs/rules.srl; crates/graph/engine/tests/rdfs_pack.rs"
+source = "mere-ledger-2026-12-23"
+verified_on = "2026-12-23"
 
 [[claim]]
 spec = "sparql12-update"
@@ -12249,6 +12812,56 @@ source = "mere-conformance-ledger-2026-11-09"
 verified_on = "2026-12-24"
 
 [[claim]]
+spec = "sparql12-protocol"
+repo = "mere"
+relation = "implements"
+depth = "partial"
+verdict = "ADOPT"
+evidence = "The client side: crates/graph/engine/src/acquire/remote.rs. Checked against a server of its own that passes the suite for servers: crates/graph/engine/tests/w3c_conformance/remote/protocol.rs. Serving is a host"
+source = "mere-ledger-2026-12-24"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "sparql12-graph-store-protocol"
+repo = "mere"
+relation = "implements"
+depth = "partial"
+verdict = "ADOPT"
+evidence = "The client side, without PATCH: crates/graph/engine/src/acquire/remote/graphs.rs. Checked against a server of its own that passes the suite for servers: crates/graph/engine/tests/w3c_conformance/remote/graph_store.rs. Serving is a host"
+source = "mere-ledger-2026-12-24"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "sparql12-service-description"
+repo = "mere"
+relation = "adjacent"
+depth = "none"
+verdict = "WATCH"
+evidence = "Ruled the work of a host (2026-11-12): the engine serves nothing"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "sparql12-entailment"
+repo = "mere"
+relation = "adjacent"
+depth = "none"
+verdict = "SKIP"
+evidence = "Ruled out (2026-11-12): the derived layer materializes RDFS and OWL 2 RL, so a query sees what follows without a regime of its own"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "triple-pattern-fragments"
+repo = "mere"
+relation = "adjacent"
+depth = "none"
+verdict = "SKIP"
+evidence = "Ruled out (2026-11-12): no consumer"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
 spec = "sparql12-results-json"
 repo = "mere"
 relation = "via-dep"
@@ -12258,6 +12871,16 @@ evidence = "crates/graph/engine/src/query/write.rs write_answer, over sparesults
 measured_from = { path = "spec-results.toml", format = "spec-results" }
 source = "mere-conformance-ledger-2026-11-09"
 verified_on = "2026-12-24"
+
+[[claim]]
+spec = "sparql12-results-xml"
+repo = "mere"
+relation = "via-dep"
+depth = "full"
+verdict = "ADOPT"
+evidence = "mere::query::write_answer: crates/graph/engine/src/query/write.rs. Every query test writes its answer in this format too and reads it back: crates/graph/engine/tests/w3c_conformance/answers.rs"
+source = "mere-ledger-2026-12-23"
+verified_on = "2026-12-23"
 
 [[claim]]
 spec = "sparql12-results-csv-tsv"
@@ -12348,6 +12971,26 @@ source = "mere-conformance-ledger-2026-11-09"
 verified_on = "2026-12-24"
 
 [[claim]]
+spec = "shacl-af"
+repo = "mere"
+relation = "implements"
+depth = "partial"
+verdict = "ADOPT"
+evidence = "sh:SPARQLRule, its templates and sh:TripleRule run as pack rules: crates/graph/engine/src/rules/shacl.rs. Functions are ruled out (2026-11-12)"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "shex"
+repo = "mere"
+relation = "should"
+depth = "none"
+verdict = "PULL"
+evidence = "Ruled for the engine (2026-11-12) if it stays small on the code of the SHACL library (mark-ik/rudof)"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
 spec = "sparql12-rl"
 repo = "mere"
 relation = "implements"
@@ -12367,6 +13010,26 @@ verdict = "ADOPT"
 evidence = "OWL 2 RL only: the rule pack that crates/graph/engine/tests/owl2rl_pack.rs checks"
 measured_from = { path = "spec-results.toml", format = "spec-results" }
 source = "mere-conformance-ledger-2026-11-09"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "rif-core"
+repo = "mere"
+relation = "adjacent"
+depth = "none"
+verdict = "SKIP"
+evidence = "Ruled out (2026-11-12): pack rules are the one rule mechanism"
+source = "mere-standards-stance-2026-11-12"
+verified_on = "2026-12-24"
+
+[[claim]]
+spec = "swrl"
+repo = "mere"
+relation = "adjacent"
+depth = "none"
+verdict = "SKIP"
+evidence = "Ruled out (2026-11-12): pack rules are the one rule mechanism"
+source = "mere-standards-stance-2026-11-12"
 verified_on = "2026-12-24"
 
 [[claim]]

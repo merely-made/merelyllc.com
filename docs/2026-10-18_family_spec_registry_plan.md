@@ -265,7 +265,7 @@ assigning lanes or an order:
 - the WebGL CTS for netrender's WebGL2 route;
 - Djot reference tests for knot and nematic;
 - the Web Annotation tests for fleece;
-- the W3C RDF test suites for mere-linked-data;
+- the W3C RDF test suites for mere-linked-data (done 2026-12-24, see "Counts that arrive by themselves");
 - a fresh CSS reftest census for genet.
 
 A suite wired into its owning repo's test gate, with a copied count in the
@@ -471,6 +471,18 @@ would improve, and `requires` connects gaps to the features they hold back.
   catalog's 90th percentile, and HTML has 139. Its references aren't read as
   prerequisites of its features, which would otherwise put CSP and Mixed
   Content behind HTML workers. Hand-written `requires` always count.
+
+## The linked-data rows (2026-12-25)
+
+Mere's [standards stance](https://github.com/merely-made/mere/blob/main/design_docs/mere_docs/technical_architecture/2026-11-12_standards_stance.md)
+rules on each linked-data standard: the engine has it, a pack or a host does, or it is out. The registry now has
+a row for every one of them (R1 of Mere's standards and scale plan).
+
+- 31 new specs, 42 new claims, and six claims corrected against Mere's conformance ledger and its code, after the
+  19 that came with Mere's counts. `n-quads` and `trig` are gone, since `rdf12-n-quads` and `rdf12-trig`, the names
+  that W3C uses, are the same two standards.
+- A standard that was ruled out has a claim with depth `none` and verdict `SKIP` that gives the reason, as
+  `cbor-ld` had. The work of a host and a pack that waits for a consumer are `WATCH`.
 
 ## Counts that arrive by themselves (2026-10-22)
 
