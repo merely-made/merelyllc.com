@@ -15,6 +15,22 @@ function element(tag, attributes = {}, ...children) {
   return node;
 }
 
+// The viewer takes one request a frame and clears the attribute when it has it.
+// Hold later ones until then, so quick presses all count on a slow computer.
+const waiting = new WeakMap();
+function ask(viewer, value) {
+  let queue = waiting.get(viewer);
+  if (!queue) {
+    queue = [];
+    waiting.set(viewer, queue);
+    new MutationObserver(() => {
+      if (queue.length && !viewer.hasAttribute('data-host-request')) viewer.setAttribute('data-host-request', queue.shift());
+    }).observe(viewer, {attributes: true, attributeFilter: ['data-host-request']});
+  }
+  if (queue.length || viewer.hasAttribute('data-host-request')) queue.push(value);
+  else viewer.setAttribute('data-host-request', value);
+}
+
 const LAYOUTS = [
   ['phyllotaxis.default', 'Spiral'],
   ['grid.default', 'Grid'],
@@ -32,7 +48,7 @@ export function graphFrame(viewer, datasetText, {areas = false, labels = true, .
 }
 
 function attachTools(viewer) {
-  const request = value => viewer.setAttribute('data-host-request', value);
+  const request = value => ask(viewer, value);
   const button = (label, act, attributes = {}) => {
     const node = element('button', {type: 'button', ...attributes}, label);
     node.addEventListener('click', () => act(node));
@@ -80,7 +96,7 @@ export function attachPanel(viewer, datasetText, {
   const byId = new Map(occurrences.map(item => [item.occurrence_id, item]));
   const name = id => text(byId.get(id), 'label') || id;
   const linkCount = id => relations.filter(r => r.from_occurrence === id || r.to_occurrence === id).length;
-  const request = value => viewer.setAttribute('data-host-request', value);
+  const request = value => ask(viewer, value);
 
   const panel = element('aside', {class: 'graph-panel', 'aria-label': noun === 'projects' ? 'Project details' : 'Details'});
   let filter = '';

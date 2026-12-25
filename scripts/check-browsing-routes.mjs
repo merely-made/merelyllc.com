@@ -31,7 +31,20 @@ export async function checkBrowsingRoutes(page, viewer, {touch = false, pauseFor
   const attribute = (name, value) => page.waitForFunction(
     ([name, value]) => document.querySelector('graphshell-tree').getAttribute(name) === value,
     [name, value], {timeout: 30000, polling: 100});
+  // A slow renderer can take seconds to draw a frame: wait until the viewer has
+  // taken every request, then until two readings agree.
   async function geometry() {
+    await page.waitForFunction(() => !document.querySelector('graphshell-tree').hasAttribute('data-host-request'),
+      null, {timeout: 30000, polling: 100});
+    let last = await rectangles();
+    for (let tries = 0; tries < 10; tries += 1) {
+      const next = await rectangles();
+      if (difference(last, next) <= 0.5) return next;
+      last = next;
+    }
+    return last;
+  }
+  async function rectangles() {
     await page.waitForTimeout(400);
     const rows = await graph.evaluate(root => {
       const origin = root.getBoundingClientRect();
@@ -51,8 +64,13 @@ export async function checkBrowsingRoutes(page, viewer, {touch = false, pauseFor
 
   await use('Fit');
   const fitted = await geometry();
+  await use('Zoom in');
+  const once = await geometry();
+  await use('Fit');
+  await geometry();
   await use('Zoom in'); await use('Zoom in');
   const zoomed = await geometry();
+  assert.ok(difference(once, zoomed) > 2, 'two quick presses zoom twice');
   assert.ok(difference(fitted, zoomed) > 8, 'Zoom in changes the painted viewport');
   await use('Fit');
   const restored = await geometry();
