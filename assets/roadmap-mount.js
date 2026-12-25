@@ -71,7 +71,7 @@ if (root) {
         if (!response.ok) throw new Error(`dataset HTTP ${response.status}`);
         return response.text();
       });
-      const [dataset, , , {graphFrame}] = await Promise.all([
+      const [dataset, , , {groupedFrame}] = await Promise.all([
         data, styled, import(root.dataset.viewerRuntime), import(root.dataset.viewerPanel),
       ]);
       const viewer = document.createElement('graphshell-tree');
@@ -79,11 +79,10 @@ if (root) {
       viewer.setAttribute('data-presenter', 'browse');
       viewer.setAttribute('data-project-link-field', 'detail_url');
       viewer.setAttribute('data-source-link-field', 'source_url');
-      viewer.setAttribute('data-dataset', dataset);
       surface.hidden = false;
       const ready = drawn(viewer);
-      surface.append(graphFrame(viewer, dataset, {
-        areas: true,
+      surface.append(groupedFrame(viewer, dataset, {
+        groupings: [['Topic', 'topic'], ['Repository', 'repository']],
         labels: false,
         noun: 'items',
         links: [['Read more', 'detail_url'], ['Registry entry', 'source_url']],

@@ -3981,8 +3981,8 @@ tbody tr:last-child td {
 
 /* The live graph takes the site's palette: the viewer reads these Tabard
    roles from its host element and recomputes when they change, so it follows
-   the light and dark themes. */
-.site-graphshell-viewer {
+   the light and dark themes. The key names the colors its areas are drawn in. */
+.site-graphshell-viewer, .graph-key {
   --tabard-color-bg: var(--cream);
   --tabard-color-surface: var(--parchment);
   --tabard-color-surface-2: var(--paper);
@@ -4012,7 +4012,7 @@ tbody tr:last-child td {
 }
 
 @media screen {
-  :root[data-theme="dark"] .site-graphshell-viewer {
+  :root[data-theme="dark"] :is(.site-graphshell-viewer, .graph-key) {
     --graph-sage: #a9b99a;
     --graph-edge: #4a4256;
     --tabard-color-category-3: var(--lake);
@@ -4020,7 +4020,7 @@ tbody tr:last-child td {
 }
 
 @media screen and (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .site-graphshell-viewer {
+  :root:not([data-theme="light"]) :is(.site-graphshell-viewer, .graph-key) {
     --graph-sage: #a9b99a;
     --graph-edge: #4a4256;
     --tabard-color-category-3: var(--lake);
@@ -4082,6 +4082,10 @@ tbody tr:last-child td {
 .graph-tools [hidden] { display: none; }
 .graph-tools button:hover, .graph-tools select:hover { border-color: var(--oxblood); }
 .graph-tools button[aria-pressed="true"] { color: var(--on-accent); background: var(--oxblood-fill); border-color: var(--oxblood-fill); }
+.graph-key { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 8px 12px; list-style: none; border-bottom: 1px solid var(--line); font-size: 0.85rem; color: var(--ink); }
+.graph-key[hidden] { display: none; }
+.graph-key li { display: flex; align-items: center; gap: 6px; }
+.graph-key span { width: 12px; height: 12px; border-radius: 2px; }
 .graph-tools-zoom { display: inline-flex; gap: 4px; margin-left: auto; }
 @media (pointer: coarse) { .graph-tools button, .graph-tools select { min-height: 44px; } }
 .graph-panel { border-left: 1px solid var(--line); padding: 14px 16px; overflow-y: auto; max-height: min(720px, 85vh); font-size: 0.9rem; color: var(--ink); }
@@ -4104,5 +4108,5 @@ tbody tr:last-child td {
 @media (max-width: 760px) {
   .graph-frame { grid-template-columns: 1fr; }
   .graph-frame .site-graphshell-viewer { height: 60vh; min-height: 360px; }
-  .graph-panel { border-left: 0; border-top: 1px solid var(--line); max-height: none; }
+  .graph-panel { border-left: 0; border-top: 1px solid var(--line); max-height: 70vh; }
 }

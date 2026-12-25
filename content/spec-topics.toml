@@ -1,0 +1,38 @@
+# The topics the roadmap's live map groups its color areas by. A spec takes the
+# first topic that lists its id or a prefix of it (`css-*`), a feature the topic
+# of the spec that unlocks it, and a repository the topic most of its specs on
+# the map have. A spec no topic lists goes under "Everything else".
+
+[[topic]]
+name = "Accessibility"
+specs = ["accname-*", "core-aam-*", "html-aam-*", "wai-aria-*", "pls-*"]
+
+[[topic]]
+name = "Files and devices"
+specs = [
+  "FileAPI", "IndexedDB-*", "storage", "service-workers", "webcrypto-*",
+  "permissions", "permissions-policy-*", "trusted-types", "serial", "webusb",
+  "warc", "musicxml-*", "smf", "psl", "uax29",
+]
+
+[[topic]]
+name = "Linked data"
+specs = [
+  "activitypub", "annotation-*", "html-microdata", "json-ld*", "prov-*",
+  "rdf*", "shacl", "vc-*", "webmention", "websub",
+]
+
+[[topic]]
+name = "Page and events"
+specs = [
+  "console", "dom", "encoding", "hr-time-*", "html", "intersection-observer",
+  "long-animation-frames", "performance-timeline", "pointerevents*",
+  "selection-api", "streams", "touch-events", "uievents", "url", "webidl",
+]
+
+[[topic]]
+name = "Style and layout"
+specs = [
+  "CSS2", "SVG*", "compositing-*", "css-*", "cssom-*", "filter-effects-*",
+  "geometry-*", "motion-*", "selectors-*",
+]

@@ -38,6 +38,23 @@ fn roadmap_dataset_is_a_host_dataset_the_viewer_reads() {
     assert!(ids.iter().any(|id| id.starts_with("feature:")));
     assert!(ids.contains(&"spec:selection-api"));
     assert!(ids.contains(&"repo:genet"));
+    // Every item belongs to a topic and a repository: the map's areas group by them.
+    let value = |id: &str, field: &str| {
+        let item = occurrences
+            .iter()
+            .find(|o| o["occurrence_id"] == id)
+            .unwrap();
+        item["values"][field]["value"].as_str().unwrap().to_owned()
+    };
+    assert_eq!(value("spec:selection-api", "topic"), "Page and events");
+    assert_eq!(value("spec:selection-api", "repository"), "genet");
+    assert_eq!(value("repo:genet", "repository"), "genet");
+    for id in &ids {
+        assert!(
+            !value(id, "topic").is_empty() && !value(id, "repository").is_empty(),
+            "{id}"
+        );
+    }
     for relationship in dataset["relationships"].as_array().unwrap() {
         let from = relationship["from_occurrence"].as_str().unwrap();
         let to = relationship["to_occurrence"].as_str().unwrap();

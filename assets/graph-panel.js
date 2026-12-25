@@ -22,6 +22,79 @@ const LAYOUTS = [
   ['free', 'Pulled by links'],
 ];
 
+// The viewer colors its areas by the part of an item's id before a slash, in
+// five colors. Give each item the group its field names, so an area stands for
+// a topic or a repository. Past five groups, the smallest share the last color.
+const AREA_COLORS = 5;
+function group(datasetText, field) {
+  const data = JSON.parse(datasetText);
+  const items = data.dataset.occurrences;
+  const counts = new Map();
+  for (const item of items) counts.set(text(item, field), (counts.get(text(item, field)) ?? 0) + 1);
+  let names = [...counts.keys()].sort((a, b) => counts.get(b) - counts.get(a) || a.localeCompare(b));
+  const rest = names.length > AREA_COLORS ? names.slice(AREA_COLORS - 1) : [];
+  names = names.filter(name => !rest.includes(name)).sort((a, b) => a.localeCompare(b));
+  if (rest.length) names.push('Others');
+  const ids = new Map(items.map(item => {
+    const at = names.indexOf(text(item, field));
+    return [item.occurrence_id, `area-${at < 0 ? names.length - 1 : at}/${item.occurrence_id}`];
+  }));
+  for (const item of items) {
+    item.occurrence_id = ids.get(item.occurrence_id);
+    if (item.values.occurrence_id) item.values.occurrence_id.value = item.occurrence_id;
+  }
+  for (const relation of data.relationships) {
+    relation.from_occurrence = ids.get(relation.from_occurrence);
+    relation.to_occurrence = ids.get(relation.to_occurrence);
+  }
+  return {datasetText: JSON.stringify(data), names, title: rest.length ? `Others: ${rest.join(', ')}` : ''};
+}
+
+// A frame whose areas can be regrouped, by `groupings`: [name, dataset field].
+// The viewer reads its dataset once, so choosing a grouping mounts a new one.
+export function groupedFrame(viewer, datasetText, {groupings, labels = true, ...options}) {
+  const template = viewer.cloneNode(false);
+  const frame = element('div', {class: 'graph-frame'});
+  let current = groupings[0][1];
+  const draw = (viewer, layout) => {
+    const grouped = group(datasetText, current);
+    viewer.setAttribute('data-dataset', grouped.datasetText);
+    viewer.setAttribute('data-panel', 'host');
+    viewer.setAttribute('data-labels', labels ? 'rest' : 'hover');
+    viewer.setAttribute('data-territory', 'on');
+    const key = element('ul', {class: 'graph-key', 'aria-label': 'What the areas stand for'},
+      ...grouped.names.map((name, index) => element('li', name === 'Others' ? {title: grouped.title} : {},
+        element('span', {style: `background: var(--tabard-color-category-${index + 1})`, 'aria-hidden': 'true'}), name)));
+    const areas = element('select', {},
+      ...groupings.map(([label, field]) => element('option', {value: field}, label)),
+      element('option', {value: ''}, 'Off'));
+    areas.value = current;
+    areas.addEventListener('change', () => {
+      key.hidden = !areas.value;
+      viewer.setAttribute('data-territory', areas.value ? 'on' : 'off');
+      if (!areas.value || areas.value === current) return;
+      current = areas.value;
+      labels = viewer.getAttribute('data-labels') === 'rest';
+      draw(template.cloneNode(false), viewer.dataset.layout);
+      frame.querySelector('.graph-tools-areas select').focus();
+    });
+    if (layout && layout !== LAYOUTS[0][0]) {
+      const arrange = new MutationObserver(() => {
+        if (viewer.dataset.ready !== 'true') return;
+        arrange.disconnect();
+        // The first frames fit the opening layout; ask once they are through.
+        setTimeout(() => viewer.setAttribute('data-host-request', `layout ${layout}`), 400);
+      });
+      arrange.observe(viewer, {attributes: true, attributeFilter: ['data-ready']});
+    }
+    frame.replaceChildren(
+      attachTools(viewer, element('label', {class: 'graph-tools-areas'}, 'Areas ', areas)),
+      key, viewer, attachPanel(viewer, grouped.datasetText, options));
+  };
+  draw(viewer);
+  return frame;
+}
+
 // One frame: the toolbar over the graph, the panel beside it.
 export function graphFrame(viewer, datasetText, {areas = false, labels = true, ...options} = {}) {
   viewer.setAttribute('data-panel', 'host');
@@ -31,7 +104,7 @@ export function graphFrame(viewer, datasetText, {areas = false, labels = true, .
     attachTools(viewer), viewer, attachPanel(viewer, datasetText, options));
 }
 
-function attachTools(viewer) {
+function attachTools(viewer, areas) {
   const request = value => viewer.setAttribute('data-host-request', value);
   const button = (label, act, attributes = {}) => {
     const node = element('button', {type: 'button', ...attributes}, label);
@@ -44,7 +117,8 @@ function attachTools(viewer) {
     viewer.setAttribute(attribute, pressed ? on : off);
   }, {'aria-pressed': viewer.getAttribute(attribute) === on});
 
-  const layout = element('select', {}, ...LAYOUTS.map(([value, label]) => element('option', {value}, label)));
+  const layouts = areas ? [...LAYOUTS, ['partition.default', 'Boxes by area']] : LAYOUTS;
+  const layout = element('select', {}, ...layouts.map(([value, label]) => element('option', {value}, label)));
   layout.addEventListener('change', () => request(`layout ${layout.value}`));
   const motion = button('Pause', () => request(viewer.dataset.paused === 'true' ? 'play' : 'pause'));
   const follow = () => {
@@ -58,7 +132,7 @@ function attachTools(viewer) {
   return element('div', {class: 'graph-tools', role: 'group', 'aria-label': 'Graph options'},
     element('label', {}, 'Layout ', layout),
     toggle('Labels', 'data-labels', 'rest', 'hover'),
-    toggle('Color areas', 'data-territory', 'on', 'off'),
+    areas ?? toggle('Color areas', 'data-territory', 'on', 'off'),
     motion,
     element('span', {class: 'graph-tools-zoom'},
       button('−', () => request('zoom-out'), {'aria-label': 'Zoom out'}),

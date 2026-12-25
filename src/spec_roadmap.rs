@@ -91,6 +91,37 @@ pub struct RepoRow {
     pub partial: usize,
 }
 
+/// The topics the live map groups its color areas by.
+const TOPICS: &str = include_str!("../content/spec-topics.toml");
+const NO_TOPIC: &str = "Everything else";
+
+#[derive(serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Topics {
+    topic: Vec<Topic>,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Topic {
+    name: String,
+    specs: Vec<String>,
+}
+
+impl Topics {
+    fn of(&self, spec: &str) -> &str {
+        self.topic
+            .iter()
+            .find(|topic| {
+                topic.specs.iter().any(|name| match name.strip_suffix('*') {
+                    Some(prefix) => spec.starts_with(prefix),
+                    None => spec == name,
+                })
+            })
+            .map_or(NO_TOPIC, |topic| &topic.name)
+    }
+}
+
 struct Node {
     id: String,
     name: String,
@@ -498,6 +529,49 @@ impl Roadmap {
         ))
     }
 
+    /// Each node's topic and repository, which the live map groups by. A spec
+    /// more than one repository claims goes to the first by name.
+    fn groups(&self) -> Result<BTreeMap<&str, (String, String)>, String> {
+        let topics: Topics =
+            toml::from_str(TOPICS).map_err(|error| format!("content/spec-topics.toml: {error}"))?;
+        let mut groups = BTreeMap::new();
+        for edge in self.edges.iter().filter(|edge| edge.kind == "claims") {
+            let repo = edge.source.trim_start_matches("repo:").to_owned();
+            groups.entry(edge.target.as_str()).or_insert_with(|| {
+                (
+                    topics
+                        .of(edge.target.trim_start_matches("spec:"))
+                        .to_owned(),
+                    repo,
+                )
+            });
+        }
+        for edge in self.edges.iter().filter(|edge| edge.kind == "unlocks") {
+            if let Some(group) = groups.get(edge.source.as_str()).cloned() {
+                groups.entry(edge.target.as_str()).or_insert(group);
+            }
+        }
+        for node in self.nodes.iter().filter(|node| node.class == "platform") {
+            let mut counts: BTreeMap<&str, usize> = BTreeMap::new();
+            for edge in self
+                .edges
+                .iter()
+                .filter(|e| e.kind == "claims" && e.source == node.id)
+            {
+                *counts
+                    .entry(topics.of(edge.target.trim_start_matches("spec:")))
+                    .or_default() += 1;
+            }
+            let most = counts.values().max().copied().unwrap_or_default();
+            let topic = counts
+                .iter()
+                .find(|(_, count)| **count == most)
+                .map_or(NO_TOPIC, |(topic, _)| *topic);
+            groups.insert(&node.id, (topic.to_owned(), node.name.clone()));
+        }
+        Ok(groups)
+    }
+
     /// The live map's Graphshell dataset (`scenomise.host-dataset/v1`).
     pub fn dataset_json(&self) -> Result<String, String> {
         let source = SourceBinding {
@@ -510,6 +584,8 @@ impl Roadmap {
             "label",
             "summary",
             "class",
+            "topic",
+            "repository",
             "status",
             "detail_url",
             "source_url",
@@ -518,17 +594,23 @@ impl Roadmap {
         .map(|name| (name.to_owned(), ProjectionFieldType::Text))
         .collect();
         fields.insert("order".into(), ProjectionFieldType::Number);
+        let groups = self.groups()?;
         let occurrences: Vec<ProjectionOccurrence> = self
             .nodes
             .iter()
             .enumerate()
             .map(|(order, node)| {
                 let text = |value: &str| ProjectionValue::Text(value.to_owned());
+                let (topic, repository) = groups
+                    .get(node.id.as_str())
+                    .map_or((NO_TOPIC, ""), |(topic, repo)| (topic, repo));
                 let values = BTreeMap::from([
                     ("occurrence_id".into(), text(&node.id)),
                     ("label".into(), text(&node.name)),
                     ("summary".into(), text(&node.summary)),
                     ("class".into(), text(node.class)),
+                    ("topic".into(), text(topic)),
+                    ("repository".into(), text(repository)),
                     ("status".into(), text(&node.status)),
                     ("detail_url".into(), text(&node.detail_url)),
                     ("source_url".into(), text(&node.source_url)),
