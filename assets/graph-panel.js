@@ -31,6 +31,35 @@ function ask(viewer, value) {
   else viewer.setAttribute('data-host-request', value);
 }
 
+// The viewer frames a new layout before the items have landed, which can leave
+// it tiny. Fit again once they hold still, unless the visitor moved the map or
+// chose something else first. The link-pulled layout never holds still.
+const settling = new WeakMap();
+function arrange(viewer, layout) {
+  settling.get(viewer)?.abort();
+  ask(viewer, `layout ${layout}`);
+  if (layout === 'free') return;
+  const stop = new AbortController();
+  settling.set(viewer, stop);
+  for (const type of ['pointerdown', 'wheel', 'keydown']) {
+    viewer.addEventListener(type, () => stop.abort(), {signal: stop.signal, passive: true});
+  }
+  const places = () => [...viewer.querySelectorAll('[role="group"]')].slice(1)
+    .map(node => `${node.offsetLeft},${node.offsetTop},${node.offsetWidth}`).join(' ');
+  let last = places(), moved = false, checks = 0;
+  const timer = setInterval(() => {
+    const now = places();
+    if (now !== last) moved = true;
+    else if (moved) { stop.abort('settled'); return; }
+    last = now;
+    if ((checks += 1) > 40) stop.abort();
+  }, 250);
+  stop.signal.addEventListener('abort', () => {
+    clearInterval(timer);
+    if (stop.signal.reason === 'settled') ask(viewer, 'fit');
+  });
+}
+
 const LAYOUTS = [
   ['phyllotaxis.default', 'Spiral'],
   ['grid.default', 'Grid'],
@@ -95,13 +124,13 @@ export function groupedFrame(viewer, datasetText, {groupings, labels = true, ...
       frame.querySelector('.graph-tools-areas select').focus();
     });
     if (layout && layout !== LAYOUTS[0][0]) {
-      const arrange = new MutationObserver(() => {
+      const opened = new MutationObserver(() => {
         if (viewer.dataset.ready !== 'true') return;
-        arrange.disconnect();
-        // The first frames fit the opening layout; ask once they are through.
-        setTimeout(() => ask(viewer, `layout ${layout}`), 400);
+        opened.disconnect();
+        // Let the opening layout draw first.
+        setTimeout(() => arrange(viewer, layout), 400);
       });
-      arrange.observe(viewer, {attributes: true, attributeFilter: ['data-ready']});
+      opened.observe(viewer, {attributes: true, attributeFilter: ['data-ready']});
     }
     frame.replaceChildren(
       attachTools(viewer, element('label', {class: 'graph-tools-areas'}, 'Areas ', areas)),
@@ -121,7 +150,8 @@ export function graphFrame(viewer, datasetText, {areas = false, labels = true, .
 }
 
 function attachTools(viewer, areas) {
-  const request = value => ask(viewer, value);
+  // A press on the toolbar also calls off a pending fit.
+  const request = value => { settling.get(viewer)?.abort(); ask(viewer, value); };
   const button = (label, act, attributes = {}) => {
     const node = element('button', {type: 'button', ...attributes}, label);
     node.addEventListener('click', () => act(node));
@@ -135,7 +165,7 @@ function attachTools(viewer, areas) {
 
   const layouts = areas ? [...LAYOUTS, ['partition.default', 'Boxes by area']] : LAYOUTS;
   const layout = element('select', {}, ...layouts.map(([value, label]) => element('option', {value}, label)));
-  layout.addEventListener('change', () => request(`layout ${layout.value}`));
+  layout.addEventListener('change', () => arrange(viewer, layout.value));
   const motion = button('Pause', () => request(viewer.dataset.paused === 'true' ? 'play' : 'pause'));
   const follow = () => {
     if (viewer.dataset.layout) layout.value = viewer.dataset.layout;
