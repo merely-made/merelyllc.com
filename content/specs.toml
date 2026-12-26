@@ -5306,6 +5306,15 @@ suite = "w3c:data-shapes"
 requires = ["shacl12-core", "sparql12-query"]
 
 [[spec]]
+id = "shacl12-node-expr"
+name = "SHACL 1.2 Node Expressions"
+body = "W3C"
+catalog = "w3c-tr"
+url = "https://www.w3.org/TR/shacl12-node-expr/"
+suite = "w3c:data-shapes"
+requires = ["shacl12-core", "sparql12-query"]
+
+[[spec]]
 id = "shacl12-inference-rules"
 name = "SHACL 1.2 Inference Rules"
 body = "W3C"
@@ -12899,10 +12908,10 @@ repo = "mere"
 relation = "implements"
 depth = "partial"
 verdict = "ADOPT"
-evidence = "crates/graph/jsonld/src/lib.rs expand, compact, flatten and fromRdf; crates/graph/engine/src/acquire/markup/scripts.rs json_ld_document for HTML. The host fetches remote documents"
+evidence = "crates/graph/jsonld/src/lib.rs expand, compact, flatten and fromRdf; crates/graph/engine/src/acquire/markup/scripts.rs json_ld_document for HTML; crates/graph/engine/src/acquire/negotiate/json_ld.rs for what a server answers. The host fetches"
 measured_from = { path = "spec-results.toml", format = "spec-results" }
 source = "mere-conformance-ledger-2026-11-09"
-verified_on = "2026-12-24"
+verified_on = "2026-12-26"
 
 [[claim]]
 spec = "json-ld11-framing"
@@ -12958,6 +12967,17 @@ evidence = "crates/graph/shacl/src/lib.rs validate, over fork mark-ik/rudof"
 measured_from = { path = "spec-results.toml", format = "spec-results" }
 source = "mere-conformance-ledger-2026-11-09"
 verified_on = "2026-12-24"
+
+[[claim]]
+spec = "shacl12-node-expr"
+repo = "mere"
+relation = "via-dep"
+depth = "full"
+verdict = "ADOPT"
+evidence = "crates/graph/shacl/src/lib.rs validate, over fork mark-ik/rudof"
+measured_from = { path = "spec-results.toml", format = "spec-results" }
+source = "mere-conformance-ledger-2026-11-09"
+verified_on = "2026-12-26"
 
 [[claim]]
 spec = "shacl12-inference-rules"
