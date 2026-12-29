@@ -9,7 +9,7 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
 
-use paredros::results::Results;
+use paredros::results::{Outcomes, Scorecard};
 use serde::{Deserialize, Serialize};
 
 use crate::repositories::Authority;
@@ -191,10 +191,12 @@ pub fn apply(
                 &repo,
                 &entry.committed_on,
                 &stamp,
-            ),
+            )
+            .map(|counts| (counts, None)),
         };
         match measured {
-            Ok(measured) => {
+            Ok((measured, outcomes)) => {
+                claim.outcomes = outcomes;
                 check_measured(&label, &measured, &mut errors);
                 claim.measured = Some(measured);
             }
@@ -213,14 +215,13 @@ fn read_spec_results(
     spec: &str,
     from: &MeasuredFrom,
     stamp: &str,
-) -> Result<Measured, String> {
-    let row = |file: &Results| {
-        let row = file.row(spec, from.engine.as_deref(), from.graphics.as_deref())?;
-        Ok(row.measured.clone())
-    };
-    let mut measured = Results::read(text)
-        .and_then(|file| row(&file))
-        .map_err(|error| format!("results file: {error}"))?;
+) -> Result<(Measured, Option<Outcomes>), String> {
+    let describe = |error| format!("results file: {error}");
+    let file = Scorecard::read(text).map_err(describe)?;
+    let (row, outcomes) = file
+        .row(spec, from.engine.as_deref(), from.graphics.as_deref())
+        .map_err(describe)?;
+    let mut measured = row.measured.clone();
     let suite = measured.suite.as_deref().zip(measured.commit.as_deref());
     let suite =
         suite.map(|(suite, commit)| format!("{suite} at {}", &commit[..commit.len().min(10)]));
@@ -230,7 +231,7 @@ fn read_spec_results(
         .chain([stamp.to_owned()])
         .collect();
     measured.scope = format!("{} ({})", measured.scope, facts.join("; "));
-    Ok(measured)
+    Ok((measured, outcomes))
 }
 
 fn read_test262(

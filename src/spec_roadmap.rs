@@ -29,7 +29,10 @@ use sha2::{Digest, Sha256};
 use crate::repositories::Authority;
 use crate::spec_coverage::{CatalogSnapshot, requirements};
 use crate::spec_results::Fetched;
-use crate::specs::{ClaimRecord, Depth, SpecRegistry};
+use crate::specs::{Depth, SpecRegistry};
+
+mod measurements;
+use measurements::{count_text, measured_rows, publishable, registry_lines};
 
 pub const ROADMAP_DATASET_FILE: &str = "spec-roadmap-dataset.json";
 const DATASET_SCHEMA: &str = "scenomise.host-dataset/v1";
@@ -139,61 +142,6 @@ struct Edge {
     kind: &'static str,
     label: String,
     explanation: String,
-}
-
-/// The site publishes GitHub links only to its catalogued merely-made
-/// repositories (the artifact gate's rule); any other URL passes.
-fn publishable(url: &str, allowed: &BTreeSet<String>) -> bool {
-    let Some(rest) = url.strip_prefix("https://github.com/") else {
-        return true;
-    };
-    let mut parts = rest.split('/');
-    let owner = parts.next().unwrap_or_default().to_ascii_lowercase();
-    let repo = parts.next().map(str::to_ascii_lowercase);
-    owner == "merely-made" && repo.is_none_or(|repo| allowed.contains(&format!("{owner}/{repo}")))
-}
-
-fn count_text(claim: &ClaimRecord) -> Option<String> {
-    let m = claim.measured.as_ref()?;
-    let pair = |a: Option<u64>, b: Option<u64>, unit: &str| {
-        a.zip(b)
-            .filter(|(_, b)| *b > 0)
-            .map(|(a, b)| format!("{a} / {b} {unit}"))
-    };
-    let vary = |counted: Option<String>, vary: Option<u64>| match vary {
-        Some(n) if n > 0 => counted.map(|text| format!("{text}, {n} varying between runs")),
-        _ => counted,
-    };
-    let scripted = vary(pair(m.wpt_pass, m.wpt_total, "passing"), m.wpt_vary).or_else(|| {
-        vary(
-            pair(m.files_all_pass, m.files, "files passing"),
-            m.files_vary,
-        )
-    });
-    let screenshots = pair(m.reftests_pass, m.reftests_run, "screenshot tests passing");
-    let screenshots = vary(screenshots, m.reftests_vary);
-    let tests: Vec<String> = scripted.into_iter().chain(screenshots).collect();
-    (!tests.is_empty())
-        .then(|| tests.join("; "))
-        .or_else(|| pair(m.css_props_named, m.css_props_total, "CSS properties named"))
-        .or_else(|| pair(m.idl_named, m.idl_total, "interfaces named"))
-}
-
-/// The line each `[[spec]]` id and each `[[claim]]` (by index) starts on.
-fn registry_lines(text: &str) -> (HashMap<String, usize>, Vec<usize>) {
-    let mut specs = HashMap::new();
-    let mut claims = Vec::new();
-    for (number, line) in text.lines().enumerate() {
-        if line == "[[claim]]" {
-            claims.push(number + 1);
-        } else if let Some(id) = line
-            .strip_prefix("id = \"")
-            .and_then(|r| r.strip_suffix('"'))
-        {
-            specs.insert(id.to_owned(), number + 1);
-        }
-    }
-    (specs, claims)
 }
 
 impl Roadmap {
@@ -310,42 +258,7 @@ impl Roadmap {
             }
         }
 
-        let mut measured = Vec::new();
-        for (index, claim) in registry.claim.iter().enumerate() {
-            let (Some(count), Some(m)) = (count_text(claim), claim.measured.as_ref()) else {
-                continue;
-            };
-            let (source_label, source_url) = match provenance.get(&index) {
-                Some(f) => (
-                    format!(
-                        "{} at {}",
-                        f.source.slug,
-                        &f.commit[..f.commit.len().min(10)]
-                    ),
-                    publish(format!(
-                        "https://github.com/{}/blob/{}/{}",
-                        f.source.slug, f.commit, f.source.path
-                    )),
-                ),
-                None => (
-                    "copied into the registry".to_owned(),
-                    Some(claim_url(index)),
-                ),
-            };
-            measured.push(MeasuredRow {
-                spec_name: names
-                    .get(claim.spec.as_str())
-                    .copied()
-                    .unwrap_or(&claim.spec)
-                    .to_owned(),
-                repo: claim.repo.clone(),
-                count,
-                on: m.on.clone(),
-                source_label,
-                source_url,
-            });
-        }
-
+        let measured = measured_rows(registry, provenance, &names, publish, claim_url);
         let mut repos: BTreeMap<&str, RepoRow> = BTreeMap::new();
         for claim in &registry.claim {
             let row = repos.entry(claim.repo.as_str()).or_insert_with(|| RepoRow {

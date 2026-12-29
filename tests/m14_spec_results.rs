@@ -211,3 +211,43 @@ fn measured_and_measured_from_together_are_rejected() {
             .any(|e| e.contains("has both measured and measured_from"))
     );
 }
+
+#[test]
+fn roadmap_distinguishes_outcomes_without_inventing_missing_counts() {
+    let root = scratch("outcomes", &BOTH);
+    let file = root
+        .join(spec_results::RESULTS_DIR)
+        .join("piccolo-fork/spec-results.toml");
+    let detailed = r#"schema = "merely.spec-results/v1"
+[[result]]
+spec = "lua-5.4"
+measured = { on = "2026-12-29", scope = "suite", wpt_pass = 20, wpt_vary = 2, wpt_total = 32 }
+outcomes = { failed = 4, unsupported = 3, outside_profile = 2, untested = 1 }
+"#;
+    fs::write(&file, detailed).unwrap();
+    let mut registry = SpecRegistry::parse(REGISTRY).unwrap();
+    let authority = authority();
+    let provenance = spec_results::apply(&mut registry, &authority, &root).unwrap();
+    let catalog = CatalogSnapshot::load(workspace_root()).unwrap();
+    let roadmap = mer3ly_site::spec_roadmap::Roadmap::build(
+        &registry,
+        &provenance,
+        &catalog,
+        REGISTRY,
+        &authority,
+    );
+    assert_eq!(roadmap.measured[0].count, "7 / 10 passing");
+    assert_eq!(
+        roadmap.measured[1].count,
+        "20 / 32 passing, 2 varying between runs, 4 failed, 3 unsupported, 2 outside profile, 1 untested"
+    );
+    assert!(roadmap.measured[1].source_label.contains("0123456789"));
+    fs::write(
+        &file,
+        detailed.replace("3, outside_profile", "2, outside_profile"),
+    )
+    .unwrap();
+    let errors = spec_results::apply(&mut registry, &authority, &root).unwrap_err();
+    assert!(errors[0].contains("add up to 31"), "{errors:?}");
+    let _ = fs::remove_dir_all(root);
+}

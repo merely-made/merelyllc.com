@@ -497,6 +497,7 @@ shows the progress as we make commits", and chose to begin with the counts.
   The crate `paredros` (Eidetic) defines the format. `test262-metrics` is the test262
   runner's `{ results: { pass }, total }`. A claim with `measured_from` may not
   also carry `measured`.
+- 2026-12-29, Mere standards-scale D19/D20 (refines counts from files): "A. Include Eidetic and authorize a compatible paredros release after checks, then update the site before Mere writes the new fields. (Recommended)" `paredros` 0.1.1 accepts an optional `outcomes` beside `measured`. Show nonzero failures, unsupported cases, cases outside the profile and untested cases. Varying results retain their own count. Old rows have no breakdown; do not treat their remainder as failures. Reject a partial breakdown or one that does not account for the total.
 - `authority spec-sources` lists the files, resolving slug and branch through
   the migration ledger. `scripts/refresh-spec-results.py` fetches each one at
   the latest commit that touched it into `content/spec-results/`.
@@ -521,7 +522,7 @@ shows the progress as we make commits", and chose to begin with the counts.
   varies between runs, which are neither passes nor failures.
 - Genet's counts are in a results file too, which `scripts/wpt-spec-counts.py` writes
   from a census. Its rows name the tests and the system.
-- `tests/m14_spec_results.rs` has five tests: the committed cache applies, a
+- `tests/m14_spec_results.rs` also checks breakdowns and their totals: the committed cache applies, a
   fixture overlay carries its source commit, a missing source fails, sources
   resolve through the ledger, and `measured` with `measured_from` is rejected.
 

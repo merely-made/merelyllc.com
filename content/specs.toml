@@ -12370,9 +12370,9 @@ repo = "mere"
 relation = "implements"
 depth = "partial"
 verdict = "ADOPT"
-evidence = "Verifies ecdsa-rdfc-2019 and ecdsa-jcs-2019 with keys for P-256, with the vectors of the Recommendation: crates/graph/engine/tests/data_integrity. Keys for P-384 are refused"
-source = "mere-ledger-2026-12-24"
-verified_on = "2026-12-24"
+evidence = "Verifies ecdsa-rdfc-2019 and ecdsa-jcs-2019 with P-256 and P-384 keys. Verification vectors: crates/graph/engine/tests/data_integrity/vectors.rs"
+source = "mere-e5805115a"
+verified_on = "2026-12-29"
 
 [[claim]]
 spec = "vc-jose-cose"
