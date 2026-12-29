@@ -60,13 +60,13 @@ outcomes = { failed = 0, unsupported = 0, outside_profile = 0, untested = 0 }
 
 [[result]]
 spec = "json-ld11"
-measured = { on = "2026-12-29", scope = "json-ld-api fd4f7eb41f67: toRdf", engine = "mere", wpt_pass = 455, wpt_total = 457 }
-outcomes = { failed = 0, unsupported = 1, outside_profile = 0, untested = 1 }
+measured = { on = "2026-12-29", scope = "json-ld-api fd4f7eb41f67: toRdf", engine = "mere", wpt_pass = 457, wpt_total = 457 }
+outcomes = { failed = 0, unsupported = 0, outside_profile = 0, untested = 0 }
 
 [[result]]
 spec = "json-ld11-api"
-measured = { on = "2026-12-29", scope = "json-ld-api fd4f7eb41f67: expand, compact, flatten, toRdf, fromRdf, HTML and remote documents", engine = "mere", wpt_pass = 1256, wpt_total = 1258 }
-outcomes = { failed = 0, unsupported = 1, outside_profile = 0, untested = 1 }
+measured = { on = "2026-12-29", scope = "json-ld-api fd4f7eb41f67: expand, compact, flatten, toRdf, fromRdf, HTML and remote documents", engine = "mere", wpt_pass = 1258, wpt_total = 1258 }
+outcomes = { failed = 0, unsupported = 0, outside_profile = 0, untested = 0 }
 
 [[result]]
 spec = "json-ld11-framing"
@@ -125,8 +125,8 @@ outcomes = { failed = 0, unsupported = 0, outside_profile = 0, untested = 0 }
 
 [[result]]
 spec = "shacl12-inference-rules"
-measured = { on = "2026-12-29", scope = "data-shapes e79670afeeff: the rest is refused with a reason", engine = "mere", wpt_pass = 41, wpt_total = 48 }
-outcomes = { failed = 0, unsupported = 7, outside_profile = 0, untested = 0 }
+measured = { on = "2026-12-29", scope = "data-shapes e79670afeeff: inference and validation with SHACL rule sets", engine = "mere", wpt_pass = 48, wpt_total = 48 }
+outcomes = { failed = 0, unsupported = 0, outside_profile = 0, untested = 0 }
 
 [[result]]
 spec = "shex"
