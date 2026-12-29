@@ -1,5 +1,5 @@
 {
- "fetched_on": "2026-12-26",
+ "fetched_on": "2026-12-29",
  "source": [
   {
    "repo": "boa-fork",
@@ -14,8 +14,8 @@
    "slug": "merely-made/mere",
    "ref": "main",
    "path": "spec-results.toml",
-   "commit": "5437cf1cd7ee4ce8328bfea95db34f4e64a755e9",
-   "committed_on": "2026-12-26"
+   "commit": "2eb99a51337957b36b524719351d1d545ced7f3c",
+   "committed_on": "2026-12-29"
   },
   {
    "repo": "piccolo-fork",
