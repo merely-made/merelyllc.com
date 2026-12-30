@@ -273,6 +273,21 @@ fn measured_section(roadmap: &Roadmap) -> SiteView {
         .measured
         .iter()
         .map(|row| {
+            let mut counts = if row.count.contains('\n') {
+                let mut lines: Vec<_> = row
+                    .count
+                    .lines()
+                    .map(|line| element("div", &[], vec![txt(line.to_owned())]))
+                    .collect();
+                lines.push(txt(format!("Measured {} · ", row.on)));
+                lines
+            } else {
+                vec![txt(format!("{} on {} · ", row.count, row.on))]
+            };
+            counts.push(match &row.source_url {
+                Some(url) => external_link(url, row.source_label.clone(), "text-link"),
+                None => txt(row.source_label.clone()),
+            });
             element(
                 "tr",
                 &[],
@@ -282,19 +297,7 @@ fn measured_section(roadmap: &Roadmap) -> SiteView {
                         &[("scope", "row")],
                         vec![txt(format!("{} · {}", row.spec_name, row.repo))],
                     ),
-                    element(
-                        "td",
-                        &[],
-                        vec![
-                            txt(format!("{} on {} · ", row.count, row.on)),
-                            match &row.source_url {
-                                Some(url) => {
-                                    external_link(url, row.source_label.clone(), "text-link")
-                                }
-                                None => txt(row.source_label.clone()),
-                            },
-                        ],
-                    ),
+                    element("td", &[], counts),
                 ],
             )
         })

@@ -6136,7 +6136,7 @@ repo = "mere"
 relation = "implements"
 depth = "partial"
 verdict = "ADOPT"
-evidence = "OWL 2 RL as a rule pack, see owl2-profiles. EL, QL and DL are ruled out (2026-11-12)"
+evidence = "OWL 2 RL as a rule pack, see owl2-profiles. Full EL, QL and DL reasoners are outside scope."
 source = "mere-ledger-2026-12-23"
 verified_on = "2026-12-23"
 
@@ -13028,10 +13028,10 @@ repo = "mere"
 relation = "implements"
 depth = "partial"
 verdict = "ADOPT"
-evidence = "The measured row covers the OWL 2 RL rule pack alone. Separately, crates/graph/engine/tests/w3c_conformance/owl.rs verifies 16 additional conclusions on demand, including support and premise removal."
-measured_from = { path = "spec-results.toml", format = "spec-results" }
+evidence = "The RL rule pack, on-demand conclusions, bounded semantic checks and profile identification are different measurements of overlapping inputs. Historical labels and grammar judgments are reported separately."
+measured_from = { path = "spec-results.toml", format = "spec-results", engine = "mere" }
 source = "mere-conformance-ledger-2026-11-09"
-verified_on = "2026-12-24"
+verified_on = "2026-12-30"
 
 [[claim]]
 spec = "rif-core"

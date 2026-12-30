@@ -192,10 +192,11 @@ pub fn apply(
                 &entry.committed_on,
                 &stamp,
             )
-            .map(|counts| (counts, None)),
+            .map(|counts| (counts, None, Vec::new())),
         };
         match measured {
-            Ok((measured, outcomes)) => {
+            Ok((measured, outcomes, related)) => {
+                claim.related = related;
                 claim.outcomes = outcomes;
                 check_measured(&label, &measured, &mut errors);
                 claim.measured = Some(measured);
@@ -210,12 +211,48 @@ pub fn apply(
     }
 }
 
+type Measurements = (Measured, Option<Outcomes>, Vec<(String, u64, u64)>);
+
+const OWL: [(&str, &str); 5] = [
+    ("supplementary", "Supplementary conclusions"),
+    ("direct", "Direct Semantics"),
+    ("rdf", "RDF-Based Semantics"),
+    ("labels", "Agreement with original profile labels"),
+    ("grammar", "Agreement with the profile grammar"),
+];
+
+fn owl_measurements(file: &Scorecard) -> Result<Vec<(String, u64, u64)>, String> {
+    const SPEC: &str = "owl2-profiles";
+    let n = file.rows().filter(|(r, _)| r.spec == SPEC).count();
+    if n == 1 {
+        return Ok(vec![]);
+    }
+    if n != OWL.len() + 1 {
+        return Err(format!("incomplete or unexpected OWL results ({n})"));
+    }
+    OWL.iter()
+        .map(|(key, label)| {
+            let engine = format!("mere-owl-{key}");
+            let (row, _) = file
+                .row(SPEC, Some(&engine), None)
+                .map_err(|e| e.to_string())?;
+            let m = &row.measured;
+            let (a, b) = m
+                .wpt_pass
+                .zip(m.wpt_total)
+                .filter(|(a, b)| *b > 0 && a <= b)
+                .ok_or_else(|| format!("missing counts for {engine}"))?;
+            Ok((label.to_string(), a, b))
+        })
+        .collect()
+}
+
 fn read_spec_results(
     text: &str,
     spec: &str,
     from: &MeasuredFrom,
     stamp: &str,
-) -> Result<(Measured, Option<Outcomes>), String> {
+) -> Result<Measurements, String> {
     let describe = |error| format!("results file: {error}");
     let file = Scorecard::read(text).map_err(describe)?;
     let (row, outcomes) = file
@@ -231,7 +268,12 @@ fn read_spec_results(
         .chain([stamp.to_owned()])
         .collect();
     measured.scope = format!("{} ({})", measured.scope, facts.join("; "));
-    Ok((measured, outcomes))
+    let related = if spec == "owl2-profiles" && measured.engine.as_deref() == Some("mere") {
+        owl_measurements(&file)?
+    } else {
+        vec![]
+    };
+    Ok((measured, outcomes, related))
 }
 
 fn read_test262(

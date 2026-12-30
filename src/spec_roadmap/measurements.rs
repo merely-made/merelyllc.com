@@ -53,6 +53,13 @@ pub(super) fn count_text(claim: &ClaimRecord) -> Option<String> {
                 }
             }
         }
+        if !claim.related.is_empty() {
+            text.insert_str(0, "RL rules: ");
+            for (label, n, d) in &claim.related {
+                let _ = write!(text, "\n{label}: {n} / {d}");
+            }
+            text.push_str("\nThese checks overlap. Some historical labels allow forms the grammar excludes, such as property chains in QL.");
+        }
         text
     });
     let screenshots = pair(m.reftests_pass, m.reftests_run, "screenshot tests passing");

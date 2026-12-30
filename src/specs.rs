@@ -75,6 +75,9 @@ pub struct ClaimRecord {
     /// Only results files supply a breakdown, never the authored claim.
     #[serde(skip_deserializing, skip_serializing_if = "Option::is_none")]
     pub outcomes: Option<paredros::results::Outcomes>,
+    /// Related measurements have their own denominators. Never add them.
+    #[serde(skip)]
+    pub related: Vec<(String, u64, u64)>,
     /// A results file in the owning repository that supplies `measured`; the
     /// site fetches it at its latest commit (see `spec_results`).
     #[serde(default)]

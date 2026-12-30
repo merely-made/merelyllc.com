@@ -251,3 +251,64 @@ outcomes = { failed = 4, unsupported = 3, outside_profile = 2, untested = 1 }
     assert!(errors[0].contains("add up to 31"), "{errors:?}");
     let _ = fs::remove_dir_all(root);
 }
+
+#[test]
+fn owl_is_one_entry_with_independent_named_counts() {
+    let root = scratch("owl", &BOTH);
+    let source = REGISTRY.replace("lua-5.4", "owl2-profiles").replace(
+        "format = \"spec-results\"",
+        "format = \"spec-results\", engine = \"mere\"",
+    );
+    let path = root
+        .join(spec_results::RESULTS_DIR)
+        .join("piccolo-fork/spec-results.toml");
+    let render = |contents: &str| {
+        fs::write(&path, contents).unwrap();
+        let mut registry = SpecRegistry::parse(&source).unwrap();
+        let authority = authority();
+        let provenance = spec_results::apply(&mut registry, &authority, &root)?;
+        let catalog = CatalogSnapshot::load(workspace_root()).unwrap();
+        let roadmap = mer3ly_site::spec_roadmap::Roadmap::build(
+            &registry,
+            &provenance,
+            &catalog,
+            &source,
+            &authority,
+        );
+        assert_eq!(roadmap.measured.len(), 2);
+        Ok::<_, Vec<String>>(roadmap.measured[1].count.clone())
+    };
+    let mut text = "schema = \"merely.spec-results/v1\"\n".to_owned();
+    let row = |engine: &str, a, b| {
+        format!(
+            "[[result]]\nspec = \"owl2-profiles\"\nmeasured = {{ on = \"2026-12-30\", scope = \"suite\", engine = \"{engine}\", wpt_pass = {a}, wpt_total = {b} }}\n"
+        )
+    };
+    text += &row("mere", 101, 126);
+    assert_eq!(render(&text).unwrap(), "101 / 126 passing");
+    text += &row("mere-owl-labels", 244, 273);
+    assert!(render(&text).is_err());
+    for (key, a, b) in [
+        ("rdf", 5, 5),
+        ("supplementary", 16, 16),
+        ("grammar", 273, 273),
+        ("direct", 9, 9),
+    ] {
+        text += &row(&format!("mere-owl-{key}"), a, b);
+    }
+    let result = render(&text).unwrap();
+    for expected in [
+        "RL rules: 101 / 126",
+        "conclusions: 16 / 16",
+        "Direct Semantics: 9 / 9",
+        "RDF-Based Semantics: 5 / 5",
+        "labels: 244 / 273",
+        "grammar: 273 / 273",
+        "overlap",
+    ] {
+        assert!(result.contains(expected), "{result}")
+    }
+    assert!(render(&text.replace("mere-owl-rdf", "mere-owl-other")).is_err());
+    assert!(render(&text.replace("mere-owl-rdf", "mere-owl-direct")).is_err());
+    fs::remove_dir_all(root).unwrap();
+}
