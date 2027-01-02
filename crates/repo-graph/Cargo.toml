@@ -93,15 +93,10 @@ muniment = { git = "https://github.com/merely-made/eidetic.git", branch = "main"
 # Genet; one source keeps their types identical.
 document-session-api = { git = "https://github.com/merely-made/genet.git", branch = "main" }
 # house patches --from https://github.com/merely-made/mere.git
-oxjsonld = { git = "https://github.com/mark-ik/oxigraph", branch = "mark-ik/0.5" }
-oxrdf = { git = "https://github.com/mark-ik/oxigraph", branch = "mark-ik/0.5" }
-oxrdfio = { git = "https://github.com/mark-ik/oxigraph", branch = "mark-ik/0.5" }
-oxrdfxml = { git = "https://github.com/mark-ik/oxigraph", branch = "mark-ik/0.5" }
-oxttl = { git = "https://github.com/mark-ik/oxigraph", branch = "mark-ik/0.5" }
 # end house patches
 
 [workspace.package]
-rust-version = "1.97.1"
+rust-version = "1.101"
 
 # Compatibility source keys for immutable suppliers published before the
 # repository rename. Targets and current direct dependencies use Murm.

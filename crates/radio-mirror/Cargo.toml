@@ -51,7 +51,7 @@ panic = "abort"
 strip = "symbols"
 
 [workspace.package]
-rust-version = "1.97.1"
+rust-version = "1.101"
 
 # Root patches are not inherited from the imported Murm suppliers.
 # Canonical promoted families; keep registry and Git consumers type-identical.
